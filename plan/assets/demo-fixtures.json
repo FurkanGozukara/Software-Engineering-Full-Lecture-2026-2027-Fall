@@ -3,7 +3,7 @@
   "kind": "Original fictional teaching fixtures, not real performance data",
   "date": "16 September 2026",
   "purpose": "Inputs and independently checked expected values for later authoring; not executable lecture scenes.",
-  "extended": "16 September 2026: pseudocode_language, cancellation_matrix, retry_model and an anchors block with structured data for all 42 Anchor scenes and the numeric Bridges (Proposal 4). Keys are wNN/scene-id. week_text_shows lists strings the week TXT must contain; deck_shows lists strings the rendered scene must show; snippets are executable Python-like fixtures recomputed by tools/check_plan.py. 17 September 2026 (Phase 0 authoring): w01 Bridge fixtures added for system-boundary, quality-tradeoffs (simulated example values), evidence-not-confidence, responsibility-and-impact and course-evidence-map so that every Week 1 scene renders from this file. 17 September 2026 (plan revision): w02/ambiguous-request week_text_shows; booking_SLO expected_burn_rate and expected_days_to_exhaust_budget (recomputed by tools/check_plan.py); w10/change-through-gates static checks gate; w13/bounded-actions unreviewed tool connector capability; w13/provenance-and-understanding invented dependency. 17 September 2026 (Week 1 plan coverage): w01/quality-tradeoffs standard_vocabulary (sourced, S46) with week_text_shows and a deck_shows value; w01/feedback-lifecycle feedback_paths (authored structure: the path each discovery point's information takes and what it changes) with deck_shows. 22 September 2026: scoped curriculum refinements for Weeks 2-14; qualitative fixture additions; Week 1 data unchanged. 22 September 2026 public-course follow-up: thirteen qualitative transfer checks and a Week 14 professional-judgment comparison; canonical case, Week 1 data and numerical fixtures retained. 22 September 2026 foundation follow-up: qualitative elicitation and optional lookup/index comparisons; no new measured values. 22 September 2026 teaching review: qualitative acceptance and exploratory status-recovery comparison added; existing fixture values retained. 22 September 2026 (Week 2 authoring): w02 Bridge fixtures added for acceptance-and-validation, priority-and-risk and requirements-under-change (authored structures, fictional dates, no measurements); w02/ambiguous-request gains simulated example requests, stakeholder wording, the developer's rewrite, the open questions and the easy-for-whom routing; w02/elicitation-and-scope the boundary questions, the fact/assumption register and the visitor comparison; w02/observable-behavior the rule parts, the widget note and the two candidate snippets of the AI beat; w02/quality-with-conditions the two workloads (latency fixture datasets, illustrative), the boundary span, the S46 vocabulary rows and the keyboard path; w02/traceability-matrix an R-02 row and the blank-row note; deck_shows values for every Week 2 scene. 26 September 2026 (Week 3 authoring): w03 Bridge fixtures for journey-before-boxes, decision-table, interface-states, model-consistency and abstraction-and-zoom (authored structures and simulated example values, labeled); w03/identity-and-data bookings (B-003 simulated), rename lookup and identifier examples; w03/state-machine stored entry, repeated-cancel contrast and the invariant and progress examples; w03/sequence-not-state recovery actions; deck_shows for the three Week 3 Anchors. 29 September 2026 (Week 4 authoring): w04 Bridge fixtures added for methods-not-rituals, wip-and-time, estimates-with-assumptions, definition-of-done and retrospective-as-test (authored comparisons and labeled simulated example values; the WIP-limit schedule is computed from the flow baseline and recomputed by tools/check_plan.py); w04/queue-and-bottleneck gains the mapping of the eight work cards to W01-W08 and the transfer rule; w04/feedback-batches the three slices, the feedback points with the cards to reconsider, the coordination task; w04/risk-and-learning notes per option and alternative, both decisions, the lifecycle example and what stays uncertain; deck_shows values for all eight scenes. No existing value changed. 10 October 2026 (Week 5 authoring): w05 Bridge fixtures added for same-behavior-different-design (the shared screen, the request paths, the rule holders and the opening search of Design A's code lines), dependency-direction (the direct and interface versions, the storage change, an executable overlap snippet) and design-rationale (one decision record and its changed scope); w05/cohesion-and-responsibility gains the Utilities tasks, groups, the request pipeline with its stages and effects, an executable decide snippet, the new-format change and the over-splitting cost; w05/abstraction-cost the three structures with qualitative judgments under two conditions and the build/reuse/buy comparison; w05/dependency-example a second, independent change (the email provider); w05/interface-contract a third implementation (failures reported), the contract rows and verdicts, the failed-delivery screens and the result kinds with examples and the four separate claims; w05/refactoring-under-checks the Reminder's copy as an executable snippet and the callers after step 1; deck_shows values for every Week 5 scene. Authored comparisons and labeled example values only; no measurement. No existing value changed. 20 October 2026 (Week 6 authoring): w06 Bridge fixtures added for architecture-zoom (three C4-style views, the request's crossings and the separate notification worker), monolith-and-services (qualitative comparison rows for one small team and the growing-notification condition, no winner label) and architecture-decision (decision record DR-002 with quality scenarios and the several-campuses trigger); w06/request-journey gains the simulated request label REQ-17, the pending notification N-001 and the outage outcomes of both designs; w06/concurrent-booking the two requests, the read-committed transaction and unique-key conditions (S10) and executable snippets for check-then-write, a unique start key and one atomic decision per room; w06/retry-and-idempotency the plain retry, the operation record, the HTTP note (S09), an executable key handler, the four answers a requester can observe and the opening's lost response; w06/async-and-consistency the two timelines, the user-facing combinations, the duplicate attempt and three crash points; w06/contracts-and-evolution the concrete booking contract, the OpenAPI limits (S52), three consumers and four changes; deck_shows values for every Week 6 scene. Authored comparisons and labeled example values only; no measurement. No existing value changed. 4 November 2026 (Week 8 authoring): w08 Bridge fixtures added for partition-the-inputs (groups, one value per group, boundaries, the 2D shape table, the labeled 90-minute trial), oracle-independence (a shared helper, the self-confirming and independent checks, a hand-checked interval and executable results for four helper values), repeatable-observation (simulated clock readings and message delays, the injected notification failure, the repaired state) and testing-as-feedback (the four debugging moves, the loop, the refactoring, verification before and during execution, contract statements and the claim-evidence table); w08/friendly-example gains the walk, the case 31 row, an overcorrected snippet and the opening; w08/choose-test-scope the double, the contract comparison and the exploration steps; w08/properties-and-counterexamples a generated sequence with its reduction steps, the two properties computed under both comparisons and the malformed-text fuzz example; w08/coverage-and-mutation the shipped code, the suites, the equivalent mutant and a two-mutant score; deck_shows values for every Week 8 scene. Authored comparisons and labeled example values only; no measurement. No existing value changed. 13 November 2026 (Week 9 authoring): w09 additions for every value the Week 9 deck renders: the opening, the data-flow components, the R-03 decision as an executable snippet over the cancellation matrix, the trusting and protected ownership snippets, the simplified storage-language illustration with its validation snippet, the fictional diagnostic values, the dependency inventory, provenance and vulnerability response, the failure-location outcomes, and the lifecycle, OWASP Top 10:2025 and ASVS 5.0.0 rows (sourced names, paraphrased requirements). Existing w09 values are unchanged."
+  "extended": "16 September 2026: pseudocode_language, cancellation_matrix, retry_model and an anchors block with structured data for all 42 Anchor scenes and the numeric Bridges (Proposal 4). Keys are wNN/scene-id. week_text_shows lists strings the week TXT must contain; deck_shows lists strings the rendered scene must show; snippets are executable Python-like fixtures recomputed by tools/check_plan.py. 17 September 2026 (Phase 0 authoring): w01 Bridge fixtures added for system-boundary, quality-tradeoffs (simulated example values), evidence-not-confidence, responsibility-and-impact and course-evidence-map so that every Week 1 scene renders from this file. 17 September 2026 (plan revision): w02/ambiguous-request week_text_shows; booking_SLO expected_burn_rate and expected_days_to_exhaust_budget (recomputed by tools/check_plan.py); w10/change-through-gates static checks gate; w13/bounded-actions unreviewed tool connector capability; w13/provenance-and-understanding invented dependency. 17 September 2026 (Week 1 plan coverage): w01/quality-tradeoffs standard_vocabulary (sourced, S46) with week_text_shows and a deck_shows value; w01/feedback-lifecycle feedback_paths (authored structure: the path each discovery point's information takes and what it changes) with deck_shows. 22 September 2026: scoped curriculum refinements for Weeks 2-14; qualitative fixture additions; Week 1 data unchanged. 22 September 2026 public-course follow-up: thirteen qualitative transfer checks and a Week 14 professional-judgment comparison; canonical case, Week 1 data and numerical fixtures retained. 22 September 2026 foundation follow-up: qualitative elicitation and optional lookup/index comparisons; no new measured values. 22 September 2026 teaching review: qualitative acceptance and exploratory status-recovery comparison added; existing fixture values retained. 22 September 2026 (Week 2 authoring): w02 Bridge fixtures added for acceptance-and-validation, priority-and-risk and requirements-under-change (authored structures, fictional dates, no measurements); w02/ambiguous-request gains simulated example requests, stakeholder wording, the developer's rewrite, the open questions and the easy-for-whom routing; w02/elicitation-and-scope the boundary questions, the fact/assumption register and the visitor comparison; w02/observable-behavior the rule parts, the widget note and the two candidate snippets of the AI beat; w02/quality-with-conditions the two workloads (latency fixture datasets, illustrative), the boundary span, the S46 vocabulary rows and the keyboard path; w02/traceability-matrix an R-02 row and the blank-row note; deck_shows values for every Week 2 scene. 26 September 2026 (Week 3 authoring): w03 Bridge fixtures for journey-before-boxes, decision-table, interface-states, model-consistency and abstraction-and-zoom (authored structures and simulated example values, labeled); w03/identity-and-data bookings (B-003 simulated), rename lookup and identifier examples; w03/state-machine stored entry, repeated-cancel contrast and the invariant and progress examples; w03/sequence-not-state recovery actions; deck_shows for the three Week 3 Anchors. 29 September 2026 (Week 4 authoring): w04 Bridge fixtures added for methods-not-rituals, wip-and-time, estimates-with-assumptions, definition-of-done and retrospective-as-test (authored comparisons and labeled simulated example values; the WIP-limit schedule is computed from the flow baseline and recomputed by tools/check_plan.py); w04/queue-and-bottleneck gains the mapping of the eight work cards to W01-W08 and the transfer rule; w04/feedback-batches the three slices, the feedback points with the cards to reconsider, the coordination task; w04/risk-and-learning notes per option and alternative, both decisions, the lifecycle example and what stays uncertain; deck_shows values for all eight scenes. No existing value changed. 10 October 2026 (Week 5 authoring): w05 Bridge fixtures added for same-behavior-different-design (the shared screen, the request paths, the rule holders and the opening search of Design A's code lines), dependency-direction (the direct and interface versions, the storage change, an executable overlap snippet) and design-rationale (one decision record and its changed scope); w05/cohesion-and-responsibility gains the Utilities tasks, groups, the request pipeline with its stages and effects, an executable decide snippet, the new-format change and the over-splitting cost; w05/abstraction-cost the three structures with qualitative judgments under two conditions and the build/reuse/buy comparison; w05/dependency-example a second, independent change (the email provider); w05/interface-contract a third implementation (failures reported), the contract rows and verdicts, the failed-delivery screens and the result kinds with examples and the four separate claims; w05/refactoring-under-checks the Reminder's copy as an executable snippet and the callers after step 1; deck_shows values for every Week 5 scene. Authored comparisons and labeled example values only; no measurement. No existing value changed. 20 October 2026 (Week 6 authoring): w06 Bridge fixtures added for architecture-zoom (three C4-style views, the request's crossings and the separate notification worker), monolith-and-services (qualitative comparison rows for one small team and the growing-notification condition, no winner label) and architecture-decision (decision record DR-002 with quality scenarios and the several-campuses trigger); w06/request-journey gains the simulated request label REQ-17, the pending notification N-001 and the outage outcomes of both designs; w06/concurrent-booking the two requests, the read-committed transaction and unique-key conditions (S10) and executable snippets for check-then-write, a unique start key and one atomic decision per room; w06/retry-and-idempotency the plain retry, the operation record, the HTTP note (S09), an executable key handler, the four answers a requester can observe and the opening's lost response; w06/async-and-consistency the two timelines, the user-facing combinations, the duplicate attempt and three crash points; w06/contracts-and-evolution the concrete booking contract, the OpenAPI limits (S52), three consumers and four changes; deck_shows values for every Week 6 scene. Authored comparisons and labeled example values only; no measurement. No existing value changed. 4 November 2026 (Week 8 authoring): w08 Bridge fixtures added for partition-the-inputs (groups, one value per group, boundaries, the 2D shape table, the labeled 90-minute trial), oracle-independence (a shared helper, the self-confirming and independent checks, a hand-checked interval and executable results for four helper values), repeatable-observation (simulated clock readings and message delays, the injected notification failure, the repaired state) and testing-as-feedback (the four debugging moves, the loop, the refactoring, verification before and during execution, contract statements and the claim-evidence table); w08/friendly-example gains the walk, the case 31 row, an overcorrected snippet and the opening; w08/choose-test-scope the double, the contract comparison and the exploration steps; w08/properties-and-counterexamples a generated sequence with its reduction steps, the two properties computed under both comparisons and the malformed-text fuzz example; w08/coverage-and-mutation the shipped code, the suites, the equivalent mutant and a two-mutant score; deck_shows values for every Week 8 scene. Authored comparisons and labeled example values only; no measurement. No existing value changed. 13 November 2026 (Week 9 authoring): w09 additions for every value the Week 9 deck renders: the opening, the data-flow components, the R-03 decision as an executable snippet over the cancellation matrix, the trusting and protected ownership snippets, the simplified storage-language illustration with its validation snippet, the fictional diagnostic values, the dependency inventory, provenance and vulnerability response, the failure-location outcomes, and the lifecycle, OWASP Top 10:2025 and ASVS 5.0.0 rows (sourced names, paraphrased requirements). Existing w09 values are unchanged. 22 November 2026 (Week 10 authoring): w10 Bridge fixtures added for continuous-does-not-mean-uncontrolled (three lanes and the added human release decision), feedback-after-release (simulated workload shares and response times, the loop and the one-factor comparisons) and release-rationale (one release record and its no-safe-rollback variant); w10/change-through-gates gains the opening, what each gate observes, CH-01's failing first revision, the labeled nightly-placement variant and executable snippets for both R-02 revisions and CH-02's R-03 check over the cancellation matrix; w10/artifact-and-configuration the locks L1 and L2, illustrative shortened digests, test outcomes, the log-only request, the secret reference, the two build identities and the provenance check; w10/deployment-and-exposure the flag, servers, cohorts and simulated rebook outcomes with an executable limit check, the flag record and the response; w10/recover-after-release the record formats, counts, incident, the compatible transition and the forward correction; w10/delivery-measures the S17 definitions (paraphrased), the labeled bookkeeping split and an executable snippet computing all five measures for both. Authored comparisons and labeled simulated values only; no measurement. No existing value changed."
  },
  "case": {
   "service": "Campus Rooms",
@@ -6225,6 +6225,256 @@
    "week_text_shows": [
     "static checks",
     "generic checks without a specification of R-02"
+   ],
+   "kind": "Original fictional teaching fixtures; simulated delivery records and results, no real delivery platform, team or measurement",
+   "reviewed": "22 November 2026",
+   "opening": {
+    "change": "CH-01",
+    "badge": "All checks passed",
+    "request": "Release CH-01 to users",
+    "open_questions": [
+     {
+      "question": "Is the artifact users get the one these checks examined?",
+      "scene": "artifact-and-configuration"
+     },
+     {
+      "question": "Which settings will production run it with?",
+      "scene": "artifact-and-configuration"
+     },
+     {
+      "question": "If it goes wrong after release, what can be undone?",
+      "scene": "recover-after-release"
+     }
+    ],
+    "badge_answers": "The badge answers one question: did the listed checks pass on what they examined?"
+   },
+   "gate_observes": {
+    "integration": "merges into the shared main line",
+    "build": "compiles and packages from locked inputs",
+    "static checks": "unused code, type mismatches, known insecure patterns",
+    "focused checks": "R-02 cases: 29, 30, 31, 119, 120, 121 minutes",
+    "broader checks": "booking flows and the R-03 cancellation matrix",
+    "artifact recording": "stores the checked artifact and its identity",
+    "release decision": "may the recorded artifact reach users?"
+   },
+   "revisions": {
+    "CH-01": [
+     {
+      "revision": "revision 1",
+      "code_snippet": "R-02 boundary, revision 1",
+      "results": {
+       "integration": "pass",
+       "build": "pass",
+       "static checks": "pass",
+       "focused checks": "fail: 120 minutes rejected; R-02 accepts 30 through 120",
+       "broader checks": "not reached",
+       "artifact recording": "not reached",
+       "release decision": "not reached"
+      }
+     },
+     {
+      "revision": "revision 2",
+      "code_snippet": "R-02 boundary, revision 2",
+      "artifact": "A-101",
+      "results_from": "changes[0].results"
+     }
+    ]
+   },
+   "static_scope_short": "configured properties only",
+   "assistant_beat": {
+    "proposer": "an automated assistant",
+    "authority": "Proposing a change and passing a gate are different authorities.",
+    "week13": "Week 13 returns to this as bounded action."
+   },
+   "placement_variant": {
+    "kind": "simulated variant, labeled; restored afterwards",
+    "label": "The broader checks move to a nightly run after the release decision",
+    "order": [
+     "integration",
+     "build",
+     "static checks",
+     "focused checks",
+     "artifact recording",
+     "release decision",
+     "broader checks"
+    ],
+    "change": "CH-02",
+    "results": {
+     "integration": "pass",
+     "build": "pass",
+     "static checks": "pass",
+     "focused checks": "pass",
+     "artifact recording": "recorded",
+     "release decision": "ready",
+     "broader checks": "fail after release: authorization matrix, U-02 may cancel B-001"
+    },
+    "outcome": "A-102 reached users before the authorization matrix ran",
+    "placement_rule": "Place a check before the decision it protects. The authorization matrix guards what users can do, so it runs before release; slower checks with less at stake can run later."
+   },
+   "snippets": [
+    {
+     "name": "R-02 boundary, revision 1",
+     "function": "duration_ok",
+     "code": "def duration_ok(minutes):\n    return 30 <= minutes < 120\n",
+     "cases": [
+      {
+       "args": [
+        29
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        30
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        31
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        119
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        120
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        121
+       ],
+       "expected": false
+      }
+     ]
+    },
+    {
+     "name": "R-02 boundary, revision 2",
+     "function": "duration_ok",
+     "code": "def duration_ok(minutes):\n    return 30 <= minutes <= 120\n",
+     "cases": [
+      {
+       "args": [
+        29
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        30
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        31
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        119
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        120
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        121
+       ],
+       "expected": false
+      }
+     ]
+    },
+    {
+     "name": "R-03 check as changed by CH-02",
+     "function": "may_cancel",
+     "code": "def may_cancel(requester, booking, now):\n    if requester is None:\n        return \"denied: not signed in\"\n    if booking[\"state\"] == \"Cancelled\":\n        return \"already cancelled: no change\"\n    if now >= booking[\"start\"]:\n        return \"denied: already started\"\n    return \"allowed\"\n",
+     "cases": [
+      {
+       "label": "own-future",
+       "args": [
+        "U-01",
+        {
+         "id": "B-001",
+         "owner": "U-01",
+         "state": "Confirmed",
+         "start": "10:00"
+        },
+        "09:00"
+       ],
+       "expected": "allowed"
+      },
+      {
+       "label": "other-user",
+       "args": [
+        "U-02",
+        {
+         "id": "B-001",
+         "owner": "U-01",
+         "state": "Confirmed",
+         "start": "10:00"
+        },
+        "09:00"
+       ],
+       "expected": "allowed"
+      },
+      {
+       "label": "already-started",
+       "args": [
+        "U-01",
+        {
+         "id": "B-001",
+         "owner": "U-01",
+         "state": "Confirmed",
+         "start": "10:00"
+        },
+        "10:00"
+       ],
+       "expected": "denied: already started"
+      },
+      {
+       "label": "unauthenticated",
+       "args": [
+        null,
+        {
+         "id": "B-001",
+         "owner": "U-01",
+         "state": "Confirmed",
+         "start": "10:00"
+        },
+        "09:00"
+       ],
+       "expected": "denied: not signed in"
+      },
+      {
+       "label": "already-cancelled",
+       "args": [
+        "U-01",
+        {
+         "id": "B-001",
+         "owner": "U-01",
+         "state": "Cancelled",
+         "start": "10:00"
+        },
+        "09:00"
+       ],
+       "expected": "already cancelled: no change"
+      }
+     ]
+    }
    ]
   },
   "w10/artifact-and-configuration": {
@@ -6262,7 +6512,108 @@
      "expected producer"
     ],
     "secret_handling": "references only"
-   }
+   },
+   "kind": "Original fictional teaching fixtures; simulated delivery records and results, no real delivery platform, team or measurement",
+   "reviewed": "22 November 2026",
+   "locks": {
+    "L1": {
+     "resolves": [
+      "mailkit 2.4",
+      "textenc 1.1"
+     ],
+     "when": "resolved when A-101 was built"
+    },
+    "L2": {
+     "resolves": [
+      "mailkit 2.4",
+      "textenc 1.2"
+     ],
+     "when": "resolved again at the later rebuild; textenc 1.2 was published in between"
+    }
+   },
+   "digests": {
+    "A-101": "sha256:7c41…e0a2",
+    "A-103": "sha256:19bd…5f3c",
+    "label": "illustrative, shortened"
+   },
+   "test_outcomes": {
+    "A-101": "focused 6 of 6, matrix 5 of 5 passed",
+    "A-103": "no checks ran"
+   },
+   "promote": "A-101 is promoted from test to production; the digest in production matches the digest checked in test",
+   "rebuild": "r7 is rebuilt later with lock L2; A-103 goes to production without any check",
+   "provenance": {
+    "artifact": "A-101",
+    "source": "r7",
+    "dependencies": "lock L1",
+    "producer": "the trusted release build"
+   },
+   "provenance_vs_behavior": "Provenance says where A-101 came from; the test outcomes say how it behaves.",
+   "settings_request": {
+    "requester": "U-02",
+    "booking": "B-001",
+    "action": "cancel"
+   },
+   "log_only_line": "authorization would deny: U-02 is not the owner of B-001",
+   "config_check": "Before exposure, production settings are checked: AUTHZ_MODE must be enforce",
+   "secret_reference": {
+    "name": "BOOKING_DB_CREDENTIALS",
+    "test": "reference: test secret store entry",
+    "production": "reference: production secret store entry",
+    "value": "never shown"
+   },
+   "identities": [
+    {
+     "name": "Verification run",
+     "for": "CH-02, proposed by an automated assistant",
+     "may": [
+      "build in isolation",
+      "run the checks"
+     ],
+     "may_not": [
+      "publish an artifact",
+      "read release secrets"
+     ]
+    },
+    {
+     "name": "Trusted release path",
+     "for": "approved artifacts only",
+     "may": [
+      "promote an approved artifact",
+      "use secret references at deploy time"
+     ],
+     "may_not": [
+      "build from unreviewed source"
+     ]
+    }
+   ],
+   "provenance_check": {
+    "rule": "Accept an artifact only when its digest and its producer both match",
+    "candidates": [
+     {
+      "artifact": "A-101",
+      "digest": "sha256:7c41…e0a2",
+      "producer": "the trusted release build",
+      "accepted": true
+     },
+     {
+      "artifact": "A-101",
+      "digest": "sha256:7c41…e0a2",
+      "producer": "a verification run",
+      "accepted": false
+     }
+    ]
+   },
+   "signature_limits": {
+    "shows": "who produced A-101, and that it is unchanged since signing",
+    "behavior_from": "the checks",
+    "dependencies_from": "review of each included dependency"
+   },
+   "deck_shows": [
+    "A-101",
+    "A-103",
+    "AUTHZ_MODE"
+   ]
   },
   "w10/delivery-measures": {
    "data_ref": "delivery",
@@ -6274,6 +6625,138 @@
    "deck_shows": [
     "3.5",
     "20%"
+   ],
+   "kind": "Original fictional teaching fixtures; simulated delivery records and results, no real delivery platform, team or measurement",
+   "reviewed": "22 November 2026",
+   "definitions": {
+    "source": "S17, paraphrased",
+    "rows": [
+     {
+      "name": "Deployment frequency",
+      "counts": "deployments to production in the window"
+     },
+     {
+      "name": "Change lead time",
+      "counts": "time from a committed change to that change running in production"
+     },
+     {
+      "name": "Change fail rate",
+      "counts": "deployments that fail and need immediate intervention, out of all deployments"
+     },
+     {
+      "name": "Deployment rework rate",
+      "counts": "unplanned deployments made because of a production incident, out of all deployments"
+     },
+     {
+      "name": "Failed deployment recovery time",
+      "counts": "time to recover from a deployment that failed and needed intervention"
+     }
+    ]
+   },
+   "bookkeeping_split": {
+    "kind": "simulated variant, labeled",
+    "split": "D07",
+    "into": [
+     "D07a",
+     "D07b",
+     "D07c"
+    ],
+    "lead_time_hours": 4,
+    "note": "The same change reaches users once; the records count it as three deployments."
+   },
+   "limits": [
+    "Ten simulated deployments of one service in one week: teaching values, not a benchmark.",
+    "The five results stay side by side: no combined score and no target.",
+    "The measures describe the service and its delivery system, never one person."
+   ],
+   "snippets": [
+    {
+     "name": "Five delivery measures",
+     "function": "measures",
+     "code": "def median(values):\n    ordered = []\n    for v in values:\n        i = 0\n        while i < len(ordered) and ordered[i] <= v:\n            i = i + 1\n        ordered = ordered[:i] + [v] + ordered[i:]\n    n = len(ordered)\n    if n % 2 == 1:\n        return ordered[n // 2]\n    return (ordered[n // 2 - 1] + ordered[n // 2]) / 2\n\ndef measures(lead_hours, failed, rework, recovery_minutes, days):\n    n = len(lead_hours)\n    return {\"deployments\": n, \"window_days\": days, \"per_day\": n / days,\n            \"median_lead_time_hours\": median(lead_hours),\n            \"change_fail_rate\": len(failed) / n, \"deployment_rework_rate\": len(rework) / n,\n            \"median_recovery_minutes\": median(recovery_minutes)}\n",
+     "cases": [
+      {
+       "label": "ten deployments",
+       "args": [
+        [
+         2,
+         4,
+         3,
+         5,
+         2,
+         6,
+         4,
+         3,
+         2,
+         9
+        ],
+        [
+         "D03",
+         "D08"
+        ],
+        [
+         "D04",
+         "D09"
+        ],
+        [
+         15,
+         25
+        ],
+        7
+       ],
+       "expected": {
+        "deployments": 10,
+        "window_days": 7,
+        "per_day": 1.4285714285714286,
+        "median_lead_time_hours": 3.5,
+        "change_fail_rate": 0.2,
+        "deployment_rework_rate": 0.2,
+        "median_recovery_minutes": 20.0
+       }
+      },
+      {
+       "label": "D07 split into three",
+       "args": [
+        [
+         2,
+         4,
+         3,
+         5,
+         2,
+         6,
+         4,
+         4,
+         4,
+         3,
+         2,
+         9
+        ],
+        [
+         "D03",
+         "D08"
+        ],
+        [
+         "D04",
+         "D09"
+        ],
+        [
+         15,
+         25
+        ],
+        7
+       ],
+       "expected": {
+        "deployments": 12,
+        "window_days": 7,
+        "per_day": 1.7142857142857142,
+        "median_lead_time_hours": 4.0,
+        "change_fail_rate": 0.16666666666666666,
+        "deployment_rework_rate": 0.16666666666666666,
+        "median_recovery_minutes": 20.0
+       }
+      }
+     ]
+    }
    ]
   },
   "w10/recover-after-release": {
@@ -6307,7 +6790,52 @@
      "external_effects": "reconcile the notifications explicitly"
     }
    ],
-   "changed_condition": "compatibility-preserving transition lets v1 read new records"
+   "changed_condition": "compatibility-preserving transition lets v1 read new records",
+   "kind": "Original fictional teaching fixtures; simulated delivery records and results, no real delivery platform, team or measurement",
+   "reviewed": "22 November 2026",
+   "formats": {
+    "v1": {
+     "fields": "start, duration_minutes",
+     "example": "start 10:00, duration_minutes 60"
+    },
+    "v2": {
+     "fields": "start, end",
+     "example": "start 10:00, end 11:00"
+    },
+    "v2_compatible": {
+     "fields": "start, end, duration_minutes",
+     "example": "start 10:00, end 11:00, duration_minutes 60"
+    }
+   },
+   "counts": {
+    "records": 300,
+    "notifications": 40
+   },
+   "incident": "v2 confirmation emails show the end time as the start time",
+   "email": {
+    "sent": "Booked: C101 at 11:00",
+    "intended": "Booked: C101, 10:00 to 11:00"
+   },
+   "rollback_plain": {
+    "records": "v1 cannot read the 300 new-format records: those bookings fail to load",
+    "notifications": "the 40 emails with the wrong time stay sent"
+   },
+   "compatible": {
+    "v2_writes": "start, end and duration_minutes",
+    "v1_reads": "start and duration_minutes, and ignores end",
+    "records": "v1 can serve all 300 records",
+    "notifications": "the 40 sent emails still need correction notices"
+   },
+   "forward": {
+    "fix": "v2.1 takes the email time from start",
+    "checked": "checked on its recorded artifact before release",
+    "reconcile": "send 40 correction notices with the right time, and mark each one sent",
+    "records": "the 300 records stay as written; v2.1 reads them"
+   },
+   "deck_shows": [
+    "300",
+    "40"
+   ]
   },
   "w11/define-good-service": {
    "data_ref": "booking_SLO",
@@ -8280,7 +8808,124 @@
      "recovery condition",
      "retirement condition"
     ]
-   }
+   },
+   "kind": "Original fictional teaching fixtures; simulated delivery records and results, no real delivery platform, team or measurement",
+   "reviewed": "22 November 2026",
+   "artifact": "A-101",
+   "servers": [
+    "app-1",
+    "app-2",
+    "app-3"
+   ],
+   "flag": "quick_rebook",
+   "behavior": "rebook the same room for next week in one step",
+   "hidden_code": "The switched-off path is still deployed: its endpoint still needs its permission check, and its code still runs in production.",
+   "opted_in": [
+    "U-02"
+   ],
+   "cohorts": {
+    "off": {
+     "share": "0%",
+     "units": 0,
+     "who": "nobody"
+    },
+    "small": {
+     "share": "5%",
+     "units": 1,
+     "who": "users who opted in to early features, mostly weekday daytime bookings"
+    },
+    "wide": {
+     "share": "50%",
+     "units": 10,
+     "who": "a random half of all users, with evening and recurring bookings"
+    }
+   },
+   "observations": {
+    "small": {
+     "attempts": 200,
+     "failed": 1,
+     "percent": 0.5
+    },
+    "wide": {
+     "attempts": 2400,
+     "failed": 72,
+     "percent": 3.0
+    },
+    "label": "simulated rebook attempts and failures"
+   },
+   "unseen_by_small": [
+    "evening bookings",
+    "recurring weekly bookings",
+    "users who never opt in"
+   ],
+   "wide_failure": "most failed rebooks are recurring weekly bookings, a workload the opt-in cohort barely had",
+   "limit_percent": 2,
+   "flag_record": {
+    "owner": "the booking team",
+    "exposure condition": "opted-in users first, then a random 50%, then everyone",
+    "observed user outcome": "share of rebook attempts that fail",
+    "recovery condition": "more than 2% of rebook attempts fail in the cohort: switch the flag off and review",
+    "retirement condition": "remove the flag and the old path two weeks after 100% exposure without a recovery"
+   },
+   "response": {
+    "action": "switch quick_rebook off for everyone; A-101 stays deployed",
+    "next": "the booking team reviews the recurring-booking failures before any new exposure",
+    "not_needed": "redeploying another artifact: the old path is already in A-101"
+   },
+   "snippets": [
+    {
+     "name": "Cohort outcome against the limit",
+     "function": "failed_percent",
+     "code": "def failed_percent(failed, attempts):\n    return failed * 100 / attempts\n\ndef over_limit(failed, attempts, limit_percent):\n    return failed * 100 > limit_percent * attempts\n",
+     "cases": [
+      {
+       "label": "small",
+       "args": [
+        1,
+        200
+       ],
+       "expected": 0.5
+      },
+      {
+       "label": "wide",
+       "args": [
+        72,
+        2400
+       ],
+       "expected": 3.0
+      }
+     ]
+    },
+    {
+     "name": "Cohort outcome over the limit",
+     "function": "over_limit",
+     "code": "def failed_percent(failed, attempts):\n    return failed * 100 / attempts\n\ndef over_limit(failed, attempts, limit_percent):\n    return failed * 100 > limit_percent * attempts\n",
+     "cases": [
+      {
+       "label": "small",
+       "args": [
+        1,
+        200,
+        2
+       ],
+       "expected": false
+      },
+      {
+       "label": "wide",
+       "args": [
+        72,
+        2400,
+        2
+       ],
+       "expected": true
+      }
+     ]
+    }
+   ],
+   "deck_shows": [
+    "quick_rebook",
+    "A-101"
+   ]
   },
   "w11/hypothesis-before-fix": {
    "curriculum_refinement": {
@@ -10409,6 +11054,173 @@
     "One hypothesis",
     "Confirm",
     "assert duration_ok(120) == True"
+   ]
+  },
+  "w10/continuous-does-not-mean-uncontrolled": {
+   "kind": "Original course-authored comparison; no vendor, product or real pipeline",
+   "reviewed": "22 November 2026",
+   "misconception": "Tests run automatically on every push",
+   "shared_steps": [
+    "Merge small changes into shared work often",
+    "Build and check every merge"
+   ],
+   "lanes": [
+    {
+     "name": "Continuous integration",
+     "own_step": null,
+     "decision": "Production release: a separate decision"
+    },
+    {
+     "name": "Continuous delivery",
+     "own_step": "Keep every passing change releasable",
+     "decision": "Production release: a person decides when"
+    },
+    {
+     "name": "Continuous deployment",
+     "own_step": "Every change that passes the declared gates goes out",
+     "decision": "Production release: automatic, by the declared gates"
+    }
+   ],
+   "changed": {
+    "label": "The continuous deployment pipeline gains an explicit human release decision; build and checks stay automated",
+    "becomes": "Continuous delivery",
+    "decision": "Production release: a person decides when",
+    "unchanged": "build automation, verification automation and the declared gates"
+   },
+   "sufficiency": "Neither label says whether the checks are enough. That depends on what each gate checks.",
+   "deck_shows": [
+    "Continuous delivery",
+    "Continuous deployment"
+   ]
+  },
+  "w10/feedback-after-release": {
+   "kind": "Original course-authored scenario; simulated workload shares and response times, no measurement",
+   "reviewed": "22 November 2026",
+   "release": "A-101",
+   "requests": {
+    "single": "single-day room search",
+    "week": "week-view search across all rooms"
+   },
+   "test_mix": {
+    "single-day room search": 100,
+    "week-view search across all rooms": 0
+   },
+   "production_mix": {
+    "single-day room search": 70,
+    "week-view search across all rooms": 30
+   },
+   "response_seconds": {
+    "single-day room search": 0.2,
+    "week-view search across all rooms": 1.4,
+    "label": "simulated typical responses"
+   },
+   "slow_path": "a week view reads seven days for every room, a path the test workload never ran",
+   "loop": [
+    "Requirements and capacity assumptions",
+    "Checks on the test workload",
+    "Release A-101",
+    "Production observations"
+   ],
+   "new_check": "a load check whose request mix includes week-view searches at 30%",
+   "assumption": {
+    "before": "every search covers one day",
+    "after": "about a third of searches cover a whole week"
+   },
+   "earlier_checks": "The earlier checks still hold for what they examined: correct results for single-day searches.",
+   "factors": [
+    {
+     "factor": "Artifact",
+     "before": "A-101",
+     "after": "A-101"
+    },
+    {
+     "factor": "Configuration",
+     "before": "production settings",
+     "after": "production settings"
+    },
+    {
+     "factor": "Workload",
+     "before": "100% single-day searches",
+     "after": "70% single-day, 30% week-view"
+    }
+   ],
+   "distinguish": [
+    {
+     "vary": "the workload only",
+     "keep": "A-101 and the settings",
+     "shows": "the slowdown follows the week-view share: a demand effect"
+    },
+    {
+     "vary": "the settings only",
+     "keep": "A-101 and the workload",
+     "shows": "whether a setting changes the slow path"
+    },
+    {
+     "vary": "the artifact only",
+     "keep": "the settings and the workload",
+     "shows": "whether a code change caused it"
+    }
+   ],
+   "deck_shows": [
+    "A-101",
+    "week-view"
+   ]
+  },
+  "w10/release-rationale": {
+   "kind": "Original course-authored release record; no real release or team",
+   "reviewed": "22 November 2026",
+   "record": [
+    {
+     "field": "Intended behavior",
+     "value": "a booking of exactly 120 minutes is accepted (R-02: 30 through 120 minutes)"
+    },
+    {
+     "field": "Checked artifact",
+     "value": "A-101 from r7 and lock L1; focused and broader checks passed"
+    },
+    {
+     "field": "Affected users",
+     "value": "everyone who books a 120-minute slot; other durations behave as before"
+    },
+    {
+     "field": "Compatibility",
+     "value": "no stored-format change; the previous artifact reads every record"
+    },
+    {
+     "field": "Known limitations",
+     "value": "week-view search load is not yet in the representative checks"
+    },
+    {
+     "field": "Exposure plan",
+     "value": "all users at once; quick_rebook stays switched off"
+    },
+    {
+     "field": "Monitoring question",
+     "value": "are 120-minute requests confirmed, and 121-minute requests still rejected?"
+    },
+    {
+     "field": "Recovery plan",
+     "value": "redeploy the previous artifact; nothing to migrate back"
+    }
+   ],
+   "decision": "Ready for all users",
+   "variant": {
+    "label": "Same checks, same artifact; the release also changes the stored booking format, so the previous artifact cannot read new records",
+    "changes": {
+     "Compatibility": "the stored format changes; the previous artifact cannot read new records",
+     "Exposure plan": "a 5% cohort first; widen only after the monitoring question is answered",
+     "Recovery plan": "no safe rollback: a forward correction only"
+    },
+    "added_evidence": [
+     "a forward correction, checked and ready before release",
+     "a compatibility check: can the previous artifact read the new records?",
+     "a stop condition for the first cohort"
+    ],
+    "decision": "Ready for a 5% cohort, not yet for everyone"
+   },
+   "deck_shows": [
+    "A-101",
+    "R-02"
    ]
   },
   "w09/trusted-enforcement": {

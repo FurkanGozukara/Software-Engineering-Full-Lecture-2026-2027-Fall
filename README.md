@@ -15,6 +15,7 @@
 | 7 — Collaboration, Version History, and Reviewable Change | [Watch](https://www.youtube.com/watch?v=6aCc7uEiLO0) · 41:47 | [Deck](site/weeks/week-07.html) · [PDF](site/pdf/week-07.pdf) |
 | 8 — Testing Behavior and Building Credible Evidence | Video to follow | [Deck](site/weeks/week-08.html) · [PDF](site/pdf/week-08.pdf) |
 | 9 — Security, Privacy, and Trustworthy Dependencies | Video to follow | [Deck](site/weeks/week-09.html) · [PDF](site/pdf/week-09.pdf) |
+| 10 — Automated Delivery and Evidence-Based Release | Video to follow | [Deck](site/weeks/week-10.html) · [PDF](site/pdf/week-10.pdf) |
 
 ## Quick start (no installation)
 
@@ -28,7 +29,7 @@ printable notes are in `site/pdf/`. Keyboard: Right/Left arrows change the page,
 the demonstration, `?` shows the help. Optional local server for clean links:
 `python scripts/serve.py --root site` and open `http://127.0.0.1:8000/`.
 
-Status: Weeks 1 to 9 are complete (deck, PDF, scene guide, completion record). The other weeks are
+Status: Weeks 1 to 10 are complete (deck, PDF, scene guide, completion record). The other weeks are
 added one at a time; the index marks them as in preparation until then.
 
 A fourteen-lecture introduction to software engineering for a general audience, with interactive decks and printable reading copies. Campus Rooms is the fictional worked example, with short comparisons showing how the principles apply to other software. The teaching plan is in `plan/`; the student-facing site is `site/`.
