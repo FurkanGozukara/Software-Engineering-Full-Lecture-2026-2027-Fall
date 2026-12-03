@@ -19,6 +19,12 @@ Week 8 check, 4 November 2026: the main landing page was accessible and identifi
 
 https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics
 
+Week 9 check, 13 November 2026: the landing page was accessible; it names SWEBOK V4.0 as the latest version, identified as v4.0a since the 25 September 2025 update. The guide itself was not re-audited.
+
+Week 10 check, 22 November 2026: the automated fetcher received HTTP 403, but the landing page was accessible with a browser user agent; it still names SWEBOK V4.0 as the latest version, identified as v4.0a since the 25 September 2025 update. The page also names Version 5.0 as an upcoming milestone and invites participation in its development; no V5 draft or edition is offered there. The guide itself was not re-audited.
+
+Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and remains the SWEBOK entry page; the guide itself was not re-audited.
+
 Use: curriculum.
 
 S02 | ACM / IEEE-CS / AAAI — COMPUTER SCIENCE CURRICULA 2023, FINAL REPORT
@@ -31,6 +37,12 @@ Final curriculum reference, published in 2024. Final-report landing page recheck
 Week 7 check, 28 October 2026: the official final-report landing page was accessible and still identifies CS2023 as the final report. The linked full report was not re-audited.
 
 Week 8 check, 4 November 2026: the landing page was accessible and still presents CS2023 as the final report.
+
+Week 9 check, 13 November 2026: the landing page was accessible and still presents CS2023 as the final report.
+
+Week 10 check, 22 November 2026: the landing page was accessible and still presents CS2023 as the final report; it names no newer version or draft. The linked full report was not re-audited.
+
+Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report. The linked full report was not re-audited.
 
 Use: curriculum.
 
@@ -135,6 +147,8 @@ https://owasp.org/Top10/2025/
 
 2025 released edition, identified as current by OWASP. Awareness guidance; not an exhaustive application verification standard.
 
+Week 9 check, 13 November 2026: the URL redirects to https://top10.owasp.org/2025, which presents the 2025 edition as current. Category names used in Week 9: A01:2025 Broken Access Control, A03:2025 Software Supply Chain Failures, A05:2025 Injection, A09:2025 Security Logging and Alerting Failures, A10:2025 Mishandling of Exceptional Conditions.
+
 Use: curriculum.
 
 S14 | NIST — SP800-218, SECURE SOFTWARE DEVELOPMENT FRAMEWORK1.1
@@ -143,6 +157,8 @@ S14 | NIST — SP800-218, SECURE SOFTWARE DEVELOPMENT FRAMEWORK1.1
 https://csrc.nist.gov/pubs/sp/800/218/final
 
 Final publication, February 2022. Secure-development baseline used in this plan.
+
+Week 9 check, 13 November 2026: the page still lists SP 800-218 (Final), February 2022, with no withdrawal note.
 
 Use: curriculum.
 
@@ -153,6 +169,8 @@ https://csrc.nist.gov/pubs/sp/800/218/r1/ipd
 
 17 December 2025 initial public draft; comment period closed 30 January 2026. Rechecked 22 September 2026: the NIST publication page still labels it an initial public draft. Currency watch item, not a replacement final standard.
 
+Week 9 check, 13 November 2026: still labeled Initial Public Draft (17 December 2025; comment period closed 30 January 2026); no later draft or final version is listed.
+
 Use: curriculum.
 
 S16 | SLSA — SPECIFICATION V1.2
@@ -162,6 +180,10 @@ https://slsa.dev/spec/v1.2/
 
 Approved Version 1.2, status rechecked on the official specification page on 22 September 2026. Used for provenance and build-integrity concepts, including distinct source and build concerns; no maturity-level certification is claimed.
 
+Week 9 check, 13 November 2026: Version 1.2 is still marked Approved; the specification index lists v1.1 and a working draft, and no newer approved version.
+
+Week 10 check, 22 November 2026: Version 1.2 is still marked Approved; the specification index lists v1.1 and an unnumbered Working Draft (status Draft), and no newer approved version.
+
 Use: curriculum.
 
 S17 | DORA — SOFTWARE DELIVERY PERFORMANCE METRICS
@@ -170,6 +192,8 @@ S17 | DORA — SOFTWARE DELIVERY PERFORMANCE METRICS
 https://dora.dev/guides/dora-metrics/
 
 Updated 5 January 2026; rechecked 22 September 2026. Five-measure terminology and application/service-level interpretation remain on the official guide. Course event data are original simulations. Do not use these measures to rank individual developers.
+
+Week 10 check, 22 November 2026: the guide still shows "Last updated: January 5, 2026" and lists the five measures change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate. Definitions used in Week 10: failed deployment recovery time is the time to recover from a deployment that fails and requires immediate intervention; deployment rework rate is the ratio of deployments that are unplanned but happen as a result of an incident in production. The guide states that the metrics are meant to be applied at the application or service level.
 
 Use: curriculum.
 
@@ -198,6 +222,8 @@ https://opentelemetry.io/docs/concepts/signals/
 
 Living official documentation. The lecture selects logs, metrics, and traces; the source covers additional signals.
 
+Week 11 check, 2 December 2026: the official Signals page (HTTP 200) lists Traces, Metrics, Logs and Baggage as supported signals, with Events and Profiles in development or proposal. The lecture keeps its focus on logs, metrics and traces.
+
 Use: curriculum.
 
 S21 | GOOGLE SRE — SERVICE LEVEL OBJECTIVES
@@ -207,6 +233,8 @@ https://sre.google/sre-book/service-level-objectives/
 
 Primary practitioner reference. Supports indicator/objective distinctions; the course objective and data are fictional.
 
+Week 11 check, 2 December 2026: Chapter 4 (Service Level Objectives) remains accessible (HTTP 200) with Indicators, Objectives and Agreements sections intact.
+
 Use: curriculum.
 
 S22 | GOOGLE SRE — MONITORING DISTRIBUTED SYSTEMS
@@ -215,6 +243,8 @@ S22 | GOOGLE SRE — MONITORING DISTRIBUTED SYSTEMS
 https://sre.google/sre-book/monitoring-distributed-systems/
 
 Primary practitioner reference. Supports symptom-oriented monitoring and actionable interpretation.
+
+Week 11 check, 2 December 2026: Chapter 6 (Monitoring Distributed Systems) remains accessible (HTTP 200), including Symptoms Versus Causes and The Four Golden Signals.
 
 Use: curriculum.
 
@@ -423,6 +453,8 @@ https://sre.google/workbook/alerting-on-slos/
 
 Primary practitioner reference, retrieved 17 September 2026. Defines burn rate as how fast, relative to the SLO, a service consumes its error budget; a burn rate of 1 uses the whole budget exactly at the end of the window. Recommends multiwindow, multi-burn-rate alerts. Used for the Week 11 error-budget and alerting scenes; the course objective and events are fictional.
 
+Week 11 check, 2 December 2026: Chapter 5 (Alerting on SLOs) remains accessible (HTTP 200), including Alerting Considerations and Ways to Alert on Significant Events.
+
 Use: curriculum.
 
 S46 | ISO/IEC 25010:2023 — SQUARE PRODUCT QUALITY MODEL
@@ -441,6 +473,8 @@ https://www.kvkk.gov.tr/Icerik/7456/Purpose-and-Scope-of-The-Personal-Data-Prote
 
 Official English booklet of the authority, retrieved 17 September 2026 (served as a PDF). Law No. 6698 on the Protection of Personal Data, 2016. Used for one context line in the Week 9 privacy scene; not legal advice.
 
+Week 9 check, 13 November 2026: the URL now redirects to the authority's PDF booklet with the same title; Law No. 6698 is unchanged.
+
 Use: curriculum.
 
 S48 | EUROPEAN UNION — REGULATION (EU) 2016/679, GENERAL DATA PROTECTION REGULATION
@@ -449,6 +483,8 @@ S48 | EUROPEAN UNION — REGULATION (EU) 2016/679, GENERAL DATA PROTECTION REGUL
 https://eur-lex.europa.eu/eli/reg/2016/679/oj
 
 Official EUR-Lex text, retrieved 17 September 2026. Article 5(1)(c) sets data minimisation (adequate, relevant and limited to what is necessary) and Article 5(1)(e) storage limitation. Used for one context line in the Week 9 privacy scene; not legal advice.
+
+Week 9 check, 13 November 2026: the official text was read in a browser (scripted fetches receive an anti-bot response); Article 5(1)(c) and 5(1)(e) wording confirmed.
 
 Use: curriculum.
 
@@ -460,6 +496,8 @@ https://eur-lex.europa.eu/eli/reg/2024/2847/oj
 Official EUR-Lex text of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements, retrieved 17 September 2026. Annex I Part II requires manufacturers to identify and document components and draw up a software bill of materials. Dates rechecked 22 September 2026 against the European Commission page below (updated 7 September 2026): in force 10 December 2024, reporting obligations from 11 September 2026, main obligations from 11 December 2027. Week 9 distinguishes the reporting start from the main component-documentation obligations and leaves scope/exemptions explicit; it does not imply all websites are covered. Legal context only.
 
 https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
+
+Week 9 check, 13 November 2026: the Commission page still gives entry into force 10 December 2024, reporting obligations from 11 September 2026 and main obligations from 11 December 2027.
 
 Use: curriculum.
 
@@ -478,6 +516,8 @@ S51 | OWASP — APPLICATION SECURITY VERIFICATION STANDARD
 https://owasp.org/projects/asvs
 
 Retrieved 22 September 2026. The official page identifies ASVS 5.0.0 as the stable version and describes its use for application technical security verification requirements. Used in Week 9 to connect a risk with a checkable control expectation and evidence, distinct from Top 10 awareness and SSDF process practices. No complete standard audit or conformance claim.
+
+Week 9 check, 13 November 2026: the project page (now https://asvs.owasp.org/) identifies ASVS 5.0.0, published 30 May 2025, as the stable release. Requirements used in Week 9, read from the v5.0.0 release text: 8.2.2 (data-specific access only for consumers with explicit permission to those data items) and 8.3.1 (authorization enforced at a trusted service layer, not by client-side controls); the deck paraphrases them.
 
 Use: curriculum.
 
@@ -515,6 +555,8 @@ https://sre.google/sre-book/handling-overload/
 
 Primary practitioner chapter, retrieved 22 September 2026. Supports overload handling, admission decisions and graceful degradation in Week 11. The course preserves its own fictional booking invariants and does not copy the chapter's service capacities or imply a universal threshold.
 
+Week 11 check, 2 December 2026: Chapter 21 (Handling Overload) remains accessible (HTTP 200), including Per-Customer Limits, Client-Side Throttling, Criticality and Handling Overload Errors.
+
 Use: curriculum.
 
 S56 | GOOGLE SRE — DATA INTEGRITY
@@ -550,6 +592,8 @@ S59 | POSTGRESQL GLOBAL DEVELOPMENT GROUP - INDEXES, INTRODUCTION
 https://www.postgresql.org/docs/18/indexes-intro.html
 
 Official documentation retrieved 22 September 2026 through /docs/current/indexes-intro.html, which identified version 18; the versioned link preserves that reference. Supports the optional Week 11 comparison of a table scan with an index, the query planner's choice and index maintenance overhead. The course comparison is qualitative and original; it imports no benchmark, command sequence or universal performance result.
+
+Week 11 check, 2 December 2026: PostgreSQL 18 Section 11.1 (Introduction to Indexes) remains accessible (HTTP 200).
 
 Use: curriculum.
 

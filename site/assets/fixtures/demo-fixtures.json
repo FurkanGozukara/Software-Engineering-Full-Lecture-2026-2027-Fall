@@ -6875,6 +6875,99 @@
     "980",
     "98%",
     "99%"
+   ],
+   "opening": {
+    "kind": "simulated teaching opening, aligned with req-7f3a and booking_SLO",
+    "request_id": "req-7f3a",
+    "release": "A-101",
+    "user": "U-01",
+    "room": "C101",
+    "slot": "10:00 to 11:00",
+    "wait_ms": 2400,
+    "headline_checks": [
+     {
+      "label": "HTTP status",
+      "value": "200 OK · Confirmed",
+      "note": "Request returned a valid confirmation"
+     },
+     {
+      "label": "Average latency",
+      "value": "200 ms",
+      "note": "Mean across recent requests looks fast"
+     },
+     {
+      "label": "Health check",
+      "value": "Passing",
+      "note": "Process responds on /health"
+     }
+    ],
+    "headline_answers": "The green summary says the server answered and the mean looks low. It hides Ari's 2.4 s wait and why it happened.",
+    "open_questions": [
+     {
+      "question": "Did Ari's 2.4 s booking meet our user promise?",
+      "scene": "define-good-service"
+     },
+     {
+      "question": "How can a 200 ms average hide a slow tail?",
+      "scene": "latency-is-a-distribution"
+     },
+     {
+      "question": "Which signal isolates where the 2,400 ms went?",
+      "scene": "correlate-the-observations"
+     }
+    ]
+   },
+   "example_timings_ms": {
+    "kind": "simulated teaching timings for the four classification cases",
+    "timely correct conflict rejection": 400,
+    "fast incorrect confirmation of an overlap": 200,
+    "correct response after 2.4 seconds": 2400,
+    "health check": 15
+   },
+   "snippets": [
+    {
+     "name": "Q-02 good-event classification",
+     "function": "classify_booking_event",
+     "code": "def classify_booking_event(eligible, correct, latency_ms):\n    if not eligible:\n        return \"excluded\"\n    if correct and latency_ms <= 2000:\n        return \"good\"\n    return \"bad\"\n",
+     "cases": [
+      {
+       "label": "timely conflict rejection",
+       "args": [
+        true,
+        true,
+        400
+       ],
+       "expected": "good"
+      },
+      {
+       "label": "fast overlap confirmation",
+       "args": [
+        true,
+        false,
+        200
+       ],
+       "expected": "bad"
+      },
+      {
+       "label": "correct but slow (2.4 s)",
+       "args": [
+        true,
+        true,
+        2400
+       ],
+       "expected": "bad"
+      },
+      {
+       "label": "health check",
+       "args": [
+        false,
+        true,
+        15
+       ],
+       "expected": "excluded"
+      }
+     ]
+    }
    ]
   },
   "w11/latency-is-a-distribution": {
@@ -6939,7 +7032,40 @@
      }
     ],
     "lesson": "the user's report is about the email, not the booking"
-   }
+   },
+   "redaction": {
+    "kind": "simulated log redaction rule",
+    "kept_fields": [
+     "request_id",
+     "release",
+     "level",
+     "event",
+     "pool_waiting"
+    ],
+    "omitted_fields": [
+     "session_token",
+     "user_email",
+     "raw_payload"
+    ]
+   },
+   "changed_request_id": "req-9c12",
+   "signal_roles": [
+    {
+     "signal": "Metric",
+     "answers": "How many requests slowed down, and when?",
+     "leaves_open": "Which step inside the request waited"
+    },
+    {
+     "signal": "Trace",
+     "answers": "Which span along req-7f3a spent the 2,300 ms?",
+     "leaves_open": "Why the storage pool ran out of slots"
+    },
+    {
+     "signal": "Structured log",
+     "answers": "What event occurred at that step (pool_waiting = 17)?",
+     "leaves_open": "How widespread the symptom is across all traffic"
+    }
+   ]
   },
   "w11/retry-amplification": {
    "data_ref": "retry_model",
@@ -8927,6 +9053,173 @@
     "A-101"
    ]
   },
+  "w10/continuous-does-not-mean-uncontrolled": {
+   "kind": "Original course-authored comparison; no vendor, product or real pipeline",
+   "reviewed": "22 November 2026",
+   "misconception": "Tests run automatically on every push",
+   "shared_steps": [
+    "Merge small changes into shared work often",
+    "Build and check every merge"
+   ],
+   "lanes": [
+    {
+     "name": "Continuous integration",
+     "own_step": null,
+     "decision": "Production release: a separate decision"
+    },
+    {
+     "name": "Continuous delivery",
+     "own_step": "Keep every passing change releasable",
+     "decision": "Production release: a person decides when"
+    },
+    {
+     "name": "Continuous deployment",
+     "own_step": "Every change that passes the declared gates goes out",
+     "decision": "Production release: automatic, by the declared gates"
+    }
+   ],
+   "changed": {
+    "label": "The continuous deployment pipeline gains an explicit human release decision; build and checks stay automated",
+    "becomes": "Continuous delivery",
+    "decision": "Production release: a person decides when",
+    "unchanged": "build automation, verification automation and the declared gates"
+   },
+   "sufficiency": "Neither label says whether the checks are enough. That depends on what each gate checks.",
+   "deck_shows": [
+    "Continuous delivery",
+    "Continuous deployment"
+   ]
+  },
+  "w10/feedback-after-release": {
+   "kind": "Original course-authored scenario; simulated workload shares and response times, no measurement",
+   "reviewed": "22 November 2026",
+   "release": "A-101",
+   "requests": {
+    "single": "single-day room search",
+    "week": "week-view search across all rooms"
+   },
+   "test_mix": {
+    "single-day room search": 100,
+    "week-view search across all rooms": 0
+   },
+   "production_mix": {
+    "single-day room search": 70,
+    "week-view search across all rooms": 30
+   },
+   "response_seconds": {
+    "single-day room search": 0.2,
+    "week-view search across all rooms": 1.4,
+    "label": "simulated typical responses"
+   },
+   "slow_path": "a week view reads seven days for every room, a path the test workload never ran",
+   "loop": [
+    "Requirements and capacity assumptions",
+    "Checks on the test workload",
+    "Release A-101",
+    "Production observations"
+   ],
+   "new_check": "a load check whose request mix includes week-view searches at 30%",
+   "assumption": {
+    "before": "every search covers one day",
+    "after": "about a third of searches cover a whole week"
+   },
+   "earlier_checks": "The earlier checks still hold for what they examined: correct results for single-day searches.",
+   "factors": [
+    {
+     "factor": "Artifact",
+     "before": "A-101",
+     "after": "A-101"
+    },
+    {
+     "factor": "Configuration",
+     "before": "production settings",
+     "after": "production settings"
+    },
+    {
+     "factor": "Workload",
+     "before": "100% single-day searches",
+     "after": "70% single-day, 30% week-view"
+    }
+   ],
+   "distinguish": [
+    {
+     "vary": "the workload only",
+     "keep": "A-101 and the settings",
+     "shows": "the slowdown follows the week-view share: a demand effect"
+    },
+    {
+     "vary": "the settings only",
+     "keep": "A-101 and the workload",
+     "shows": "whether a setting changes the slow path"
+    },
+    {
+     "vary": "the artifact only",
+     "keep": "the settings and the workload",
+     "shows": "whether a code change caused it"
+    }
+   ],
+   "deck_shows": [
+    "A-101",
+    "week-view"
+   ]
+  },
+  "w10/release-rationale": {
+   "kind": "Original course-authored release record; no real release or team",
+   "reviewed": "22 November 2026",
+   "record": [
+    {
+     "field": "Intended behavior",
+     "value": "a booking of exactly 120 minutes is accepted (R-02: 30 through 120 minutes)"
+    },
+    {
+     "field": "Checked artifact",
+     "value": "A-101 from r7 and lock L1; focused and broader checks passed"
+    },
+    {
+     "field": "Affected users",
+     "value": "everyone who books a 120-minute slot; other durations behave as before"
+    },
+    {
+     "field": "Compatibility",
+     "value": "no stored-format change; the previous artifact reads every record"
+    },
+    {
+     "field": "Known limitations",
+     "value": "week-view search load is not yet in the representative checks"
+    },
+    {
+     "field": "Exposure plan",
+     "value": "all users at once; quick_rebook stays switched off"
+    },
+    {
+     "field": "Monitoring question",
+     "value": "are 120-minute requests confirmed, and 121-minute requests still rejected?"
+    },
+    {
+     "field": "Recovery plan",
+     "value": "redeploy the previous artifact; nothing to migrate back"
+    }
+   ],
+   "decision": "Ready for all users",
+   "variant": {
+    "label": "Same checks, same artifact; the release also changes the stored booking format, so the previous artifact cannot read new records",
+    "changes": {
+     "Compatibility": "the stored format changes; the previous artifact cannot read new records",
+     "Exposure plan": "a 5% cohort first; widen only after the monitoring question is answered",
+     "Recovery plan": "no safe rollback: a forward correction only"
+    },
+    "added_evidence": [
+     "a forward correction, checked and ready before release",
+     "a compatibility check: can the previous artifact read the new records?",
+     "a stop condition for the first cohort"
+    ],
+    "decision": "Ready for a 5% cohort, not yet for everyone"
+   },
+   "deck_shows": [
+    "A-101",
+    "R-02"
+   ]
+  },
   "w11/hypothesis-before-fix": {
    "curriculum_refinement": {
     "kind": "simulated, original course-authored comparison",
@@ -8958,6 +9251,50 @@
     ],
     "next_evidence": "representative read/write workload with measured user outcomes",
     "scope": "Operation counts alone are not elapsed-time measurements."
+   },
+   "hypotheses": [
+    {
+     "id": "slow-storage",
+     "cause": "Slow storage wait",
+     "predicted": "Long storage wait span plus waiting connections in pool",
+     "evidence_full": "storage wait 2,300 ms; pool_waiting = 17",
+     "verdict_full": "supported",
+     "evidence_no_trace": "latency 2,400 ms; pool_waiting = 17 (no span breakdown)",
+     "verdict_no_trace": "open"
+    },
+    {
+     "id": "identity-failure",
+     "cause": "Identity dependency failure",
+     "predicted": "Long or failing identity span before policy runs",
+     "evidence_full": "identity span finished in 40 ms with no error",
+     "verdict_full": "ruled out",
+     "evidence_no_trace": "no identity log seen (collection may be incomplete)",
+     "verdict_no_trace": "open"
+    },
+    {
+     "id": "request-capacity",
+     "cause": "Exhausted request capacity",
+     "predicted": "Requests queue before entering identity or policy",
+     "evidence_full": "identity started promptly; queue sits at storage pool",
+     "verdict_full": "narrowed",
+     "evidence_no_trace": "no trace to place where queueing occurred",
+     "verdict_no_trace": "open"
+    }
+   ],
+   "lookup_qualitative": {
+    "kind": "simulated qualitative comparison, no benchmark timings",
+    "sizes": [
+     {
+      "label": "Small table (1 day of bookings)",
+      "scan": "Checks every row; few rows exist",
+      "index": "Follows room-time index; extra write upkeep"
+     },
+     {
+      "label": "Large table (full term of bookings)",
+      "scan": "Work grows with every stored booking",
+      "index": "Examines only matching room-time subset; write upkeep stays"
+     }
+    ]
    }
   },
   "w13/context-and-unknowns": {
@@ -11056,173 +11393,6 @@
     "assert duration_ok(120) == True"
    ]
   },
-  "w10/continuous-does-not-mean-uncontrolled": {
-   "kind": "Original course-authored comparison; no vendor, product or real pipeline",
-   "reviewed": "22 November 2026",
-   "misconception": "Tests run automatically on every push",
-   "shared_steps": [
-    "Merge small changes into shared work often",
-    "Build and check every merge"
-   ],
-   "lanes": [
-    {
-     "name": "Continuous integration",
-     "own_step": null,
-     "decision": "Production release: a separate decision"
-    },
-    {
-     "name": "Continuous delivery",
-     "own_step": "Keep every passing change releasable",
-     "decision": "Production release: a person decides when"
-    },
-    {
-     "name": "Continuous deployment",
-     "own_step": "Every change that passes the declared gates goes out",
-     "decision": "Production release: automatic, by the declared gates"
-    }
-   ],
-   "changed": {
-    "label": "The continuous deployment pipeline gains an explicit human release decision; build and checks stay automated",
-    "becomes": "Continuous delivery",
-    "decision": "Production release: a person decides when",
-    "unchanged": "build automation, verification automation and the declared gates"
-   },
-   "sufficiency": "Neither label says whether the checks are enough. That depends on what each gate checks.",
-   "deck_shows": [
-    "Continuous delivery",
-    "Continuous deployment"
-   ]
-  },
-  "w10/feedback-after-release": {
-   "kind": "Original course-authored scenario; simulated workload shares and response times, no measurement",
-   "reviewed": "22 November 2026",
-   "release": "A-101",
-   "requests": {
-    "single": "single-day room search",
-    "week": "week-view search across all rooms"
-   },
-   "test_mix": {
-    "single-day room search": 100,
-    "week-view search across all rooms": 0
-   },
-   "production_mix": {
-    "single-day room search": 70,
-    "week-view search across all rooms": 30
-   },
-   "response_seconds": {
-    "single-day room search": 0.2,
-    "week-view search across all rooms": 1.4,
-    "label": "simulated typical responses"
-   },
-   "slow_path": "a week view reads seven days for every room, a path the test workload never ran",
-   "loop": [
-    "Requirements and capacity assumptions",
-    "Checks on the test workload",
-    "Release A-101",
-    "Production observations"
-   ],
-   "new_check": "a load check whose request mix includes week-view searches at 30%",
-   "assumption": {
-    "before": "every search covers one day",
-    "after": "about a third of searches cover a whole week"
-   },
-   "earlier_checks": "The earlier checks still hold for what they examined: correct results for single-day searches.",
-   "factors": [
-    {
-     "factor": "Artifact",
-     "before": "A-101",
-     "after": "A-101"
-    },
-    {
-     "factor": "Configuration",
-     "before": "production settings",
-     "after": "production settings"
-    },
-    {
-     "factor": "Workload",
-     "before": "100% single-day searches",
-     "after": "70% single-day, 30% week-view"
-    }
-   ],
-   "distinguish": [
-    {
-     "vary": "the workload only",
-     "keep": "A-101 and the settings",
-     "shows": "the slowdown follows the week-view share: a demand effect"
-    },
-    {
-     "vary": "the settings only",
-     "keep": "A-101 and the workload",
-     "shows": "whether a setting changes the slow path"
-    },
-    {
-     "vary": "the artifact only",
-     "keep": "the settings and the workload",
-     "shows": "whether a code change caused it"
-    }
-   ],
-   "deck_shows": [
-    "A-101",
-    "week-view"
-   ]
-  },
-  "w10/release-rationale": {
-   "kind": "Original course-authored release record; no real release or team",
-   "reviewed": "22 November 2026",
-   "record": [
-    {
-     "field": "Intended behavior",
-     "value": "a booking of exactly 120 minutes is accepted (R-02: 30 through 120 minutes)"
-    },
-    {
-     "field": "Checked artifact",
-     "value": "A-101 from r7 and lock L1; focused and broader checks passed"
-    },
-    {
-     "field": "Affected users",
-     "value": "everyone who books a 120-minute slot; other durations behave as before"
-    },
-    {
-     "field": "Compatibility",
-     "value": "no stored-format change; the previous artifact reads every record"
-    },
-    {
-     "field": "Known limitations",
-     "value": "week-view search load is not yet in the representative checks"
-    },
-    {
-     "field": "Exposure plan",
-     "value": "all users at once; quick_rebook stays switched off"
-    },
-    {
-     "field": "Monitoring question",
-     "value": "are 120-minute requests confirmed, and 121-minute requests still rejected?"
-    },
-    {
-     "field": "Recovery plan",
-     "value": "redeploy the previous artifact; nothing to migrate back"
-    }
-   ],
-   "decision": "Ready for all users",
-   "variant": {
-    "label": "Same checks, same artifact; the release also changes the stored booking format, so the previous artifact cannot read new records",
-    "changes": {
-     "Compatibility": "the stored format changes; the previous artifact cannot read new records",
-     "Exposure plan": "a 5% cohort first; widen only after the monitoring question is answered",
-     "Recovery plan": "no safe rollback: a forward correction only"
-    },
-    "added_evidence": [
-     "a forward correction, checked and ready before release",
-     "a compatibility check: can the previous artifact read the new records?",
-     "a stop condition for the first cohort"
-    ],
-    "decision": "Ready for a 5% cohort, not yet for everyone"
-   },
-   "deck_shows": [
-    "A-101",
-    "R-02"
-   ]
-  },
   "w09/trusted-enforcement": {
    "kind": "Original fictional teaching fixtures; no real system, person, advisory or vulnerability",
    "reviewed": "13 November 2026",
@@ -11496,6 +11666,188 @@
    "deck_shows": [
     "R-04",
     "Confirmed"
+   ]
+  },
+  "w11/mitigate-and-communicate": {
+   "kind": "simulated, original course-authored incident response scenario",
+   "stages": [
+    {
+     "id": "detect",
+     "label": "Detect",
+     "phase": "immediate",
+     "detail": "Q-02 bad events jump; req-7f3a takes 2,400 ms"
+    },
+    {
+     "id": "assess",
+     "label": "Assess impact",
+     "phase": "immediate",
+     "detail": "Booking confirmations slow; preserve traces and logs"
+    },
+    {
+     "id": "mitigate",
+     "label": "Mitigate",
+     "phase": "immediate",
+     "detail": "Reduce user harm without erasing evidence"
+    },
+    {
+     "id": "verify",
+     "label": "Verify recovery",
+     "phase": "immediate",
+     "detail": "Confirm good-event rate and pool queue recover"
+    },
+    {
+     "id": "communicate",
+     "label": "Communicate",
+     "phase": "immediate",
+     "detail": "Share verified impact and uncertainty accurately"
+    },
+    {
+     "id": "investigate",
+     "label": "Investigate",
+     "phase": "later",
+     "detail": "Analyze preserved traces and logs after service stabilizes"
+    }
+   ],
+   "roles": [
+    {
+     "role": "Incident coordinator",
+     "job": "Tracks impact, sequences actions, keeps one clear picture"
+    },
+    {
+     "role": "Operator",
+     "job": "Applies the chosen mitigation and checks recovery evidence"
+    },
+    {
+     "role": "Communicator",
+     "job": "Publishes accurate updates limited to verified facts"
+    }
+   ],
+   "small_team_note": "Small teams may combine roles, but an explicit handoff prevents contradictory changes and unsupported status updates.",
+   "safe_mitigation": {
+    "action": "Roll back exposure of quick_rebook and cap storage-pool retry burst",
+    "why_safe": "Booking format is unchanged; R-01 overlap rule remains enforced",
+    "verification": "Pool waiting drops from 17 to 0; bookings finish within 2 s",
+    "status_message": "Booking confirmations slowed between 10:05 and 10:18. Exposure rollback restored normal speed; cause review continues."
+   },
+   "unsafe_rollback": {
+    "blocker": "Code rollback is unsafe: 300 stored bookings use a newer format the previous release cannot read",
+    "alternative": "Keep A-101 running; disable nonessential week-view search and shed excess retry traffic",
+    "why_safe": "Stored records stay readable and R-01 prevents overlapping confirmations",
+    "verification": "Core single-day booking returns within 2 s; week-view search shows honest temporary unavailability",
+    "status_message": "Core room booking is working normally. Week-view search is paused temporarily while we protect booking storage."
+   }
+  },
+  "w11/actionable-alerts": {
+   "kind": "simulated, original course-authored alerting comparison, aligned with booking_SLO",
+   "noisy_stream": [
+    {
+     "time": "09:12",
+     "text": "CPU 82% on app-2",
+     "decision": "None stated"
+    },
+    {
+     "time": "09:19",
+     "text": "CPU 79% on app-1",
+     "decision": "None stated"
+    },
+    {
+     "time": "09:27",
+     "text": "Memory 71% on app-2",
+     "decision": "None stated"
+    }
+   ],
+   "actionable_alert": {
+    "promise": "Q-02: >= 99% good eligible bookings within 2 s",
+    "service": "Booking (release A-101)",
+    "condition": "Fast error-budget burn confirmed across short and long windows",
+    "next_question": "Inspect correlated trace wait spans and storage pool_waiting depth",
+    "response": "Mitigate storage pressure first; keep R-01 intact"
+   },
+   "counterexamples": [
+    {
+     "id": "high-cpu-ok",
+     "label": "High CPU, healthy users",
+     "cpu_pct": 88,
+     "good_pct": 99.6,
+     "p95_ms": 190,
+     "verdict": "No urgent page: batch cache warm-up uses CPU while bookings meet Q-02."
+    },
+    {
+     "id": "low-cpu-failing",
+     "label": "Low CPU, failing bookings",
+     "cpu_pct": 22,
+     "good_pct": 94.0,
+     "p95_ms": 2400,
+     "verdict": "Urgent impact missed by CPU: workers wait on storage pool while Q-02 fails."
+    }
+   ],
+   "burn_rate": {
+    "window_days": 7,
+    "allowance": 10,
+    "observed_bad": 20,
+    "burn_rate": 2,
+    "fresh_window_days": 3.5,
+    "corroborating_windows": "Pair a short window (rapid detection) with a longer window (confirms sustained burn).",
+    "urgency_factors": [
+     "User impact severity",
+     "Remaining error budget in the current window",
+     "Corroborating observation windows"
+    ]
+   }
+  },
+  "w11/learn-after-the-incident": {
+   "kind": "simulated, original course-authored post-incident learning comparison",
+   "timeline": [
+    {
+     "stage": "Condition",
+     "detail": "Real traffic shifted to 35% week-view searches; storage pool limit was untested under that mix"
+    },
+    {
+     "stage": "Observation",
+     "detail": "Average latency stayed near 200 ms while p95 and req-7f3a reached 2,400 ms (pool_waiting = 17)"
+    },
+    {
+     "stage": "Decision",
+     "detail": "Immediate client retries added 7 duplicate attempts to the same congested dependency"
+    },
+    {
+     "stage": "Follow-through",
+     "detail": "Mitigation restored service first; preserved packet enabled testable system fixes"
+    }
+   ],
+   "facts": [
+    "req-7f3a spent 2,300 ms in storage wait with pool_waiting = 17 on release A-101.",
+    "Over 7 days, 20 of 1,000 eligible bookings missed Q-02 (98% vs 99% objective).",
+    "Immediate retries peaked the toy queue at 7 attempts and caused 7 duplicate effects."
+   ],
+   "open_hypotheses": [
+    "Whether adding a room-time index reduces week-view wait enough to justify write overhead under representative traffic.",
+    "Whether other endpoints share the same storage pool under peak term-start demand."
+   ],
+   "vague_action": {
+    "text": "Be more careful with storage changes and watch dashboards more closely.",
+    "gaps": [
+     "No specific system safeguard changes",
+     "No named owner role",
+     "No test or evidence that could show reduced risk"
+    ]
+   },
+   "verifiable_actions": [
+    {
+     "change": "Bound retries to 1 attempt with 2-round backoff and circuit open at 4 timeouts",
+     "owner_role": "Booking service owner",
+     "verification": "Deterministic queue test shows peak <= 3 and 0 duplicate effects"
+    },
+    {
+     "change": "Replace raw CPU paging with multi-window Q-02 burn-rate alert",
+     "owner_role": "Reliability / operations role",
+     "verification": "Simulated bad-event replay triggers actionable alert; high-CPU healthy load stays quiet"
+    },
+    {
+     "change": "Add compatibility and week-view workload checks before release exposure",
+     "owner_role": "Release owner",
+     "verification": "Release record blocks unsafe rollback and logs workload check result before Week 12 migration"
+    }
    ]
   }
  },
