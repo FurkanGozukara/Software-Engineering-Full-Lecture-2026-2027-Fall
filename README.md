@@ -1,5 +1,7 @@
 # Software Engineering course site
 
+**Full course page with every lecture, chapter notes and transcripts:** [Software Engineering Full Course: Requirements, Design, Testing & Delivery (14 Lectures)](https://furkangozukara.com/playlists/software-engineering-full-course-requirements-design-testing-delivery/)
+
 ## Watch the lectures
 
 [Open the full course playlist](https://www.youtube.com/playlist?list=PLS3U3BEQ-9C0).
