@@ -7114,7 +7114,53 @@
    ],
    "observed_defect": "accepts 121 minutes",
    "required": "R-02: 121 rejected",
-   "correction_is_refactoring": false
+   "correction_is_refactoring": false,
+   "deck": {
+    "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+    "legacy_location": "Booking handler",
+    "required_rule": "R-02: 30 through 120 minutes inclusive",
+    "observations": [
+     {
+      "minutes": 29,
+      "observed": "rejected",
+      "required": "rejected"
+     },
+     {
+      "minutes": 30,
+      "observed": "accepted",
+      "required": "accepted"
+     },
+     {
+      "minutes": 120,
+      "observed": "accepted",
+      "required": "accepted"
+     },
+     {
+      "minutes": 121,
+      "observed": "accepted",
+      "required": "rejected"
+     },
+     {
+      "minutes": 122,
+      "observed": "rejected",
+      "required": "rejected"
+     }
+    ],
+    "observations_ref": "recomputed by the snippet 'handler copy before the correction' of w12/technical-debt-with-interest",
+    "correction": {
+     "from": "minutes <= 121",
+     "to": "minutes <= 120",
+     "kind": "bug fix: one observable result changes on purpose",
+     "corrected_snippet_ref": "w12/technical-debt-with-interest snippet 'handler copy after the correction'"
+    },
+    "frozen_check": "expects 121 minutes to be accepted",
+    "unrelated_inputs": [
+     29,
+     30,
+     120,
+     122
+    ]
+   }
   },
   "w12/safe-small-change": {
    "extraction_steps": [
@@ -7153,6 +7199,26 @@
      "unknown-outcome handling",
      "operation-key semantics"
     ]
+   },
+   "deck": {
+    "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+    "components": [
+     "UI messages",
+     "Handler",
+     "Policy",
+     "Storage adapter",
+     "Notification handoff"
+    ],
+    "rules_moved": [
+     "duration rule (R-02)",
+     "interval rule (R-01)"
+    ],
+    "rewrite_decision_needs": [
+     "reasons the old path cannot meet",
+     "a transition strategy for running old and new",
+     "evidence that each promise holds again"
+    ],
+    "refactoring_definition": "Externally observable behavior stays the same; the number of edited lines does not decide it."
    }
   },
   "w12/expand-migrate-contract": {
@@ -7230,6 +7296,67 @@
     ],
     "external_effect_limit": "Delivered notifications are not undone",
     "source": "S56"
+   },
+   "deck": {
+    "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+    "both_representation": {
+     "durationMinutes": 60,
+     "start": "10:00",
+     "end": "11:00"
+    },
+    "reader_agreement": {
+     "old_reader": "60 minutes, read from durationMinutes",
+     "new_reader": "10:00 to 11:00, which is 60 minutes"
+    },
+    "rollback": {
+     "expand": "Roll back freely: the old form is still written",
+     "migrate": "Roll back freely: both forms are present",
+     "contract": "No simple rollback: the old reader fails on new-only records",
+     "early": "Rolling the writer back adds no durationMinutes to records written since"
+    },
+    "remaining_old_reader": "Room door display",
+    "backup": {
+     "job_status": "Nightly backup job: succeeded",
+     "recovery_point": "02:00",
+     "destructive_step": "14:00",
+     "destructive_step_label": "Contraction removes durationMinutes",
+     "later_writes": "Bookings confirmed between 02:00 and 14:00",
+     "notification": "Confirmation email to Bo, sent at 11:30",
+     "restore_evidence_status": "Needs a test restore; a successful backup job does not show it",
+     "requirements_status": "Set by the people who rely on Campus Rooms; no target is stated in this example"
+    },
+    "opening": {
+     "booking": {
+      "id": "B-001",
+      "room": "C101",
+      "owner": "U-01",
+      "durationMinutes": 60,
+      "start": "10:00"
+     },
+     "change_request": "Show start and end instead of durationMinutes",
+     "dependents": [
+      {
+       "label": "Rolling release",
+       "detail": "Old and new servers answer side by side for a while",
+       "scene": "expand-migrate-contract"
+      },
+      {
+       "label": "Older consumers",
+       "detail": "Room door display still reads durationMinutes",
+       "scene": "dependency-and-interface-retirement"
+      },
+      {
+       "label": "Stored records",
+       "detail": "Existing bookings carry durationMinutes, not end",
+       "scene": "expand-migrate-contract"
+      },
+      {
+       "label": "Support knowledge",
+       "detail": "Help text and the assistant instructions describe durationMinutes",
+       "scene": "evolution-record"
+      }
+     ]
+    }
    }
   },
   "w12/prioritize-by-consequence": {
@@ -7289,7 +7416,45 @@
       "slow infrequent report"
      ]
     }
-   ]
+   ],
+   "deck": {
+    "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+    "complaints": {
+     "failing authorization edge case": "none reported",
+     "display inconsistency": "most complaints",
+     "fragile dependency update path": "none from users",
+     "slow infrequent report": "a few, from staff"
+    },
+    "reversibility": {
+     "failing authorization edge case": "hard: what was seen stays seen",
+     "display inconsistency": "easy: fixed at the next load",
+     "fragile dependency update path": "medium: slow to roll back",
+     "slow infrequent report": "easy: run it again"
+    },
+    "baseline_rationale": [
+     "Authorization flaw first: high impact and hard to reverse, even on an internal path.",
+     "Dependency path second: high uncertainty, and every later update depends on it.",
+     "Display inconsistency third: the loudest, yet low impact and easy to reverse.",
+     "Slow report last: low impact, monthly, easy to run again."
+    ],
+    "changed_values": {
+     "public": {
+      "item": "failing authorization edge case",
+      "field": "exposure",
+      "value": "public path"
+     },
+     "unsupported": {
+      "item": "fragile dependency update path",
+      "field": "uncertainty",
+      "value": "high and growing: no further fixes"
+     }
+    },
+    "condition_rationale": {
+     "public": "Same order. Public exposure turns the authorization fix into immediate action.",
+     "unsupported": "Dependency path first: no further fixes arrive, so its uncertainty keeps growing. The authorization flaw stays urgent, second."
+    },
+    "scenario_note": "The unsupported dependency is a fictional scenario, not a claim about a real library."
+   }
   },
   "w12/resource-per-useful-outcome": {
    "data_ref": "resources",
@@ -7299,7 +7464,422 @@
    ],
    "deck_shows": [
     "80%"
-   ]
+   ],
+   "deck": {
+    "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+    "conditions_fixed": [
+     {
+      "name": "Correct availability",
+      "detail": "Each search returns the required current availability"
+     },
+     {
+      "name": "Authoritative decision",
+      "detail": "Confirming a booking still checks Storage under R-01"
+     },
+     {
+      "name": "Freshness contract",
+      "detail": "Results include every booking confirmed before the search"
+     }
+    ],
+    "mechanism": "Avoid repeated reads of the same room within one search; cache only inside the freshness contract",
+    "stale_variant": {
+     "label": "Serve cached results past the freshness limit",
+     "reads": "below 2 per search, not counted here",
+     "failure": "Search shows C101 at 10:00 as free after B-001 was confirmed",
+     "authoritative": "Bo's request is rejected under R-01, after a wasted attempt"
+    },
+    "carbon_needs": {
+     "source": "S37",
+     "kind": "sourced, paraphrased",
+     "items": [
+      "energy used",
+      "carbon intensity of that energy",
+      "embodied hardware emissions",
+      "a declared boundary and functional unit"
+     ]
+    },
+    "proxy_label": "Reads per successful search are a resource proxy. Reads are not measured emissions, and no SCI score is calculated."
+   }
+  },
+  "w12/technical-debt-with-interest": {
+   "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+   "candidates": [
+    {
+     "id": "formatter",
+     "label": "Report formatter: long and untidy, no change planned",
+     "verdict": "Untidy, but no future cost is named: not a debt item yet"
+    },
+    {
+     "id": "defect",
+     "label": "The handler accepted 121 minutes",
+     "verdict": "A defect: correct it against R-02"
+    },
+    {
+     "id": "copies",
+     "label": "Duration rule copied into three places",
+     "verdict": "Debt with interest: each R-02 change needs three edits"
+    }
+   ],
+   "copies": [
+    {
+     "where": "Booking handler",
+     "function": "duration_ok"
+    },
+    {
+     "where": "Reminder",
+     "function": "worth_reminding"
+    },
+    {
+     "where": "Web booking form",
+     "function": "form_duration_ok"
+    }
+   ],
+   "snippets": [
+    {
+     "name": "handler copy before the correction",
+     "function": "duration_ok",
+     "code": "def duration_ok(minutes):\n    return minutes >= 30 and minutes <= 121\n",
+     "cases": [
+      {
+       "args": [
+        29
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        30
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        120
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        121
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        122
+       ],
+       "expected": false
+      }
+     ]
+    },
+    {
+     "name": "handler copy after the correction",
+     "function": "duration_ok",
+     "code": "def duration_ok(minutes):\n    return minutes >= 30 and minutes <= 120\n",
+     "cases": [
+      {
+       "args": [
+        29
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        30
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        120
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        121
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        122
+       ],
+       "expected": false
+      }
+     ]
+    },
+    {
+     "name": "reminder copy",
+     "function": "worth_reminding",
+     "code": "def worth_reminding(minutes):\n    return 30 <= minutes <= 2 * 60\n",
+     "cases": [
+      {
+       "args": [
+        29
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        30
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        120
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        121
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        122
+       ],
+       "expected": false
+      }
+     ]
+    },
+    {
+     "name": "web form copy",
+     "function": "form_duration_ok",
+     "code": "def form_duration_ok(minutes):\n    return not (minutes < 30 or minutes > 120)\n",
+     "cases": [
+      {
+       "args": [
+        29
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        30
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        120
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        121
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        122
+       ],
+       "expected": false
+      }
+     ]
+    },
+    {
+     "name": "repaid: one Policy rule",
+     "function": "duration_ok",
+     "code": "def duration_ok(minutes):\n    return 30 <= minutes <= 120\n",
+     "cases": [
+      {
+       "args": [
+        29
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        30
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        120
+       ],
+       "expected": true
+      },
+      {
+       "args": [
+        121
+       ],
+       "expected": false
+      },
+      {
+       "args": [
+        122
+       ],
+       "expected": false
+      }
+     ]
+    }
+   ],
+   "record": {
+    "shortcut": "The R-02 duration rule is copied into the booking handler, the reminder and the web booking form.",
+    "interest": "Each R-02 change needs three coordinated edits and three sets of boundary checks.",
+    "failure_risk": "A missed copy makes the copies disagree about valid bookings; the 121-minute defect was one copy disagreeing with R-02.",
+    "trigger": "A change to the R-02 duration policy.",
+    "repayment": "One Policy duration rule used by all three callers, checked once by the boundary table.",
+    "assumptions": [
+     "How often R-02 changes is an estimate",
+     "All three callers need the same rule"
+    ],
+    "revisit_trigger": "The next R-02 policy change, or the next disagreement found between copies."
+   },
+   "frequency_conditions": {
+    "rare": {
+     "label": "R-02 expected to change rarely",
+     "decision": "Record the item with its revisit trigger; repay it with the next R-02 change."
+    },
+    "frequent": {
+     "label": "R-02 expected to change often",
+     "decision": "Repay now: the three-edit interest is paid at every change."
+    }
+   },
+   "uncertainty_note": "Estimates are uncertain, and another risk may come first: the maintenance portfolio weighs this item against the others."
+  },
+  "w12/dependency-and-interface-retirement": {
+   "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+   "old_interface": "Booking response with durationMinutes",
+   "communication": "Removal date announced to every known consumer, one month ahead",
+   "transition_support": "start and end in every response since the expand release, with a migration note per consumer",
+   "consumers": [
+    {
+     "name": "Booking web app",
+     "baseline": "reads start and end",
+     "verified": "reads start and end, verified"
+    },
+    {
+     "name": "Nightly export",
+     "baseline": "reads start and end",
+     "verified": "reads start and end, verified"
+    },
+    {
+     "name": "Room door display",
+     "baseline": "still reads durationMinutes",
+     "verified": "moved to start and end, verified"
+    },
+    {
+     "name": "Monthly room-usage report",
+     "baseline": "not seen yet: runs once a month",
+     "verified": "moved, verified on its monthly run"
+    }
+   ],
+   "observation_window": {
+    "baseline": "Two weeks so far, shorter than the monthly report cycle",
+    "verified": "Covers a full monthly report run"
+   },
+   "readiness_conditions": [
+    {
+     "condition": "No consumer reads the old path",
+     "baseline": "unmet: Room door display",
+     "verified": "met"
+    },
+    {
+     "condition": "Window covers every consumer's cycle",
+     "baseline": "unmet: monthly report not seen",
+     "verified": "met"
+    },
+    {
+     "condition": "Every migration verified",
+     "baseline": "unmet: two consumers unverified",
+     "verified": "met"
+    },
+    {
+     "condition": "Fallback tested",
+     "baseline": "unmet: not tried",
+     "verified": "met: old response switched back on once"
+    }
+   ],
+   "retention": [
+    {
+     "what": "Booking records",
+     "purpose": "booking history and support questions"
+    },
+    {
+     "what": "Old-path access logs",
+     "purpose": "diagnosing a late caller until the fallback period ends"
+    }
+   ],
+   "open_policy_questions": [
+    "How long may the access logs be kept?",
+    "Who may read archived booking records?"
+   ],
+   "matrix_ref": "w12/expand-migrate-contract compatibility_matrix: an old reader fails on a new-only record"
+  },
+  "w12/evolution-record": {
+   "kind": "simulated, original course-authored Week 12 deck values (8 December 2026)",
+   "rows": [
+    {
+     "field": "Changed requirement",
+     "value": "Bookings carry start and end; durationMinutes retires",
+     "baseline": "completed",
+     "changed": "completed"
+    },
+    {
+     "field": "Expand release",
+     "value": "Writers write both forms; readers accept either",
+     "baseline": "completed",
+     "changed": "completed"
+    },
+    {
+     "field": "Correctness check",
+     "value": "Sampled readers agree: 60 minutes = 10:00 to 11:00",
+     "baseline": "completed",
+     "changed": "completed"
+    },
+    {
+     "field": "Backfill of end",
+     "value": "Existing records gain end",
+     "baseline": "pending",
+     "changed": "pending"
+    },
+    {
+     "field": "Old readers left",
+     "value": "Room door display; monthly report not seen yet",
+     "baseline": "uncertain",
+     "changed_value": "Room door display and the monthly report",
+     "changed": "pending"
+    },
+    {
+     "field": "Rollback",
+     "value": "Safe until contraction, not after it",
+     "baseline": "completed",
+     "changed": "completed"
+    },
+    {
+     "field": "Contraction",
+     "value": "Waits for its three conditions",
+     "baseline": "pending",
+     "changed_value": "Later: two old readers must move first",
+     "changed": "pending"
+    }
+   ],
+   "status_meaning": {
+    "completed": "done and checked",
+    "pending": "known work, not done",
+    "uncertain": "not known yet"
+   },
+   "changed_condition": "The monthly room-usage report turns out to read durationMinutes",
+   "obsolete_diagram": {
+    "title": "Migration plan diagram, drawn at the start",
+    "claims": [
+     "All readers on start and end",
+     "Contraction next"
+    ]
+   },
+   "assistant_file": {
+    "name": "assistant-instructions.md",
+    "stale_line": "Bookings store durationMinutes. Compute end as start plus durationMinutes.",
+    "updated_line": "Bookings carry start and end. Write both forms; durationMinutes stays until contraction."
+   }
   },
   "w13/plausible-candidate": {
    "snippets": [

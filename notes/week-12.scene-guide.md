@@ -1,0 +1,45 @@
+# Week 12 · scene guide
+
+Deck: `site/weeks/week-12.html`. Reading copy: `site/pdf/week-12.pdf`.
+
+The instructor preparation guide for the completed material. The deck has thirteen pages, eight planned scenes, eighteen condition presets and 113 scene states; the opening dependents, the principles page and the six check questions bring inspection to 128 states. The shared shell, palette, control meanings and animation conventions are those of Weeks 6 to 11: diagrams, tables and bars carry the explanation, and each motion follows a control operation and ends in a readable state. Principles, outcomes and the six checks use the plan's wording; each condition asks its own question, the correct options are spread evenly across A, B and C (6, 6 and 6), the decide card stays on screen with the correct option marked in the state that reveals it, and each Step reveals one narrated value. Principles and checks sit on separate closing pages so every card and answer remains readable without shrinking type. No rehearsal, narration, shot list or recording route is supplied.
+
+The central question is: **How can a useful system change without losing the behavior people rely on?**
+
+## Case and controls
+
+Campus Rooms is fictional. Ari is U-01 and Bo is U-02; booking B-001 (room C101, owner U-01, start "10:00", `durationMinutes` 60) is the record that changes form. R-01 (no overlapping confirmed bookings), R-02 (30 through 120 minutes inclusive) and R-04 (a notification never undoes a booking) remain in force. The 121-minute defect and its observations (29, 30, 120, 121, 122), the three copies of the duration rule (`duration_ok`, `worth_reminding`, `form_duration_ok`), the four booking-path checks, the record forms and six-cell reader-record matrix, the 02:00 recovery point, the 11:30 email to Bo and the 14:00 destructive step, the four maintenance needs with their properties, the four consumers of the old interface, the 1,000 versus 200 storage reads for 100 successful searches, and the seven-row evolution record with `assistant-instructions.md` are simulated teaching values; no live service measurement is described.
+
+Next/Previous change the page. Step/Back change the demonstration. Replay restarts the selected preset; Reset restores that scene's baseline preset. Re-entering a page restores its initial state. The deck supports keyboard operation, `record=1`, `motion=off` and reduced motion. Controls, table rows, matrix cells, cards and prediction options carry unique pointer targets.
+
+## Pages and scene conditions
+
+| Page | Stable link | Baseline and comparison | State that exposes the misconception |
+|---|---|---|---|
+| 1 | `#/opening` | B-001 today and the change request; four dependent cards opened one at a time | "Renaming `durationMinutes` is one line": a rolling release, an older consumer, stored records and support knowledge all rely on the field. |
+| 2 | `#/outcomes` | Five outcomes, the rules carried from Week 11, the central question | The question beside R-01, R-02 and R-04 and the Week 11 rollback and follow-up lessons. |
+| 3 | `#/understand-before-changing` · Bridge | Record today (5 states); compare Fix the bound (7 states) | "A check should keep everything the old code does": state 2 shows 121 minutes observed accepted while R-02 requires rejected. Fix the bound: observed, required and corrected expectation for 121 appear one per Step; a frozen check of the old output fails on the fix; 29, 30, 120 and 122 keep their results. |
+| 4 | `#/safe-small-change` · Anchor | Extract Policy (7 states); compare Whole rewrite (6 states) | "New code is safer code": the two rule pills glide from the Handler into the Policy interface across four steps while the same four checks pass; the change surface is 2 parts and 1 item must be re-established. Whole rewrite: 7 promises to re-establish, 5 new parts, then the comparison table row by row. |
+| 5 | `#/expand-migrate-contract` · Anchor | Stepwise (9 states); compare Contract now (4) and Backup (7) | "A rename in one release is safe": the old reader fails on a new-only record (state 2), then the matrix resolves one record form per Step through expand and migrate; the contraction checklist replaces the record card; rollback narrows after contraction. Contract now: the Room door display fails and rolling the writer back does not repair new-only records. Backup: a successful backup job is not restore evidence; later writes after 02:00, the restoration interruption, requirement-owned targets and the delivered 11:30 email appear one per Step. |
+| 6 | `#/technical-debt-with-interest` · Bridge | Rare change (10 states); compare Frequent change (4 states) | "Every untidy function is debt": the copied rule carries interest, the untidy formatter names no future cost, the 121-minute defect is a correction. The three copies appear one per Step, then the risk and the debt record with trigger and revisit point. Frequent change: the three-edit interest repeats at every change, so repayment moves to now. |
+| 7 | `#/prioritize-by-consequence` · Anchor | Baseline (10 states); compare Public path (3) and No support (3) | "The loudest need goes first": complaints are shown first, then impact, exposure, frequency, uncertainty and reversibility one row per Step, then the reasoned order one rank per Step. Public path: the same order, with the authorization fix made immediate. No support (fictional): the dependency update path moves to first. |
+| 8 | `#/dependency-and-interface-retirement` · Bridge | Announced (7 states); compare Verified (4 states) | "An announced date means consumers are ready": usage evidence one consumer per Step shows the Room door display still reading `durationMinutes` and the monthly report not yet seen inside a two-week window; four removal conditions unmet. Verified: every condition met; retained data kept for a stated purpose; retention length and access stay open policy questions. |
+| 9 | `#/resource-per-useful-outcome` · Bridge | Same promise (7 states); compare Stale cache (5 states) | "Fewer reads is always better": the fixed conditions are checked first, then 10 and 2 reads per successful search one bar per Step, the 80% reduction, the mechanism and the proxy label (no emissions figure, no SCI score). Stale cache: freshness breaks and C101 at 10:00 shows as free after B-001; the read count falls again while R-01 still rejects the conflicting booking. |
+| 10 | `#/evolution-record` · Bridge | Current record (9 states); compare Condition changes (6 states) | "The design diagram is enough": the seven record rows appear one per Step with completed, pending and uncertain status. Condition changes: the "migration complete" diagram misleads; the record gains two pending old readers and a later contraction; `assistant-instructions.md` is updated with the record. |
+| 11 | `#/principles` | Eight linked principles with plain-language summaries | Links back to each scene's demonstration without `href` in record mode. |
+| 12 | `#/checks` | Six individually opened questions with answers, one open at a time | Question 6 transfers the principle to a desktop application whose update changes its document format. Answers close on re-entry. |
+| 13 | `#/sources` | Week 13 handoff, carried-forward items, dated tool examples (2026: Renovate, Dependabot, Flyway, Liquibase, feature flags) and six primary sources | The next question asks whether faster code generation changes the evidence needed to accept a change. |
+
+## Deliberate simplifications
+
+- The legacy and corrected duration checks, the reminder and web-form copies and the repaid Policy rule are executed over 29, 30, 120, 121 and 122 by `plan/tools/check_plan.py`.
+- The reader-record matrix has two reader versions and three record forms; real systems may run more versions at once, which the contraction conditions cover in words.
+- Restore evidence and requirement-owned targets are named without numbers: acceptable data loss and restoration time come from the people who rely on Campus Rooms, so no target is invented.
+- The maintenance order uses stated reasons, not a numeric score; the unsupported dependency is a fictional scenario, not a claim about a real library.
+- Storage reads per successful search are a resource proxy; no energy, carbon or SCI value is calculated.
+
+## Reading copy and later recording
+
+The twenty-five-page PDF preserves the opening situation, outcomes, both understand-before-changing panels, the extraction and rewrite panels, all three expand-migrate-contract panels with the reader-record matrix and the backup timeline, the three debt panels, the three prioritization panels, both retirement panels, both resource panels, both evolution-record panels, all eight principles, all six checks with answers, and the handoff, tools, sources and glossary. It serves as the local recovery copy if an interactive component is unavailable.
+
+A recording agent reads the plan, fixtures, this guide and the operated deck, then generates its own recording material under `plan/22_recording_track.txt`. Nothing here fixes narration, timing or which pages a recording shows.

@@ -3770,6 +3770,8 @@ Week 10 check, 22 November 2026: the automated fetcher received HTTP 403, but th
 
 Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and remains the SWEBOK entry page; the guide itself was not re-audited.
 
+Week 12 check, 8 December 2026: the landing page was accessible (HTTP 200) and presents SWEBOK Guide V4.0a; used for the software maintenance knowledge area framing, not re-audited in full.
+
 Use: curriculum.
 
 ### S02 | ACM / IEEE-CS / AAAI — COMPUTER SCIENCE CURRICULA 2023, FINAL REPORT
@@ -3787,6 +3789,8 @@ Week 9 check, 13 November 2026: the landing page was accessible and still presen
 Week 10 check, 22 November 2026: the landing page was accessible and still presents CS2023 as the final report; it names no newer version or draft. The linked full report was not re-audited.
 
 Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report. The linked full report was not re-audited.
+
+Week 12 check, 8 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report. The linked full report was not re-audited.
 
 Use: curriculum.
 
@@ -3978,6 +3982,8 @@ https://martinfowler.com/articles/evodb.html
 
 Original-author reference. Supports incremental schema evolution and migration reasoning, not a prescribed database product.
 
+Week 12 check, 8 December 2026: Evolutionary Database Design remains accessible (HTTP 200); Week 12 uses its incremental migration and transition practices for the expand, migrate and contract scene.
+
 Use: curriculum.
 
 ### S24 | SOFTWARE ENGINEERING AT GOOGLE — WHAT IS SOFTWARE ENGINEERING?
@@ -3985,6 +3991,8 @@ Use: curriculum.
 https://abseil.io/resources/swe-book/html/ch01.html
 
 Primary chapter by Titus Winters. Context for engineering across time, scale, and change; its organizational practices are not universal requirements.
+
+Week 12 check, 8 December 2026: Chapter 1 (What Is Software Engineering?) remains accessible (HTTP 200); Week 12 uses its time and change framing for sustainable maintenance.
 
 Use: curriculum.
 
@@ -4089,6 +4097,8 @@ Use: authoring.
 https://sci.greensoftware.foundation/
 
 Retrieved specification v1.1.0. Supports functional-unit and accounting-boundary distinctions; the course reports a resource proxy, not a calculated carbon score.
+
+Week 12 check, 8 December 2026: the SCI Specification page remains accessible (HTTP 200) and presents version 1.1.0; Week 12 cites it only for what a carbon claim needs and calculates no SCI score.
 
 Use: curriculum.
 
@@ -4255,6 +4265,8 @@ Use: curriculum.
 https://sre.google/sre-book/data-integrity/
 
 Primary practitioner chapter, retrieved 22 September 2026. Supports the distinction between retaining backup data and establishing recoverability and integrity. Used in Week 12's migration decision. No recovery-time or data-loss targets are attributed to Campus Rooms without explicit requirements and fixtures.
+
+Week 12 check, 8 December 2026: the Data Integrity chapter remains accessible (HTTP 200); Week 12 uses its distinction between backups and tested restores.
 
 Use: curriculum.
 
