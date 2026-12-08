@@ -1281,6 +1281,7 @@
       if (h.prevOrder && h.prevOrder.join() !== order.join()) lis.forEach((li) => slideY(api, li, before.get(li) - li.getBoundingClientRect().top));
       h.prevOrder = order.slice();
       if (id === 'baseline' && st >= 6) pulse(api, lis[st - 6]);
+      if (id !== 'baseline' && st === 2) { pulse(api, lis[0]); glow(api, lis[0], id === 'public' ? RED : GREEN); }
       let S;
       if (id === 'baseline') {
         S = [
@@ -1626,6 +1627,7 @@
         if (st === 1) { pulse(api, h.staleNote); glow(api, h.condRows[2], RED); }
         if (st === 2) pulse(api, h.tStale);
         if (st === 3) pulse(api, h.authNote);
+        if (st === 4) { pulse(api, h.bStale); glow(api, h.condRows[0], RED); }
       }
     },
     print: [
