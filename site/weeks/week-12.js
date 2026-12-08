@@ -335,14 +335,14 @@
     id: 'understand-before-changing',
     role: 'bridge',
     heading: 'Should a check keep everything the old code does?',
-    lead: 'Read the code, record what it does today, and compare each result with the rule it must meet.',
+    lead: 'Learn what the booking handler does today before changing a single line of it.',
     principle: 'Understand current behavior before changing it, then decide explicitly which behavior should remain.',
     principleShort: 'Learn what the code does, then choose what stays.',
     conditions: [
       {
         id: 'characterize',
         baseline: true,
-        label: 'Record today\u2019s results beside R-02',
+        label: 'Record what the handler does today',
         short: 'Record today',
         states: [
           ask(P1a, 'The booking handler decides lengths today.'),
@@ -354,7 +354,7 @@
       },
       {
         id: 'correct-boundary',
-        label: 'Change the upper bound as a bug fix',
+        label: 'Change the handler\u2019s upper bound',
         short: 'Fix the bound',
         states: [
           ask(P1b, 'One bound in the handler changes.'),
@@ -501,7 +501,7 @@
     id: 'safe-small-change',
     role: 'anchor',
     heading: 'Extract one responsibility, or replace the whole path?',
-    lead: 'Follow what each strategy changes and which behavior must be shown to hold afterward.',
+    lead: 'Two ways to change the booking path: move one part at a time, or replace the whole path.',
     principle: 'Choose a change strategy by its uncertainty, constraints, and evidence needs, not by whether the code is new.',
     principleShort: 'Choose how to change by risk and checks, not by code age.',
     conditions: [
@@ -701,7 +701,7 @@
     id: 'expand-migrate-contract',
     role: 'anchor',
     heading: 'Can you rename a stored field while old readers still run?',
-    lead: 'Follow one booking record through the transition and check every reader against every record form.',
+    lead: 'Follow one booking record, B-001, as durationMinutes gives way to start and end.',
     principle: 'Evolution is safer when compatibility is maintained deliberately across the states that actually coexist.',
     principleShort: 'Keep old and new working together until the old is gone.',
     conditions: [
@@ -982,7 +982,7 @@
     id: 'technical-debt-with-interest',
     role: 'bridge',
     heading: 'Is every untidy function technical debt?',
-    lead: 'Name the future cost of a shortcut, what triggers it, and what would repay it.',
+    lead: 'Sort three candidates for the debt label, then follow what each one costs later.',
     principle: 'A useful debt discussion identifies the deferred cost, the condition that triggers it, and the evidence supporting action.',
     principleShort: 'Say what the shortcut will cost later, and when.',
     conditions: [
@@ -1157,7 +1157,7 @@
     id: 'prioritize-by-consequence',
     role: 'anchor',
     heading: 'Which maintenance need goes first, and why?',
-    lead: 'Compare four needs by consequence and evidence, one property at a time.',
+    lead: 'Four maintenance needs, six properties each, filled in one row at a time.',
     principle: 'Maintenance priority should respond to consequences and evidence, with assumptions open to revision.',
     principleShort: 'Fix what matters most first, not what is loudest.',
     conditions: [
@@ -1285,7 +1285,7 @@
       let S;
       if (id === 'baseline') {
         S = [
-          ['Complaints are known; consequences are not compared yet', 'warn'],
+          ['The display issue draws the most complaints', 'warn'],
           ['Impact: high for the authorization flaw, low for the display issue', 'violet'],
           ['Exposure: internal path for the flaw, all users for the display', 'violet'],
           ['Frequency: constant display issue, rare flaw', 'violet'],
@@ -1331,14 +1331,14 @@
     id: 'dependency-and-interface-retirement',
     role: 'bridge',
     heading: 'When can the old booking interface be switched off?',
-    lead: 'Attach usage evidence, communication, transition support and removal conditions to the old interface.',
+    lead: 'Follow the old interface from its removal announcement to the day it can go.',
     principle: 'Retirement requires evidence about remaining dependence and an intentional treatment of data and recovery.',
     principleShort: 'Remove something only when no one still depends on it.',
     conditions: [
       {
         id: 'announced',
         baseline: true,
-        label: 'Removal announced; usage still observed',
+        label: 'Removal date announced a month ago',
         short: 'Announced',
         states: [
           ask(P6a, 'Removal is announced to every consumer.'),
@@ -1427,7 +1427,7 @@
         show(h.ready, st >= 6);
         h.readyItems.forEach((n, i) => n.set('bad', RET.readiness_conditions[i].baseline.replace(/^unmet: /, '')));
         const S = [
-          ['Removal announced; who still uses the old interface?', 'warn'],
+          ['Removal announced a month ago; are consumers ready?', 'warn'],
           [`${CONS[2].name}: still reads durationMinutes`, 'bad'],
           [`${CONS[0].name}: on start and end`, 'ok'],
           [`${CONS[1].name}: on start and end`, 'ok'],
@@ -1486,15 +1486,15 @@
     id: 'resource-per-useful-outcome',
     role: 'bridge',
     heading: 'Is a search that reads less always better?',
-    lead: 'Count storage reads per successful search, with the correctness and freshness conditions beside the bars.',
+    lead: 'Count storage reads per successful search before and after a change to the search.',
     principle: 'Compare resource use per useful outcome under equivalent requirements, and label proxies honestly.',
     principleShort: 'Count resources per useful result, and name what you measured.',
     conditions: [
       {
         id: 'same-promise',
         baseline: true,
-        label: 'Same correctness and freshness for both',
-        short: 'Same promise',
+        label: 'Reads fall from 1,000 to 200 for 100 searches',
+        short: 'Fewer reads',
         states: [
           ask(P7a, `Same ${RES.successful_searches} successful searches.`),
           reveal(P7a, '**Same promise first:** availability, the R-01 check and freshness must hold in both.'),
@@ -1589,7 +1589,7 @@
         show(h.proxy, st >= 6); h.proxy.hidden = false;
         h.staleNote.hidden = true; h.authNote.hidden = true;
         const S = [
-          ['Same searches; are the two versions comparable?', 'warn'],
+          ['Fewer reads for the same searches', 'warn'],
           ['Both versions keep the same correctness and freshness', 'ok'],
           [`Before: ${PER_BEFORE} reads per successful search`, 'violet'],
           [`After: ${PER_AFTER} reads per successful search`, 'violet'],
@@ -1657,14 +1657,14 @@
     id: 'evolution-record',
     role: 'bridge',
     heading: 'What does the next maintainer need to continue this change?',
-    lead: 'Keep one record of the transition in step with its actual state.',
+    lead: 'Follow what a new maintainer finds when joining the migration halfway.',
     principle: 'Maintainability includes preserving enough shared understanding to continue a change responsibly.',
     principleShort: 'Write down where the change stands so others can continue.',
     conditions: [
       {
         id: 'current-record',
         baseline: true,
-        label: 'Record kept in step with the transition',
+        label: 'The migration is halfway done',
         short: 'Current record',
         states: [
           ask(P8a, 'A maintainer joins mid-migration.'),
