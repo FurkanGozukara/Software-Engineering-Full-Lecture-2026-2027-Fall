@@ -18,6 +18,7 @@
 | 10 — Automated Delivery and Evidence-Based Release | Video to follow | [Deck](site/weeks/week-10.html) · [PDF](site/pdf/week-10.pdf) |
 | 11 — Reliability, Observability, and Performance Reasoning | Video to follow | [Deck](site/weeks/week-11.html) · [PDF](site/pdf/week-11.pdf) |
 | 12 — Maintenance, Evolution, and Sustainable Change | Video to follow | [Deck](site/weeks/week-12.html) · [PDF](site/pdf/week-12.pdf) |
+| 13 — AI-Assisted Engineering and Accountable Automation | Video to follow | [Deck](site/weeks/week-13.html) · [PDF](site/pdf/week-13.pdf) |
 
 ## Quick start (no installation)
 
@@ -31,7 +32,7 @@ printable notes are in `site/pdf/`. Keyboard: Right/Left arrows change the page,
 the demonstration, `?` shows the help. Optional local server for clean links:
 `python scripts/serve.py --root site` and open `http://127.0.0.1:8000/`.
 
-Status: Weeks 1 to 12 are complete (deck, PDF, scene guide, completion record). The other weeks are
+Status: Weeks 1 to 13 are complete (deck, PDF, scene guide, completion record). The other weeks are
 added one at a time; the index marks them as in preparation until then.
 
 A fourteen-lecture introduction to software engineering for a general audience, with interactive decks and printable reading copies. Campus Rooms is the fictional worked example, with short comparisons showing how the principles apply to other software. The teaching plan is in `plan/`; the student-facing site is `site/`.

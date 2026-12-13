@@ -3772,7 +3772,7 @@ Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and r
 
 Week 12 check, 8 December 2026: the landing page was accessible (HTTP 200) and presents SWEBOK Guide V4.0a; used for the software maintenance knowledge area framing, not re-audited in full.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the landing page was accessible (HTTP 200) and presents SWEBOK Guide V4.0a; Week 13 uses it for the requirement and verification framing, not re-audited in full. Use: curriculum.
 
 ### S02 | ACM / IEEE-CS / AAAI — COMPUTER SCIENCE CURRICULA 2023, FINAL REPORT
 
@@ -3792,7 +3792,7 @@ Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and s
 
 Week 12 check, 8 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report. The linked full report was not re-audited.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report; the full report was not re-audited. Use: curriculum.
 
 ### S03 | MANIFESTO FOR AGILE SOFTWARE DEVELOPMENT — PRINCIPLES
 
@@ -3936,7 +3936,7 @@ https://dora.dev/dora-report-2025/
 
 2025 report overview. Dated research context, not a universal causal productivity estimate or a claim that no newer DORA research exists.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the address redirects (HTTP 200) to https://dora.dev/research/2025/dora-report/, titled State of AI-assisted Software Development 2025; Week 13 uses it for the outcome-measurement framing only. Use: curriculum.
 
 ### S19 | DORA — BALANCING AI TENSIONS
 
@@ -3944,7 +3944,7 @@ https://dora.dev/insights/balancing-ai-tensions/
 
 10 March 2026. Qualitative workflow and verification context; conclusions should not be generalized as guarantees for every team.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the page remains accessible (HTTP 200) under the title Balancing AI tensions: Moving from AI adoption to effective SDLC use; Week 13 uses it for the verification-load framing. Use: curriculum.
 
 ### S20 | OPENTELEMETRY — SIGNALS
 
@@ -4066,7 +4066,7 @@ https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
 
 Primary risk guidance. Used for capability, permission, autonomy, and approval-boundary reasoning.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the page remains accessible (HTTP 200) and names excessive functionality, excessive permissions and excessive autonomy; Week 13 uses it for the bounded-actions scene. Use: curriculum.
 
 ### S34 | OWASP GENAI — LLM01:2025 PROMPT INJECTION
 
@@ -4074,7 +4074,7 @@ https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 
 Primary risk guidance. Used for untrusted-content and authority-boundary concepts; no live exploit workflow.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the page remains accessible (HTTP 200) and describes direct and indirect prompt injection through external content; Week 13 uses it for the untrusted-instructions scene. Use: curriculum.
 
 ### S35 | NIST — SP800-218A, SECURE SOFTWARE DEVELOPMENT PRACTICES FOR GENERATIVE AI AND DUAL-USE FOUNDATION MODELS
 
@@ -4082,7 +4082,7 @@ https://csrc.nist.gov/pubs/sp/800/218/a/final
 
 Final publication, July 2024. AI-model and AI-system development profile; not mislabeled as generic coding-assistant instructions.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the publication page remains accessible (HTTP 200) and presents SP 800-218A (July 2024); Week 13 cites it only for developing AI models and AI systems, the runtime-feature case. Use: curriculum.
 
 ### S36 | DORA — RESEARCH PUBLICATIONS
 
@@ -4156,7 +4156,7 @@ https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
 
 Published 9 December 2025 by the OWASP GenAI Security Project, retrieved 17 September 2026. Risk list for agents that plan, call tools and act with delegated permissions; its categories include agent goal hijack, tool misuse and exploitation, and identity and privilege abuse (category names confirmed through published summaries; the landing page links the full document). Used for the Week 13 bounded-action and untrusted-instruction scenes; awareness guidance, not a certification.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the resource landing page remains accessible (HTTP 200); the landing page links the full document, so the category names used in Week 13 (agent goal hijack, tool misuse, identity and privilege abuse) rest on the published summaries recorded above. Use: curriculum.
 
 ### S45 | GOOGLE — THE SITE RELIABILITY WORKBOOK, CHAPTER 5: ALERTING ON SLOS
 
@@ -4214,7 +4214,7 @@ https://arxiv.org/abs/2406.10279
 
 "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs", USENIX Security Symposium 2025 (arXiv 2406.10279), retrieved 17 September 2026. Shows generated code recommending packages that do not exist, which an attacker can publish under the invented name. Used for the Week 13 change-record example; the package name in the course is fictional.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the arXiv abstract page remains accessible (HTTP 200) under the title We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs; Week 13 uses it for the invented-dependency case. Use: curriculum.
 
 ### S51 | OWASP — APPLICATION SECURITY VERIFICATION STANDARD
 
@@ -4240,7 +4240,7 @@ https://metr.org/blog/2026-02-24-uplift-update/
 
 Published 24 February 2026; retrieved 22 September 2026. Primary follow-up describes selection effects and time-measurement limitations affecting estimates of AI assistance in experienced-developer work. Used in Week 13 for evidence interpretation, without claiming a universal slowdown or speedup, or treating an earlier study as the current state of all tools.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the post remains accessible (HTTP 200) and describes selection effects and unreliable time measurement; Week 13 uses it only for those limits. Use: curriculum.
 
 ### S54 | METR — SELF-REPORTED IMPACT OF EARLY-2026 AI ON TECHNICAL WORKER PRODUCTIVITY
 
@@ -4248,7 +4248,7 @@ https://metr.org/blog/2026-05-11-ai-usage-survey/
 
 Published 11 May 2026; retrieved 22 September 2026. Primary survey concerns self-reported impact and discusses selection bias. Used beside S53 in Week 13 to distinguish perceived benefit, controlled task evidence and course simulations. No numerical productivity result is imported into the teaching fixtures.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the post remains accessible (HTTP 200) and describes self-reported impact with possible selection bias; Week 13 uses it only as an example of self-report evidence. Use: curriculum.
 
 ### S55 | GOOGLE SRE — HANDLING OVERLOAD
 
@@ -4276,7 +4276,7 @@ https://dora.dev/ai/capabilities-model/report/
 
 Official overview retrieved 22 September 2026; describes a companion to the 2025 report organized around seven capabilities that support AI adoption. Used only for organizational context in Week 13; the gated/download report itself was not audited, and no detailed model findings or universal causal claims are imported.
 
-Use: curriculum.
+Week 13 check, 13 December 2026: the report page remains accessible (HTTP 200) under the title Download the DORA AI Capabilities Model report and refers to seven capabilities; Week 13 cites it as organizational context, with no tool ranking. Use: curriculum.
 
 ### S58 | ACM - CODE OF ETHICS AND PROFESSIONAL CONDUCT
 
