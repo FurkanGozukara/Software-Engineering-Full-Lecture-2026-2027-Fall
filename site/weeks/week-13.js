@@ -542,7 +542,7 @@
       },
       {
         id: 'independent',
-        label: 'Add a check derived from R-02 as written',
+        label: 'Add one more check, then compare',
         short: 'Independent',
         states: [
           ask(P2b, 'The shared reading is on the board. Add one more check.'),
@@ -667,7 +667,7 @@
           if (st === 3) { pop(api, h.second); glow(api, h.second, RED); }
           if (st === 4) keys(api, [h.indep, h.deriv], true);
           const S = [
-            ['Add one check; choose its basis', 'warn'],
+            ['One more check joins the evidence', 'warn'],
             [`Independent check: ${IND.minutes} expects True, the candidate ${IND.result_against_candidate}`, 'bad'],
             ['Its expected value is derived from R-02', 'ok'],
             ['Same misreading, same expected value', 'bad'],
@@ -766,7 +766,7 @@
         label: 'A bounded task: R-02 boundary cases',
         short: 'Useful task',
         states: [
-          ask(P3b, 'A small, well-defined task with a checkable result.'),
+          ask(P3b, 'A small task: the assistant proposes four cases.'),
           reveal(P3b, '**29 minutes:** proposed rejected; R-02 agrees, since it starts at 30.'),
           { caption: '**30 minutes:** proposed accepted; the lower bound is included. It holds.' },
           { caption: '**120 minutes:** proposed accepted; R-02 is inclusive. It holds.' },
@@ -820,7 +820,7 @@
       h.caseRows = UT.proposed.map((r) => cue(api, el('tr', {}, [
         el('th', { scope: 'row', class: 'num' }, `${r.minutes} min`), el('td', {}, upper1(r.proposed)), el('td', {}, ''), el('td', {}, ''),
       ]), `case-${r.minutes}`));
-      h.cases = cue(api, card([title('Proposed by the assistant, checked by you'),
+      h.cases = cue(api, card([title('Proposed by the assistant'),
         el('table', { class: 'w13-table w13-tight', style: 'table-layout:fixed', 'aria-label': 'Proposed boundary cases checked against R-02' }, [
           el('colgroup', {}, [130, 180, 190, 196].map((w) => el('col', { style: `width:${w}px` }))),
           thead(['Input', 'Proposed', 'R-02 says', 'Check']),
@@ -1015,10 +1015,10 @@
       },
       {
         id: 'approval',
-        label: 'A person approves, with or without evidence',
+        label: 'A person approves the change',
         short: 'Approval',
         states: [
-          ask(P4c, 'The approval step is back. What does the reviewer see?'),
+          ask(P4c, 'The approval step is back in the path.'),
           reveal(P4c, '**A bare button:** no diff, no checks; the click decides nothing.'),
           { caption: `**Evidence 1 · ${APPR.evidence[0]}.** The scope is visible.` },
           { caption: `**Evidence 2 · ${APPR.evidence[1]}.** Agreement only, as scene 2 showed.` },
@@ -1224,7 +1224,7 @@
         label: 'The same note, read again',
         short: 'Enforced',
         states: [
-          ask(P5b, 'The note is unchanged. Only the workflow differs.'),
+          ask(P5b, 'The same note is read again.'),
           reveal(P5b, '**Enforced outside the model:** no passing checks, no proposal.'),
           { caption: '**The allowed path runs:** read, edit, check, propose. The redirect is blocked.' },
           { caption: `**Filtering is a partial layer:** ${lower1(UI.filtering_limit)}. The enforced rule holds either way.` },
@@ -1399,7 +1399,7 @@
         label: `Verification doubles to ${FLOW.faster_review.review_capacity}; drafting stays ${FLOW.faster_review.implementation_capacity}`,
         short: 'Verify ×2',
         states: [
-          ask(P6c, 'Same arrivals; the constraint gets the help.'),
+          ask(P6c, 'Same arrivals and drafting; verification is doubled.'),
           reveal(P6c, `**All ${TOTAL} verified in round ${finish(FLOW.faster_review)}:** four rounds sooner.`),
           { caption: `**At most ${peak(FLOW.faster_review)} waiting:** the queue never grows.` },
           { caption: '**Three runs side by side:** only the change at the constraint moved delivery.' },
