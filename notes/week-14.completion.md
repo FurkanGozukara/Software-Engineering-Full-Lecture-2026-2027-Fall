@@ -133,3 +133,8 @@ Owed: run the unfiltered `pytest` suite once and, if it passes, drop the `-k` fi
 The deck provides the frozen shell's `record=1` behavior, individually named pointer targets, deterministic states, reduced motion and print panels. Narration, shot list, timing budget and recording route live in the tutorial workspace, not in this repository.
 
 The shared shell still prints "Student notes" as the PDF cover heading and "Student heading" in its scene table; both come from `site/shared/` and were left unchanged. The three continuation pages appear in the PDF cover's scene table as their own rows (11 rows for 8 scenes). "Pull request" appears for the first time in the course decks on this lecture's handoff page; earlier weeks taught reviewed change without that product term. The Week 13 completion record still says "Week 14 remains in preparation"; it was left unchanged as instructed. The PDF is a browser reading copy with selectable text and vector diagrams; tagged-PDF conformance is not claimed.
+
+## Lecture video
+
+The lecture was recorded from this deck and completed on 21 December 2026. The 4K recording runs 42:14 at 60 fps (`152,022` frames, `SE_W14_20261221_4K.mp4`). It has English captions (`698` cues), 40 chapters, and a 50-thumbnail publication package (`SE_W14_publication_assets.zip`). All fourteen course lectures are now recorded and delivered locally.
+
