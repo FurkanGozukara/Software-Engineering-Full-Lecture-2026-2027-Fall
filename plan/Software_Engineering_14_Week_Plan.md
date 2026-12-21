@@ -3772,7 +3772,7 @@ Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and r
 
 Week 12 check, 8 December 2026: the landing page was accessible (HTTP 200) and presents SWEBOK Guide V4.0a; used for the software maintenance knowledge area framing, not re-audited in full.
 
-Week 13 check, 13 December 2026: the landing page was accessible (HTTP 200) and presents SWEBOK Guide V4.0a; Week 13 uses it for the requirement and verification framing, not re-audited in full. Use: curriculum.
+Week 13 check, 13 December 2026: the landing page was accessible (HTTP 200) and presents SWEBOK Guide V4.0a; Week 13 uses it for the requirement and verification framing, not re-audited in full. Week 14 check, 21 December 2026: the landing page was accessible (HTTP 200) under the title Software Engineering Body of Knowledge (SWEBOK) and still refers to SWEBOK V4; Week 14 uses it for the lifecycle framing, not re-audited in full. Use: curriculum.
 
 ### S02 | ACM / IEEE-CS / AAAI — COMPUTER SCIENCE CURRICULA 2023, FINAL REPORT
 
@@ -3792,7 +3792,7 @@ Week 11 check, 2 December 2026: the landing page was accessible (HTTP 200) and s
 
 Week 12 check, 8 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report. The linked full report was not re-audited.
 
-Week 13 check, 13 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report; the full report was not re-audited. Use: curriculum.
+Week 13 check, 13 December 2026: the landing page was accessible (HTTP 200) and still presents CS2023 as the final report; the full report was not re-audited. Week 14 check, 21 December 2026: the landing page was accessible (HTTP 200) under the title CS2023 – The Final Report; the full report was not re-audited. Use: curriculum.
 
 ### S03 | MANIFESTO FOR AGILE SOFTWARE DEVELOPMENT — PRINCIPLES
 
@@ -4002,7 +4002,7 @@ https://www.w3.org/TR/WCAG22/
 
 W3C Recommendation; retrieved text dated 12 December 2024. Accessibility reference, not a claim of automatic conformance for future decks or this plan PDF.
 
-Use: curriculum.
+Week 14 check, 21 December 2026: automated requests received HTTP 403 (a browser challenge page); a fetch through a reading tool returned the Recommendation, status W3C Recommendation 12 December 2024 (https://www.w3.org/TR/2024/REC-WCAG22-20241212/), with success criterion 2.1.1 Keyboard present. Week 14 uses it for the keyboard journey and the announced affected status in scene 4; no conformance claim is made. Use: curriculum.
 
 ### S26 | REVEAL.JS — CONFIGURATION
 
@@ -4284,7 +4284,7 @@ https://www.acm.org/binaries/content/assets/about/acm-code-of-ethics-booklet.pdf
 
 Official ACM indexed excerpts checked 22 September 2026. Sections 1.1 and 1.2 support considering affected people and reducing harm. Direct ACM HTML and PDF retrieval returned HTTP 403; no full-document or PDF-layout audit is claimed. Used for the original Week 14 release-pressure comparison, not as a legal rule or a substitute for context-specific professional judgment.
 
-Use: curriculum.
+Week 14 check, 21 December 2026: the booklet PDF was accessible (HTTP 200, 28 pages); its text includes ‘Contribute to society and to human well-being, acknowledging that all people are stakeholders in computing’ and ‘Avoid harm’, adopted by the ACM Council on June 22, 2018. The HTML page still returned HTTP 403. Used for the release-pressure comparison in scene 5, not as a legal rule. Use: curriculum.
 
 ### S59 | POSTGRESQL GLOBAL DEVELOPMENT GROUP - INDEXES, INTRODUCTION
 

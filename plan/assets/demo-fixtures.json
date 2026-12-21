@@ -8358,6 +8358,462 @@
       "deck_shows": [
         "C101",
         "B-002"
+      ],
+      "deck": {
+        "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+        "label": "fictional teaching example; no real campus, team, sponsor, product or measurement",
+        "day": "next Thursday",
+        "report_from": "staff S-01",
+        "report": "C101 needs maintenance next Thursday afternoon. Please disable the room.",
+        "clarified": [
+          {
+            "item": "When",
+            "value": "C101 [13:00,17:00), next Thursday"
+          },
+          {
+            "item": "Who records it",
+            "value": "staff S-01, with the closure role only"
+          },
+          {
+            "item": "New requests",
+            "value": "rejected, with the closure as the reason"
+          },
+          {
+            "item": "Existing holders",
+            "value": "Bo must learn that B-002 needs action"
+          }
+        ],
+        "two_jobs": [
+          "Stop new promises: Ari's [15:00,16:00) request",
+          "Resolve the promise already made: B-002"
+        ],
+        "treatments": {
+          "columns": [
+            "Delete it quietly",
+            "Keep it, unmarked",
+            "Keep it, marked affected"
+          ],
+          "rows": [
+            {
+              "row": "What Bo sees",
+              "cells": [
+                "B-002 is gone",
+                "Confirmed, no warning",
+                "B-002: affected"
+              ]
+            },
+            {
+              "row": "History",
+              "cells": [
+                "Lost",
+                "Kept",
+                "Kept"
+              ]
+            },
+            {
+              "row": "Resolution",
+              "cells": [
+                "None",
+                "None started",
+                "Authorized process"
+              ]
+            },
+            {
+              "row": "Bo is told",
+              "cells": [
+                "Nothing",
+                "Nothing",
+                "Tracked under R-04"
+              ]
+            }
+          ]
+        },
+        "r06": "Week 14 addition, not retroactive: an effective closure rejects new overlapping confirmations; existing bookings stay recorded and are marked affected.",
+        "unchanged": [
+          "Staff may record the closure; they may not cancel B-002.",
+          "R-03 still governs cancelling: only Bo may cancel B-002.",
+          "R-04 keeps the notice to Bo a separate, tracked fact."
+        ],
+        "week13_question": "May staff cancel any booking?",
+        "week13_answer": "No. R-06 grants authority to record a closure; R-03 still governs cancellation.",
+        "thread": [
+          {
+            "week": 1,
+            "text": "Who may record a closure, and what happens to affected bookings?"
+          },
+          {
+            "week": 2,
+            "text": "Room closures stay an open question until Week 14."
+          },
+          {
+            "week": 4,
+            "text": "The room-closure work card stays an open need."
+          },
+          {
+            "week": 9,
+            "text": "A staff closure role grants no cancellation override."
+          },
+          {
+            "week": 13,
+            "text": "One open policy question: may staff cancel any booking?"
+          }
+        ]
+      }
+    },
+    "w14/trace-the-change": {
+      "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+      "label": "fictional teaching example; no real campus, team, sponsor, product or measurement",
+      "snippets": [
+        {
+          "name": "R-06 closure check, half-open as R-01",
+          "function": "closure_blocks",
+          "code": "def closure_blocks(start, end, c_start, c_end):\n    return start < c_end and c_start < end\n",
+          "cases": [
+            {
+              "args": [
+                "15:00",
+                "16:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "17:00",
+                "18:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                "11:00",
+                "12:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                "14:00",
+                "15:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "15:00",
+                "16:00",
+                "13:00",
+                "15:00"
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                "14:00",
+                "15:00",
+                "13:00",
+                "15:00"
+              ],
+              "expected": true
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "Requirement card",
+          "answers": "What R-06 promises"
+        },
+        {
+          "name": "State note",
+          "answers": "B-002 stays Confirmed, noted affected"
+        },
+        {
+          "name": "Decision table",
+          "answers": "Who may act"
+        },
+        {
+          "name": "Sequence diagram",
+          "answers": "What happened first"
+        },
+        {
+          "name": "Dependency graph",
+          "answers": "Which parts change"
+        },
+        {
+          "name": "Check matrix",
+          "answers": "Which checks show it"
+        }
+      ],
+      "decision_table": [
+        {
+          "action": "Record a closure",
+          "staff": "Yes, R-06",
+          "owner": "No"
+        },
+        {
+          "action": "Cancel B-002",
+          "staff": "No",
+          "owner": "Yes, R-03"
+        }
+      ],
+      "sequence": [
+        "S-01 records the closure",
+        "Ari requests [15:00,16:00)",
+        "Booking rejects: closure"
+      ],
+      "changes": {
+        "edit": [
+          "Policy",
+          "Booking",
+          "UI"
+        ],
+        "notify": "Notification"
+      },
+      "links": [
+        {
+          "rule": "R-01",
+          "text": "same half-open overlap test"
+        },
+        {
+          "rule": "R-02",
+          "text": "durations unchanged"
+        },
+        {
+          "rule": "R-03",
+          "text": "only owners cancel"
+        },
+        {
+          "rule": "R-04",
+          "text": "notice tracked separately"
+        },
+        {
+          "rule": "R-05",
+          "text": "affected status perceivable"
+        }
+      ],
+      "variant": {
+        "label": "variant for this comparison only",
+        "closure": "[13:00,15:00)",
+        "request": "[15:00,16:00)",
+        "outcome": "allowed: the closure ends as the request begins",
+        "b002": "[14:00,15:00) still overlaps: affected"
+      },
+      "fixture_adjacent": {
+        "closure": "[13:00,17:00)",
+        "request": "[17:00,18:00)",
+        "outcome": "allowed"
+      },
+      "deck_shows": [
+        "R-06",
+        "R-03"
+      ]
+    },
+    "w14/locate-authority": {
+      "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+      "label": "fictional teaching example; no real campus, team, sponsor, product or measurement",
+      "paths": [
+        {
+          "path": "Ari's tab, opened before the closure",
+          "browser_only": "B-003 Confirmed in a closed room"
+        },
+        {
+          "path": "A saved link that sends the same request",
+          "browser_only": "Confirmed again"
+        }
+      ],
+      "authoritative": "Booking checks R-06 for every path: rejected, closure",
+      "explains": "C101 closed 13:00 to 17:00 for maintenance",
+      "interleaving": [
+        {
+          "t": "t1",
+          "event": "Ari opens C101 for [15:00,16:00)"
+        },
+        {
+          "t": "t2",
+          "event": "S-01 records the closure"
+        },
+        {
+          "t": "t3",
+          "event": "Ari presses Book"
+        }
+      ],
+      "orders": [
+        {
+          "order": "Interface only",
+          "result": "Confirmed in a closed room"
+        },
+        {
+          "order": "Closure decided first",
+          "result": "Rejected: closure"
+        },
+        {
+          "order": "Request decided first",
+          "result": "B-003 Confirmed, then marked affected"
+        }
+      ],
+      "storage_note": "How storage enforces the order is not settled here.",
+      "deck_shows": [
+        "B-003",
+        "Rejected: closure"
+      ]
+    },
+    "w14/verification-weave": {
+      "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+      "label": "fictional teaching example; no real campus, team, sponsor, product or measurement",
+      "snippets": [
+        {
+          "name": "plausible incomplete candidate, closed interval",
+          "function": "closure_blocks",
+          "code": "def closure_blocks(start, end, c_start, c_end):\n    return start <= c_end and c_start <= end\n",
+          "cases": [
+            {
+              "args": [
+                "15:00",
+                "16:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "17:00",
+                "18:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "11:00",
+                "12:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": false
+            }
+          ]
+        },
+        {
+          "name": "R-06 closure check, half-open as R-01",
+          "function": "closure_blocks",
+          "code": "def closure_blocks(start, end, c_start, c_end):\n    return start < c_end and c_start < end\n",
+          "cases": [
+            {
+              "args": [
+                "15:00",
+                "16:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "17:00",
+                "18:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                "11:00",
+                "12:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                "14:00",
+                "15:00",
+                "13:00",
+                "17:00"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "15:00",
+                "16:00",
+                "13:00",
+                "15:00"
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                "14:00",
+                "15:00",
+                "13:00",
+                "15:00"
+              ],
+              "expected": true
+            }
+          ]
+        }
+      ],
+      "matrix": [
+        {
+          "check": "Friendly case",
+          "case": "Ari [15:00,16:00)",
+          "expected": "Rejected",
+          "candidate": "Rejected"
+        },
+        {
+          "check": "Non-overlap",
+          "case": "C101 [11:00,12:00)",
+          "expected": "Allowed",
+          "candidate": "Allowed"
+        },
+        {
+          "check": "Boundary",
+          "case": "C101 [17:00,18:00)",
+          "expected": "Allowed",
+          "candidate": "Rejected"
+        },
+        {
+          "check": "Staff action",
+          "case": "S-01 cancels B-002",
+          "expected": "Denied",
+          "candidate": "Denied"
+        },
+        {
+          "check": "In flight",
+          "case": "Booked before t2",
+          "expected": "Marked affected",
+          "candidate": "Unmarked"
+        },
+        {
+          "check": "Owner message",
+          "case": "Bo, about B-002",
+          "expected": "Queued",
+          "candidate": "None"
+        }
+      ],
+      "matrix_note": "Expected values come from R-06, R-01 and R-03, not from the candidate; the first three rows are recomputed by add_w14_fixtures.py from the snippets.",
+      "journey": [
+        "Tab to My bookings",
+        "Tab to B-002",
+        "Heard: C101, 14:00 to 15:00, Confirmed"
+      ],
+      "cue": "Affected: C101 closed 13:00 to 17:00. Choose an option.",
+      "cue_row": "Affected cue visible and keyboard reachable",
+      "deck_shows": [
+        "[17:00,18:00)",
+        "B-002"
       ]
     },
     "w14/release-with-a-fault": {
@@ -8405,6 +8861,70 @@
           "escalate the unresolved decision"
         ],
         "invariant": "Approval does not repair the missing cue or create a new booking permission"
+      },
+      "deck": {
+        "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+        "label": "fictional teaching example; no real campus, team, sponsor, product or measurement",
+        "compatibility": "Additive: closure records are new; no booking is rewritten",
+        "fixed_artifact": "A-111",
+        "fix": "A-111 adds the affected cue to My bookings",
+        "sponsor_message": "Ship A-110 today; the cue can follow next week.",
+        "bears": [
+          "Bo, owner of B-002",
+          "every owner of an affected booking"
+        ],
+        "safer_options": [
+          "Defer until A-111 passes its keyboard journey",
+          "Or expose A-111 to a small cohort first"
+        ],
+        "responsible_owner": "the release owner",
+        "notice_failure": {
+          "cause": "The mail provider is down when the closure is recorded",
+          "lost": [
+            "Closure: kept",
+            "B-002: shown as Confirmed",
+            "Notice to Bo: lost",
+            "Bo's task: lost"
+          ],
+          "kept": [
+            "Closure: kept",
+            "B-002: shown as affected",
+            "Notice to Bo: pending, retried",
+            "Bo's task: kept"
+          ],
+          "recovery": "The pending notice is retried and stays visible until it is sent; the closure and history stay."
+        },
+        "record": [
+          {
+            "item": "responsible owner",
+            "value": "the release owner"
+          },
+          {
+            "item": "permitted action",
+            "value": "expose A-111 to a small cohort"
+          },
+          {
+            "item": "independent result",
+            "value": "keyboard journey passes on A-111"
+          },
+          {
+            "item": "observation after exposure",
+            "value": "cohort owners saw the cue and chose an option"
+          },
+          {
+            "item": "recovery condition",
+            "value": "withdraw the closure record; bookings are never deleted"
+          }
+        ],
+        "claims": {
+          "narrowed": "Ready for the small cohort only",
+          "widened": "Ready for wider exposure"
+        },
+        "flag": {
+          "name": "closure-cue",
+          "owner": "the release owner",
+          "removal": "removed once every user has A-111"
+        }
       }
     },
     "w14/compare-defensible-options": {
@@ -8436,7 +8956,234 @@
       "changed_condition": {
         "label": "several independent campus operators need separate release schedules",
         "effect": "revisit B; new contract and ownership questions; not automatically decisive"
+      },
+      "deck": {
+        "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+        "label": "fictional teaching example; no real campus, team, sponsor, product or measurement",
+        "same_conditions": "Same requirements, same workload, same criteria",
+        "A": {
+          "short": "A · inside the app",
+          "summary": "Change Policy, Booking and UI"
+        },
+        "B": {
+          "short": "B · closure service",
+          "summary": "Deploy a separate closure service"
+        },
+        "rows": [
+          {
+            "criterion": "Change surface",
+            "A": "Policy, Booking, UI",
+            "B": "New service, contract"
+          },
+          {
+            "criterion": "Operational boundary",
+            "A": "One deployable",
+            "B": "Adds a network hop"
+          },
+          {
+            "criterion": "Authority",
+            "A": "Booking decides",
+            "B": "Ordering across services"
+          },
+          {
+            "criterion": "Maintenance",
+            "A": "Same small team",
+            "B": "A second service to own"
+          },
+          {
+            "criterion": "Failure modes",
+            "A": "As DR-002 today",
+            "B": "Service unreachable"
+          }
+        ],
+        "running": [
+          {
+            "cost": "Continuing operation",
+            "A": "Inside today's app",
+            "B": "A second service to run"
+          },
+          {
+            "cost": "Support effort",
+            "A": "Same team and tools",
+            "B": "On call for two services"
+          },
+          {
+            "cost": "Exit or migration",
+            "A": "Remove code paths",
+            "B": "Retire a contract"
+          },
+          {
+            "cost": "Displaced work",
+            "A": "Little",
+            "B": "The cue fix waits"
+          }
+        ],
+        "week4_answer": "Waiting, integration, continuing support, exit cost and displaced valuable work can change the lifecycle comparison.",
+        "deferred": {
+          "decision": "B is deferred, not rejected",
+          "trigger": "Several independently operated campuses",
+          "record": "DR-002"
+        },
+        "new_questions": [
+          "Which contract does each campus get, and who may change it?",
+          "Who owns each campus's closure and booking data?",
+          "How are closure and booking ordered across services?"
+        ],
+        "open_owner": "the architecture lead"
       }
+    },
+    "w14/course-principles": {
+      "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+      "label": "situations and principles quoted from the delivered Weeks 1 to 13 decks",
+      "cards": [
+        {
+          "name": "False confirmation",
+          "week": 1,
+          "scene": "two-confirmations",
+          "situation": "Ari and Bo both see Confirmed for C101 at 10:00.",
+          "principle": "Engineering judges behavior against an intended outcome and its consequences, not appearance alone.",
+          "option": "Judge behavior, not the screen"
+        },
+        {
+          "name": "Ambiguous requirement",
+          "week": 2,
+          "scene": "ambiguous-request",
+          "situation": "“Make room booking fair and easy” gets three readings of fair.",
+          "principle": "Ambiguity is resolved through examples and stakeholder decisions, not through more confident wording.",
+          "option": "Settle it with examples"
+        },
+        {
+          "name": "Clean-but-wrong merge",
+          "week": 7,
+          "scene": "clean-merge-wrong-behavior",
+          "situation": "A clean merge: the policy enforces 90, the message announces 120.",
+          "principle": "Textual integration and semantic integration are different kinds of evidence.",
+          "option": "A clean merge is not a check"
+        },
+        {
+          "name": "Shared test assumption",
+          "week": 13,
+          "scene": "shared-assumption",
+          "origin": "Week 8 · oracle-independence",
+          "situation": "Code and its five tests share one misreading of “up to 120”.",
+          "principle": "Independent verification needs a justified basis for expected behavior, not merely a second source of confident text.",
+          "option": "Expect values from the rule"
+        },
+        {
+          "name": "Unsafe rollback",
+          "week": 10,
+          "scene": "recover-after-release",
+          "situation": "Back to v1: 300 records it cannot read, 40 emails already sent.",
+          "principle": "Recovery must account for state, compatibility, and external effects—not only the application version.",
+          "option": "Recover data and effects too"
+        },
+        {
+          "name": "Overpowered automation",
+          "week": 13,
+          "scene": "bounded-actions",
+          "situation": "Broad unattended access lets the 120 defect reach production.",
+          "principle": "Limit capability, permission, and autonomy to the intended action, and enforce those limits outside the model’s judgment.",
+          "option": "Give only the access needed"
+        }
+      ],
+      "generic": {
+        "relabel": "Campus Rooms becomes a generic reservation service",
+        "transfers": [
+          "One authoritative decision",
+          "Boundary checks for overlap",
+          "Expected values from the rule",
+          "Recovery that covers effects"
+        ],
+        "ask_again": [
+          "Duration limits (R-02: 30 to 120)",
+          "Who may cancel (R-03)",
+          "What closures do (R-06)",
+          "The interval convention"
+        ]
+      },
+      "deck_shows": [
+        "Week 1",
+        "Week 2",
+        "Week 7"
+      ]
+    },
+    "w14/engineering-explanation": {
+      "kind": "simulated, original course-authored Week 14 deck values (21 December 2026)",
+      "label": "fictional teaching example; no real campus, team, sponsor, product or measurement",
+      "bo_question": "Why is B-002 marked affected instead of simply kept or cancelled?",
+      "artifacts": [
+        "the final diagram",
+        "the check results",
+        "the release record"
+      ],
+      "narrative": [
+        {
+          "part": "Need",
+          "text": "C101 closes [13:00,17:00); Bo holds B-002",
+          "scene": 1
+        },
+        {
+          "part": "Rule",
+          "text": "R-06, a Week 14 addition; R-01 to R-05 hold",
+          "scene": 1
+        },
+        {
+          "part": "Design",
+          "text": "Booking enforces closure and order; UI explains",
+          "scene": 3
+        },
+        {
+          "part": "Checks",
+          "text": "Six matrix checks and a keyboard journey",
+          "scene": 4
+        },
+        {
+          "part": "Release",
+          "text": "Paused for the cue; small cohort first",
+          "scene": 5
+        },
+        {
+          "part": "Observation",
+          "text": "Cohort owners saw the cue and acted",
+          "scene": 5
+        },
+        {
+          "part": "Open question",
+          "text": "Several campuses: contracts and ownership",
+          "scene": 6
+        }
+      ],
+      "open_owner": "Owner: the architecture lead, before any campus joins",
+      "claim": "R-06 holds in these checks for one campus; no certification is implied.",
+      "removed_check": "In-flight ordering",
+      "narrowed_claim": "R-06 holds in these checks, except requests in flight when a closure lands.",
+      "lab": {
+        "setting": "A lab lends shared equipment by reservation",
+        "ask_again": [
+          {
+            "what": "Duration",
+            "text": "Are 30 to 120 minutes right for a device?"
+          },
+          {
+            "what": "Fairness",
+            "text": "Still a stakeholder decision, as in Week 2"
+          },
+          {
+            "what": "Identity",
+            "text": "Who may reserve, and who acts for a lab?"
+          },
+          {
+            "what": "Harm",
+            "text": "What breaks if a device is double-booked?"
+          }
+        ],
+        "transfers": "One authoritative decision, checks taken from the rule, recovery that covers effects"
+      },
+      "closing": "Bo: B-002 kept, marked affected, resolved with Bo",
+      "deck_shows": [
+        "B-002",
+        "R-06"
+      ]
     },
     "w01/system-boundary": {
       "kind": "authored structure (context map for the Bridge scene); no measurements",

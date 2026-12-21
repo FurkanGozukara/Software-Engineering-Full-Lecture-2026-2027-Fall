@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14 · Connecting the lifecycle through one engineering decision</title>
+<meta name="description" content="Software Engineering, Week 14: can we explain a change from human need to operational evidence without losing the original promise? One room closure followed through its requirement, models, enforcement point, checks, release, two defensible designs, six principles recalled from their counterexamples, and a final explanation that says what is still open.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/print.css">
+<style>
+/* Week 14 compositions. Shared controls, palette, modes and print remain the course shell.
+   Recording layout: text a narration may read is at least 30 px; labels (card titles, tags,
+   eyebrows, axis ticks, header and buttons) are at least 24 px; nothing visible is smaller.
+   The rail is 600 px wide and ends above y 696, so no card reaches the presenter corner
+   (x >= 1664, y >= 696). Every scene keeps x 712..1232, y 556..856 free (520 by 300). */
+
+/* ---------- header, page head and rail (deck only, the shell files are unchanged) */
+.deck-identity .deck-week { font-size: 24px; }
+.deck-identity .deck-title { font-size: 24px; }
+.deck-ref { font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; min-width: 0; }
+.deck-header { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 24px; }
+.deck-position { font-size: 24px; }
+.nav-btn { font-size: 24px; }
+.role-chip { font-size: 24px; padding: 0 10px; }
+.page-title { font-size: 40px; line-height: 1.12; }
+.page-lead { font-size: 30px; line-height: 1.2; max-width: none; }
+.page-foot .wordmark { display: none; }
+.scene-live { grid-template-columns: minmax(0, 1fr) 600px; }
+.ctl-btn { font-size: 24px; }
+.scene-rail { gap: 10px; }
+.scene-rail > .rail-card { padding: 9px 18px 10px; }
+.rail-eyebrow { font-size: 24px; margin-bottom: 4px; line-height: 1.25; letter-spacing: 0.04em; }
+.rail-condition { padding: 8px 18px 10px; }
+.rail-condition .rail-eyebrow { display: none; }
+.rail-caption .rail-eyebrow { display: none; }
+.ctl-presets { margin: 0 0 6px; gap: 8px; flex-wrap: nowrap; }
+.preset-btn { font-size: 24px; height: 44px; padding: 0 14px; white-space: nowrap; }
+.condition-label { font-size: 30px; line-height: 1.2; }
+.rail-prompt .prompt-q { font-size: 30px; line-height: 1.2; }
+.prompt-options { margin-top: 8px; gap: 6px; }
+.prompt-options li { font-size: 30px; line-height: 1.2; padding: 4px 10px; gap: 10px; align-items: center; }
+.prompt-options .opt-key { width: 36px; height: 36px; font-size: 24px; margin-top: 0; }
+.caption-text { font-size: 30px; line-height: 1.2; }
+.caption-text .state-num { font-size: 24px; }
+.principle-text { font-size: 30px; line-height: 1.2; }
+.principle-short { font-size: 30px; line-height: 1.2; margin-top: 6px; }
+.principle-short .ps-label { font-size: 24px; margin-right: 8px; }
+.rail-note { font-size: 30px; }
+.rail-prompt .prompt-options li.is-answer { border: 2px solid var(--ok); background: var(--ok-fill); color: var(--text); font-weight: 700; }
+.rail-prompt .prompt-options li.is-answer .opt-key { background: var(--ok); width: auto; min-width: 36px; padding: 0 7px; white-space: nowrap; font-size: 30px; }
+.rail-prompt.is-revealed { border-color: var(--ok); background: linear-gradient(180deg, rgba(111, 220, 154, 0.10), rgba(111, 220, 154, 0.03)); }
+.rail-prompt.is-revealed .rail-eyebrow { color: var(--ok); }
+.rail-prompt.is-revealed .rail-eyebrow::before { background: var(--ok); }
+.caption-text code, .print-caption code { font-family: inherit; font-size: inherit; white-space: nowrap; background: none; padding: 0; }
+dialog.deck-dialog { font-size: 24px; }
+.overview-link .id { font-size: 24px; }
+.deck-dialog .small { font-size: 24px; }
+
+/* ---------- stage regions: absolute, so the free band stays free in every state */
+.w14-stage { position: absolute; inset: 0; }
+.w14-r { position: absolute; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+.w14-r > * { flex-shrink: 0; }
+.w14-top { left: 0; top: 0; width: 1184px; height: 360px; }
+.w14-tl { left: 0; top: 0; width: 644px; height: 360px; }
+.w14-tr { left: 664px; top: 0; width: 520px; height: 360px; }
+.w14-bl { left: 0; top: 380px; width: 644px; height: 300px; }
+.w14-left { left: 0; top: 0; width: 644px; height: 680px; }
+.w14-foot { margin-top: auto; }
+
+/* ---------- building blocks: 30 px for text that may be read, 24 px for labels */
+.w14-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 16px 10px; min-width: 0; }
+.w14-title { font-size: 24px; font-weight: 750; color: var(--text-soft); margin-bottom: 2px; line-height: 1.2; letter-spacing: 0.01em; }
+.w14-body, .w14-read { font-size: 30px; line-height: 1.22; }
+.w14-big { font-size: 30px; font-weight: 650; line-height: 1.22; }
+.w14-mono { font-family: var(--font-mono); }
+.w14-nw { white-space: nowrap; }
+.w14-ok { color: var(--ok); } .w14-bad { color: var(--bad); } .w14-warn { color: var(--warn); } .w14-violet { color: var(--violet); } .w14-accent { color: var(--accent-strong); } .w14-soft { color: var(--text-soft); }
+.w14-card.is-focus { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.w14-card.is-bad { border-color: var(--bad); background: var(--bad-fill); }
+.w14-card.is-ok { border-color: var(--ok); background: var(--ok-fill); }
+.w14-card.is-violet { border-color: var(--violet); background: var(--violet-fill); }
+.w14-card.is-dim { opacity: 0.55; }
+.w14-note { border-left: 5px solid var(--accent); padding: 6px 14px; font-size: 30px; line-height: 1.22; background: var(--accent-fill); border-radius: 0 12px 12px 0; }
+.w14-note--warn { border-color: var(--warn); background: var(--warn-fill); }
+.w14-note--bad { border-color: var(--bad); background: var(--bad-fill); }
+.w14-note--ok { border-color: var(--ok); background: var(--ok-fill); }
+.w14-note--violet { border-color: var(--violet); background: var(--violet-fill); }
+.w14-tag { display: inline-flex; align-items: center; padding: 1px 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; font-size: 24px; font-weight: 700; background: var(--surface-2); white-space: nowrap; line-height: 1.25; }
+.w14-tag--warn { border-color: var(--warn); color: var(--warn); background: var(--warn-fill); }
+.w14-tag--bad { border-color: var(--bad); color: var(--bad); background: var(--bad-fill); }
+.w14-tag--ok { border-color: var(--ok); color: var(--ok); background: var(--ok-fill); }
+.w14-tag--violet { border-color: var(--violet); color: var(--violet); background: var(--violet-fill); }
+.w14-tag--accent { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-fill); }
+.w14-row { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.w14-grid { display: grid; gap: 12px; min-width: 0; }
+.w14-status { display: flex; gap: 12px; align-items: center; border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 6px 14px; background: var(--surface-2); min-height: 56px; font-size: 30px; font-weight: 650; line-height: 1.2; }
+.w14-status--ok { color: var(--ok); border-color: var(--ok); background: var(--ok-fill); }
+.w14-status--bad { color: var(--bad); border-color: var(--bad); background: var(--bad-fill); }
+.w14-status--warn { color: var(--warn); border-color: var(--warn); background: var(--warn-fill); }
+.w14-status--violet { color: var(--violet); border-color: var(--violet); background: var(--violet-fill); }
+.w14-symbol { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-3); border: 1.5px solid currentColor; font-size: 24px; font-weight: 900; }
+.w14-mark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; font-size: 24px; font-weight: 900; margin-right: 10px; border: 1.5px solid currentColor; flex: 0 0 auto; }
+.w14-mark.is-ok { background: var(--ok); border-color: var(--ok); color: var(--ink-on-light); }
+.w14-mark.is-bad { background: var(--bad); border-color: var(--bad); color: var(--ink-on-light); }
+.w14-mark.is-warn { background: var(--warn); border-color: var(--warn); color: var(--ink-on-light); }
+.w14-mark.is-open { color: var(--text-soft); }
+.w14-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 30px; line-height: 1.22; }
+.w14-list li { display: flex; align-items: flex-start; }
+.w14-list .w14-mark { margin-top: 0; }
+.w14-rule { display: flex; align-items: baseline; gap: 14px; padding: 6px 16px; border: 1.5px solid var(--accent); border-radius: 12px; background: var(--accent-fill); font-size: 30px; line-height: 1.22; }
+.w14-rule-id { font-family: var(--font-mono); font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+.w14-chip { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 2px 14px; font-size: 24px; font-weight: 650; border: 1.5px solid var(--line-strong); background: var(--surface-2); line-height: 1.3; white-space: nowrap; }
+.w14-chip--ok { border-color: var(--ok); color: var(--ok); background: var(--ok-fill); }
+.w14-chip--bad { border-color: var(--bad); color: var(--bad); background: var(--bad-fill); }
+.w14-chip--warn { border-color: var(--warn); color: var(--warn); background: var(--warn-fill); }
+.w14-chip--violet { border-color: var(--violet); color: var(--violet); background: var(--violet-fill); }
+.w14-chip--accent { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-fill); }
+
+/* tables */
+.w14-table { width: 100%; font-size: 30px; line-height: 1.2; border-collapse: collapse; table-layout: fixed; }
+.w14-table th, .w14-table td { text-align: left; padding: 5px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.w14-table thead th { font-size: 30px; color: var(--text-soft); font-weight: 700; vertical-align: bottom; border-bottom: 2px solid var(--line-strong); }
+.w14-table tbody th { font-weight: 650; }
+.w14-table tr.is-focus > * { background: var(--warn-fill); }
+.w14-table tr.is-bad > * { background: var(--bad-fill); }
+.w14-table tr.is-ok > * { background: var(--ok-fill); }
+.w14-table td.is-bad { color: var(--bad); font-weight: 700; }
+.w14-table td.is-ok { color: var(--ok); font-weight: 700; }
+.w14-table td.is-warn { color: var(--warn); font-weight: 700; }
+.w14-table td.is-violet { color: var(--violet); font-weight: 700; }
+.w14-table td.blank { color: var(--text-soft); }
+.w14-table .col-hl { background: var(--ok-fill); }
+.w14-table--tight th, .w14-table--tight td { padding: 4px 10px; }
+.w14-mark.is-violet { background: var(--violet); border-color: var(--violet); color: var(--ink-on-light); }
+.w14-list li.w14-job { color: var(--violet); }
+.w14-table td.is-accent { color: var(--accent-strong); font-weight: 700; }
+.w14-plain { padding: 2px 6px 4px; border: 1px solid transparent; border-radius: 12px; }
+g.is-warn > .w14-band { stroke-width: 5; }
+
+/* key evidence on a principle Step: a static outline, no filter animation */
+.is-key { border-color: var(--ok) !important; box-shadow: 0 0 0 3px var(--ok) !important; }
+.w14-table tr.is-key > * { background: var(--ok-fill); box-shadow: inset 0 3px 0 var(--ok), inset 0 -3px 0 var(--ok); }
+
+/* tiles (Scene 2 strip, Scene 7 situations) */
+.w14-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.w14-tile { display: flex; align-items: center; gap: 12px; padding: 6px 14px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); font-size: 30px; line-height: 1.2; min-height: 54px; }
+.w14-tile .n { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--text-soft); }
+.w14-tile.is-on { border-color: var(--ok); background: var(--ok-fill); }
+.w14-tile.is-focus { border-color: var(--warn); background: var(--warn-fill); }
+
+/* SVG at 1:1 scale: the viewBox width equals the rendered width, so font sizes are CSS pixels */
+.w14-svg { display: block; overflow: visible; flex: 0 0 auto; }
+.w14-svg text { font-size: 30px; fill: var(--text); }
+.w14-svg .lbl { font-size: 30px; font-weight: 700; }
+.w14-svg .tick { font-size: 24px; font-weight: 700; fill: var(--text-muted); }
+.w14-svg .mono { font-family: var(--font-mono); font-weight: 700; }
+.w14-svg .axis { stroke: var(--line-strong); stroke-width: 2; }
+.w14-svg .grid { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.w14-bar rect { fill: var(--surface-3); stroke: var(--line-strong); stroke-width: 2; }
+.w14-bar.is-ok rect { fill: var(--ok-fill); stroke: var(--ok); stroke-width: 2.5; }
+.w14-bar.is-bad rect { fill: var(--bad-fill); stroke: var(--bad); stroke-width: 3; }
+.w14-bar.is-warn rect { fill: var(--warn-fill); stroke: var(--warn); stroke-width: 3; }
+.w14-bar.is-violet rect { fill: var(--violet-fill); stroke: var(--violet); stroke-width: 3; }
+.w14-bar.is-dashed rect { stroke-dasharray: 10 7; }
+.w14-bar.is-key rect { stroke: var(--ok); stroke-width: 5; }
+.w14-band { fill: rgba(255, 139, 123, 0.12); stroke: var(--bad); stroke-width: 2.5; stroke-dasharray: 10 7; }
+.w14-band.is-vague { fill: rgba(255, 209, 102, 0.10); stroke: var(--warn); }
+.w14-svg .ends { fill: var(--bg); stroke: var(--text); stroke-width: 3; }
+.w14-svg .ends.is-filled { fill: var(--text); }
+
+/* buttons on non-scene pages */
+.w14-btn { text-align: left; cursor: pointer; font: inherit; color: inherit; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.w14-btn:hover { border-color: var(--accent); }
+
+/* non-scene pages: compact cards that leave the presenter corner empty */
+.w14-page { position: absolute; left: 0; top: 0; width: 1280px; height: 680px; display: flex; flex-direction: column; gap: 14px; }
+.w14-pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 1280px; }
+.w14-pcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 18px 12px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
+.w14-pcard:hover { border-color: var(--violet); }
+.w14-pcard .pc-num { font-size: 24px; color: var(--text-soft); font-weight: 750; }
+.w14-pcard .pc-text { font-size: 30px; line-height: 1.2; font-weight: 600; font-family: var(--font-display); }
+.w14-pcard .pc-short { font-size: 30px; line-height: 1.2; color: var(--accent-strong); }
+.w14-qalist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; width: 1280px; }
+.w14-qalist .qa-item { padding: 8px 18px; }
+.w14-qalist .qa-q { font-size: 30px; line-height: 1.22; grid-template-columns: 1fr 40px; }
+.w14-qalist .qa-q .tw { font-size: 24px; width: 38px; height: 38px; }
+.w14-qalist .qa-a { font-size: 30px; line-height: 1.22; margin-top: 8px; color: var(--text); }
+.w14-sources { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 30px; line-height: 1.22; }
+.w14-sources li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.w14-sources .key { font-family: var(--font-mono); color: var(--warn); font-weight: 800; }
+.outcome-list li { font-size: 30px; line-height: 1.22; padding: 8px 16px; }
+.outcome-list .n { font-size: 24px; }
+.w14-link { cursor: pointer; text-decoration: none; color: inherit; }
+.w14-link:hover { border-color: var(--accent); }
+
+.scene-stage [hidden], .page-body [hidden] { display: none !important; }
+
+/* print: the same stage at its design size, then scaled by the shell */
+body[data-print="true"] .w14-sources .url { font-size: 12px; }
+html[data-print-mode="true"] { background: #fff; color-scheme: light; }
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif;color:#eaf0f6">This lecture deck needs JavaScript. The printable reading copy is ../pdf/week-14.pdf.</p></noscript>
+<script src="../assets/fixtures/demo-fixtures.js"></script>
+<script src="../shared/visual-components.js"></script>
+<script src="../shared/lecture-controls.js"></script>
+<script src="week-14.js"></script>
+</body>
+</html>
