@@ -70,3 +70,7 @@ Evidence: `build/inspect/week-12/` holds the layout report, presenter-corner rep
 The deck provides the frozen shell's `record=1` behavior, individually named pointer targets, deterministic states, reduced motion and print panels. Narration, shot list, timing budget and recording route live in the tutorial workspace, not in this repository.
 
 The shared shell still prints "Student notes" as the PDF cover heading and "Student heading" in its scene table; both come from `site/shared/` and were left unchanged. The PDF is a browser reading copy with selectable text and vector diagrams; tagged-PDF conformance is not claimed. Weeks 13 and 14 remain in preparation.
+
+## Lecture video (8 December 2026)
+
+The lecture was recorded from this deck and completed on 8 December. The 4K recording runs 33:51 at 60 fps. It has English captions and 46 chapters.
