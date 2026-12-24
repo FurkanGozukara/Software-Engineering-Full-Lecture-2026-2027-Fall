@@ -1,6 +1,4 @@
-# Runs on every push once the repository has a remote. Until every weekly deck exists, the deck
-# and PDF tests are filtered to the decks that are built (the manifest parametrizes all fourteen
-# weeks); widen the -k expression as decks are added and drop it when all fourteen exist.
+# Runs on every push: the plan and page checks once, and one job per week for its deck, PDF, Turkish edition and layout.
 name: course-site
 on:
   push:
@@ -9,48 +7,66 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: plan/requirements-dev.txt
       - name: Install
-        run: |
-          pip install -r plan/requirements-dev.txt
-          python -m playwright install --with-deps chromium
+        run: pip install -r plan/requirements-dev.txt
       - name: Plan manifest is current
         run: python plan/tools/build_manifest.py --check
       - name: Plan checker
         run: python plan/tools/check_plan.py
       - name: Derived plan copies are current
         run: python plan/tools/build_combined.py --check
-      - name: Site fixtures and index are current
+      - name: Site fixtures, course index and lecture pages are current
         run: |
           python scripts/sync_fixtures.py --check
           python scripts/build_index.py --check
-      - name: Deck, PDF and plan tests (built decks only)
+          python scripts/build_lecture_pages.py --check
+      - name: Plan tests
         working-directory: plan
-        env:
-          SE_COURSE_SITE: ${{ github.workspace }}/site
-        run: pytest -q -k "test_plan or w01- or w02- or w03- or w04- or w05- or w06- or w07- or w08- or w09- or w10- or w11- or w12- or w13- or w14- or test_week_pdf_exists_and_reads[1] or test_week_pdf_exists_and_reads[2] or test_week_pdf_exists_and_reads[3] or test_week_pdf_exists_and_reads[4] or test_week_pdf_exists_and_reads[5] or test_week_pdf_exists_and_reads[6] or test_week_pdf_exists_and_reads[7] or test_week_pdf_exists_and_reads[8] or test_week_pdf_exists_and_reads[9] or test_week_pdf_exists_and_reads[10] or test_week_pdf_exists_and_reads[11] or test_week_pdf_exists_and_reads[12] or test_week_pdf_exists_and_reads[13] or test_week_pdf_exists_and_reads[14]"
-      - name: Layout scan at 3840x2160 (report only until the known Week 1 findings are fixed)
-        run: |
-          python scripts/inspect_deck.py --layout --week 1 --out build/inspect/week-01 || true
-          python scripts/inspect_deck.py --layout --week 2 --out build/inspect/week-02
-          python scripts/inspect_deck.py --layout --week 7 --out build/inspect/week-07
-          python scripts/inspect_deck.py --layout --week 8 --out build/inspect/week-08
-          python scripts/inspect_deck.py --layout --week 9 --out build/inspect/week-09
-          python scripts/inspect_deck.py --layout --week 10 --out build/inspect/week-10
-          python scripts/inspect_deck.py --layout --week 11 --out build/inspect/week-11
-          python scripts/inspect_deck.py --layout --week 12 --out build/inspect/week-12
-          python scripts/inspect_deck.py --layout --week 13 --out build/inspect/week-13
-          python scripts/inspect_deck.py --layout --week 14 --out build/inspect/week-14
-      - uses: actions/upload-artifact@v4
-        with:
-          name: layout-scan
-          path: build/inspect/
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+        run: pytest -q tests/test_plan.py
+      - uses: actions/upload-artifact@v7
         with:
           name: student-pdfs
           path: site/pdf/*.pdf
+          if-no-files-found: ignore
+  week:
+    name: week ${{ matrix.week }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        week: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: plan/requirements-dev.txt
+      - name: Install
+        run: |
+          pip install -r plan/requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Deck and PDF tests
+        working-directory: plan
+        env:
+          SE_COURSE_SITE: ${{ github.workspace }}/site
+        run: pytest -q -k "$(printf 'w%02d- or test_week_pdf_exists_and_reads[%d]' ${{ matrix.week }} ${{ matrix.week }})"
+      - name: Turkish deck matches the English deck
+        run: python scripts/check_tr_deck.py --week ${{ matrix.week }} --out build/tr-check/week-${{ matrix.week }}.json
+      # Weeks 3 to 6 have no layout step yet; Week 1 only reports until its known findings are fixed.
+      - name: Layout scan at 3840x2160
+        if: ${{ !contains(fromJSON('[3, 4, 5, 6]'), matrix.week) }}
+        continue-on-error: ${{ matrix.week == 1 }}
+        run: python scripts/inspect_deck.py --layout --week ${{ matrix.week }} --out build/inspect/week-${{ matrix.week }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: layout-scan-week-${{ matrix.week }}
+          path: build/inspect/
           if-no-files-found: ignore

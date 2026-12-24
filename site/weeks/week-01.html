@@ -8,6 +8,11 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../shared/theme.css">
 <link rel="stylesheet" href="../shared/print.css">
+<style>
+html[data-print-mode="true"] { background:#fff; color-scheme:light; }
+/* print: the two comparison cards keep their bottom edge inside the panel */
+section[data-scene-id="two-confirmations"] .print-stage-inner .compare .card { padding-top:7px !important; padding-bottom:7px !important; }
+</style>
 </head>
 <body>
 <noscript><p style="padding:24px;font-family:sans-serif;color:#eaf0f6">This lecture deck needs JavaScript. The printable version of this week is pdf/week-01.pdf.</p></noscript>

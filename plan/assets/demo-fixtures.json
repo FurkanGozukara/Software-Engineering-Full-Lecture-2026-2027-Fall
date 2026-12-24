@@ -9840,7 +9840,7 @@
             "Notification",
             "Storage"
           ],
-          "why": "every component imports utilities.py, so an edit there puts all of them in question"
+          "why": "five components import utilities.py, so an edit there puts all five in question"
         },
         "after": {
           "edit": "Messages",

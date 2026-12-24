@@ -1,6 +1,6 @@
 # Plan checker, deck contract tests, PDF checks and export helpers.
-# Pin the versions actually tested when the course repository is created (17_visual_lecture_and_pdf_brief.txt).
-pytest>=8
-playwright>=1.45
-axe-playwright-python>=0.1.4
-pypdf>=4
+# The versions the whole suite was last run with. Raise them together with a full test run.
+pytest==9.2.0
+playwright==1.64.1
+axe-playwright-python==0.1.10
+pypdf==7.4.2

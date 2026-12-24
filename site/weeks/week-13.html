@@ -117,6 +117,7 @@
 .w13-mark { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 22px; font-weight: 900; margin-right: 8px; border: 1.5px solid currentColor; flex: 0 0 auto; }
 .w13-mark.is-ok { background: var(--ok); border-color: var(--ok); color: var(--ink-on-light); }
 .w13-mark.is-bad { background: var(--bad); border-color: var(--bad); color: var(--ink-on-light); }
+.w13-table td .w13-mark.is-bad { color: var(--ink-on-light); }   /* the × stays visible on its red disc */
 .w13-mark.is-warn { background: var(--warn); border-color: var(--warn); color: var(--ink-on-light); }
 .w13-mark.is-open { color: var(--text-soft); }
 .w13-check { display: flex; gap: 10px; align-items: flex-start; padding: 7px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-2); font-size: 22px; line-height: 1.28; }
@@ -282,6 +283,8 @@
 
 /* print: the same stage at its design size, then scaled by the shell */
 body[data-print="true"] .w13-sources .url { font-size: 12px; }
+.print-stage-inner .w13-check { padding-top: 3px; padding-bottom: 3px; }   /* PDF: the runtime panel keeps its status bar whole */
+.print-stage-inner .w13-tight th, .print-stage-inner .w13-tight td { padding-top: 2px; padding-bottom: 2px; }
 html[data-print-mode="true"] { background: #fff; color-scheme: light; }
 </style>
 </head>

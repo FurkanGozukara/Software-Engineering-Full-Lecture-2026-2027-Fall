@@ -1,63 +1,70 @@
-# Software Engineering course site
+# Software Engineering Full Course: 14 Lectures with Interactive Slides, PDFs and Videos
 
-**Full course page with every lecture, chapter notes and transcripts:** [Software Engineering Full Course: Requirements, Design, Testing & Delivery (14 Lectures)](https://furkangozukara.com/playlists/software-engineering-full-course-requirements-design-testing-delivery/)
+**[Türkçe sayfa: Yazılım Mühendisliği dersi](README.tr.md)**
 
-## Watch the lectures
+A free software engineering course for students, self-taught developers and working engineers: requirements, modeling, software architecture, Git and code review, testing, security, CI/CD, reliability, maintenance and AI-assisted development. One example, a fictional room-booking service called **Campus Rooms**, runs through the whole software development lifecycle. Every lecture has a video, interactive slides, a printable PDF, written notes and a full transcript. Slides and PDFs exist in **English and Turkish**.
 
-[Open the full course playlist](https://www.youtube.com/playlist?list=PLS3U3BEQ-9C0).
+- 🎓 **[Course page on furkangozukara.com](https://furkangozukara.com/playlists/software-engineering-full-course-requirements-design-testing-delivery/)**: every lecture with written notes, chapters and the full transcript
+- 📺 **[Full course playlist on YouTube](https://www.youtube.com/playlist?list=PLS3U3BEQ-9C0)**: all 14 lectures in order
+- ▶️ **[Start with Lecture 1](lectures/lecture-01/README.md)**
 
-| Lecture | Video | Materials |
-|---|---|---|
-| 1 — Engineering Software That People Can Depend On | [Watch](https://www.youtube.com/watch?v=36YhAfCZrB4) · 45:55 | [Deck](site/weeks/week-01.html) · [PDF](site/pdf/week-01.pdf) |
-| 2 — From Ambiguous Requests To Verifiable Requirements | [Watch](https://www.youtube.com/watch?v=wJibevFLxqg) · 1:00:11 | [Deck](site/weeks/week-02.html) · [PDF](site/pdf/week-02.pdf) |
-| 3 — Modeling Behavior, Data, and User Interaction | [Watch](https://www.youtube.com/watch?v=0zo0d3tKydU) · 57:45 | [Deck](site/weeks/week-03.html) · [PDF](site/pdf/week-03.pdf) |
-| 4 — Development Flow, Uncertainty, and Engineering Decisions | [Watch](https://www.youtube.com/watch?v=SQ6TDGisaC0) · 53:02 | [Deck](site/weeks/week-04.html) · [PDF](site/pdf/week-04.pdf) |
-| 5 — Modularity, Interfaces, and the Cost of Change | [Watch](https://www.youtube.com/watch?v=V26mbmrSUCk) · 48:21 | [Deck](site/weeks/week-05.html) · [PDF](site/pdf/week-05.pdf) |
-| 6 — Architecture, Interactions, and Distributed Failure | [Watch](https://www.youtube.com/watch?v=r3lQevA-vtY) · 53:06 | [Deck](site/weeks/week-06.html) · [PDF](site/pdf/week-06.pdf) |
-| 7 — Collaboration, Version History, and Reviewable Change | [Watch](https://www.youtube.com/watch?v=6aCc7uEiLO0) · 41:47 | [Deck](site/weeks/week-07.html) · [PDF](site/pdf/week-07.pdf) |
-| 8 — Testing Behavior and Building Credible Evidence | Video to follow | [Deck](site/weeks/week-08.html) · [PDF](site/pdf/week-08.pdf) |
-| 9 — Security, Privacy, and Trustworthy Dependencies | Video to follow | [Deck](site/weeks/week-09.html) · [PDF](site/pdf/week-09.pdf) |
-| 10 — Automated Delivery and Evidence-Based Release | Video to follow | [Deck](site/weeks/week-10.html) · [PDF](site/pdf/week-10.pdf) |
-| 11 — Reliability, Observability, and Performance Reasoning | Video to follow | [Deck](site/weeks/week-11.html) · [PDF](site/pdf/week-11.pdf) |
-| 12 — Maintenance, Evolution, and Sustainable Change | Video to follow | [Deck](site/weeks/week-12.html) · [PDF](site/pdf/week-12.pdf) |
-| 13 — AI-Assisted Engineering and Accountable Automation | Video to follow | [Deck](site/weeks/week-13.html) · [PDF](site/pdf/week-13.pdf) |
-| 14 — Connecting the Lifecycle Through One Engineering Decision | Video to follow | [Deck](site/weeks/week-14.html) · [PDF](site/pdf/week-14.pdf) |
+## All 14 lectures
 
-## Quick start (no installation)
+Each lecture title opens its page here: what it teaches, its eight scenes and self-check questions with answers.
 
-```
-git clone https://github.com/FurkanGozukara/Software-Engineering-Full-Lecture-2026-2027-Fall.git
-```
+<!-- lectures:start -->
+| Lecture | Video | Written notes | Slides and PDF |
+|---|---|---|---|
+| **1.** [Engineering Software That People Can Depend On](lectures/lecture-01/README.md) | [Watch](https://www.youtube.com/watch?v=36YhAfCZrB4) (45:54) | [Notes and transcript](https://furkangozukara.com/videos/software-engineering-tutorial-full-course-lecture-1-build-software/) | [PDF](site/pdf/week-01.pdf) · [slides file](site/weeks/week-01.html) · [Türkçe PDF](site/pdf/week-01.tr.pdf) |
+| **2.** [From Ambiguous Requests to Verifiable Requirements](lectures/lecture-02/README.md) | [Watch](https://www.youtube.com/watch?v=wJibevFLxqg) (1:00:10) | [Notes and transcript](https://furkangozukara.com/videos/turn-stakeholder-requests-into-verifiable-requirements-full-course/) | [PDF](site/pdf/week-02.pdf) · [slides file](site/weeks/week-02.html) · [Türkçe PDF](site/pdf/week-02.tr.pdf) |
+| **3.** [Modeling Behavior, Data, and User Interaction](lectures/lecture-03/README.md) | [Watch](https://www.youtube.com/watch?v=0zo0d3tKydU) (57:45) | [Notes and transcript](https://furkangozukara.com/videos/pick-the-right-diagram-before-you-draw-software-engineering-full/) | [PDF](site/pdf/week-03.pdf) · [slides file](site/weeks/week-03.html) · [Türkçe PDF](site/pdf/week-03.tr.pdf) |
+| **4.** [Development Flow, Uncertainty, and Engineering Decisions](lectures/lecture-04/README.md) | [Watch](https://www.youtube.com/watch?v=SQ6TDGisaC0) (53:02) | [Notes and transcript](https://furkangozukara.com/videos/bottlenecks-explained-why-faster-coding-is-not-enough-software/) | [PDF](site/pdf/week-04.pdf) · [slides file](site/weeks/week-04.html) · [Türkçe PDF](site/pdf/week-04.tr.pdf) |
+| **5.** [Modularity, Interfaces, and the Cost of Change](lectures/lecture-05/README.md) | [Watch](https://www.youtube.com/watch?v=V26mbmrSUCk) (48:20) | [Notes and transcript](https://furkangozukara.com/videos/why-did-we-build-it-this-way-decision-records-software-engineering/) | [PDF](site/pdf/week-05.pdf) · [slides file](site/weeks/week-05.html) · [Türkçe PDF](site/pdf/week-05.tr.pdf) |
+| **6.** [Architecture, Interactions, and Distributed Failure](lectures/lecture-06/README.md) | [Watch](https://www.youtube.com/watch?v=r3lQevA-vtY) (53:06) | [Notes and transcript](https://furkangozukara.com/videos/monolith-or-microservices-follow-one-lost-answer-software-engineering/) | [PDF](site/pdf/week-06.pdf) · [slides file](site/weeks/week-06.html) · [Türkçe PDF](site/pdf/week-06.tr.pdf) |
+| **7.** [Collaboration, Version History, and Reviewable Change](lectures/lecture-07/README.md) | [Watch](https://www.youtube.com/watch?v=6aCc7uEiLO0) (41:47) | [Notes and transcript](https://furkangozukara.com/videos/all-checks-pass-is-the-change-ready-to-merge-software-engineering/) | [PDF](site/pdf/week-07.pdf) · [slides file](site/weeks/week-07.html) · [Türkçe PDF](site/pdf/week-07.tr.pdf) |
+| **8.** [Testing Behavior and Building Credible Evidence](lectures/lecture-08/README.md) | [Watch](https://www.youtube.com/watch?v=F6rv0ZSmmbs) (45:23) | [Notes and transcript](https://furkangozukara.com/videos/the-mutant-survived-and-every-check-passed-software-engineering-full/) | [PDF](site/pdf/week-08.pdf) · [slides file](site/weeks/week-08.html) · [Türkçe PDF](site/pdf/week-08.tr.pdf) |
+| **9.** [Security, Privacy, and Trustworthy Dependencies](lectures/lecture-09/README.md) | [Watch](https://www.youtube.com/watch?v=yEG1HoJPsN4) (33:49) | [Notes and transcript](https://furkangozukara.com/videos/hiding-the-cancel-button-doesn-t-protect-the-booking-software/) | [PDF](site/pdf/week-09.pdf) · [slides file](site/weeks/week-09.html) · [Türkçe PDF](site/pdf/week-09.tr.pdf) |
+| **10.** [Automated Delivery and Evidence-Based Release](lectures/lecture-10/README.md) | [Watch](https://www.youtube.com/watch?v=JY5ktB31Evo) (42:29) | [Notes and transcript](https://furkangozukara.com/videos/roll-back-to-v1-it-can-t-read-the-300-new-records-software/) | [PDF](site/pdf/week-10.pdf) · [slides file](site/weeks/week-10.html) · [Türkçe PDF](site/pdf/week-10.tr.pdf) |
+| **11.** [Reliability, Observability, and Performance Reasoning](lectures/lecture-11/README.md) | [Watch](https://www.youtube.com/watch?v=L2aL8b6fGvg) (30:08) | [Notes and transcript](https://furkangozukara.com/videos/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineering/) | [PDF](site/pdf/week-11.pdf) · [slides file](site/weeks/week-11.html) · [Türkçe PDF](site/pdf/week-11.tr.pdf) |
+| **12.** [Maintenance, Evolution, and Sustainable Change](lectures/lecture-12/README.md) | [Watch](https://www.youtube.com/watch?v=ew8_GVxF5pY) (33:52) | [Notes and transcript](https://furkangozukara.com/videos/expand-migrate-contract-safely-rename-stored-data-software/) | [PDF](site/pdf/week-12.pdf) · [slides file](site/weeks/week-12.html) · [Türkçe PDF](site/pdf/week-12.tr.pdf) |
+| **13.** [AI-Assisted Engineering and Accountable Automation](lectures/lecture-13/README.md) | [Watch](https://www.youtube.com/watch?v=s4N9ArqM_iI) (37:34) | [Notes and transcript](https://furkangozukara.com/videos/ai-code-and-ai-tests-agree-both-can-still-be-wrong-software/) | [PDF](site/pdf/week-13.pdf) · [slides file](site/weeks/week-13.html) · [Türkçe PDF](site/pdf/week-13.tr.pdf) |
+| **14.** [Connecting the Lifecycle through One Engineering Decision](lectures/lecture-14/README.md) | [Watch](https://www.youtube.com/watch?v=-7Y7k_PZxJ4) (42:14) | [Notes and transcript](https://furkangozukara.com/videos/hidden-costs-of-a-microservice-booking-system-design-software/) | [PDF](site/pdf/week-14.pdf) · [slides file](site/weeks/week-14.html) · [Türkçe PDF](site/pdf/week-14.tr.pdf) |
+<!-- lectures:end -->
 
-Then open `site/index.html` in Chrome or Edge (double-click it) and follow the link to a lecture.
-The decks are plain HTML, CSS and JavaScript: nothing to install, no network needed. Each week's
-printable notes are in `site/pdf/`. Keyboard: Right/Left arrows change the page, Down/Up arrows step
-the demonstration, `?` shows the help. Optional local server for clean links:
-`python scripts/serve.py --root site` and open `http://127.0.0.1:8000/`.
+## Open the interactive slides (no installation)
 
-Status: all fourteen weeks are complete (deck, PDF, scene guide, completion record); the index
-links every deck and every PDF.
+1. Click the green **Code** button on this page and choose **Download ZIP**, or clone the repository:
 
-A fourteen-lecture introduction to software engineering for a general audience, with interactive decks and printable reading copies. Campus Rooms is the fictional worked example, with short comparisons showing how the principles apply to other software. The teaching plan is in `plan/`; the student-facing site is `site/`.
+   ```
+   git clone https://github.com/FurkanGozukara/Software-Engineering-Full-Lecture-2026-2027-Fall.git
+   ```
+2. Open `site/index.html` in Chrome or Edge with a double-click and follow the link to a lecture. The Turkish index is `site/index.tr.html`.
 
-Weeks 2-14 were revised on 22 September 2026. See the [curriculum review and weekly improvements](notes/curriculum-review-2026-09-22.md), the [combined instructor plan](plan/Software_Engineering_14_Week_Plan.md), or its [PDF](plan/Software_Engineering_14_Week_Plan.pdf). Week 1 remains as delivered.
+The slides are plain HTML, CSS and JavaScript: nothing to install, no network needed. Keyboard: Right/Left arrows change the page, Down/Up arrows step the demonstration, `?` shows the help. Optional local server for clean links: `python scripts/serve.py --root site`, then open `http://127.0.0.1:8000/`.
+
+## For teachers
+
+The teaching plan of all weeks is in `plan/`: the [combined instructor plan](plan/Software_Engineering_14_Week_Plan.md) and its [PDF](plan/Software_Engineering_14_Week_Plan.pdf). `notes/` holds a scene guide for every week. The plan was reviewed on 22 September 2026 ([curriculum review](notes/curriculum-review-2026-09-22.md)).
 
 ## Layout
 
 ```
+lectures/lecture-01/ ...      one page per lecture: video, notes, slides, questions (README.md, README.tr.md)
 AGENTS.md  CLAUDE.md          rules for the authoring agents (AGENTS.md is the single home)
 plan/                         the teaching plan: week1..14.txt, support files, assets/demo-fixtures.json,
                               plan_manifest.json (derived), tools/, tests/, pytest.ini, requirements-dev.txt
 docs/scene-contract.md        DOM and JavaScript contract every deck implements
 site/                         the student distribution, and nothing else
   index.html                  course index: week, central question, scope, deck and PDF links
-  weeks/week-01.html ...      one deck per week
+  weeks/week-01.html ...      one deck per week; week-01.tr.html is the Turkish edition
   shared/                     theme.css, print.css, lecture-controls.js, visual-components.js
   vendor/                     pinned local libraries with THIRD_PARTY_NOTICES.txt
   assets/                     diagrams and a copy of the fixture data the decks render
-  pdf/week-01.pdf ...         student PDFs exported from the print view
+  pdf/week-01.pdf ...         student PDFs exported from the print view; week-01.tr.pdf in Turkish
   README.txt                  how to start the site offline
 notes/week-NN.*.md            instructor scene guides and completion records (no cue lists or narration)
+scripts/build_index.py, build_lecture_pages.py   course index and lecture pages from the plan and the video links
+scripts/check_tr_deck.py      compares a Turkish deck with the English one: structure, missing strings, errors
 scripts/serve.py              local server; scripts/export_pdf.py: print-view PDF export
 tasks/                        task templates for the recurring authoring jobs
 .github/workflows/ci.yml      the same checks on every push once the repository has a remote
@@ -71,6 +78,8 @@ python -m playwright install chromium
 python plan/tools/build_manifest.py --check
 python plan/tools/check_plan.py
 python plan/tools/build_combined.py --check
+python scripts/build_index.py --check
+python scripts/build_lecture_pages.py --check
 cd plan && SE_COURSE_SITE=../site pytest -q
 python scripts/inspect_deck.py --layout --week 1 --out build/inspect/week-01
 ```
@@ -79,31 +88,19 @@ python scripts/inspect_deck.py --layout --week 1 --out build/inspect/week-01
 
 ```
 python scripts/serve.py --root site --port 8000      # then open http://127.0.0.1:8000/
-python scripts/export_pdf.py --site site --week 1     # or --all
+python scripts/export_pdf.py --site site --week 1     # or --all; --lang tr for the Turkish edition
 ```
 
-The site must work with the network disabled. The supported route is the local server above; do not promise that every deck works from `file://` unless that route has been tested.
+The site works with the network disabled, through the local server and by opening the files directly in the browser.
 
-## Phase 0 state (17 September 2026)
+## Author-side tools
 
-Built and verified: the shared shell, the complete Week 1 deck with its PDF and scene guide, and the
-two shell-test scenes `weeks/week-05.html#/dependency-example` and
-`weeks/week-11.html#/latency-is-a-distribution`. Weeks 2-4, 6-10 and 12-14 are not built yet, so
-until they exist the deck and PDF tests are run filtered to the decks that exist:
+`sync_fixtures.py` copies the plan fixtures into the site (`--check` in CI), `build_index.py` regenerates `site/index.html`, `build_lecture_pages.py` regenerates `lectures/` and the lecture tables, and `inspect_deck.py` captures scene states and the print view for a native read; with `--layout` it scans every state at 3840 by 2160 for overlapping, overflowing and escaping text. The completion record and scene guide of every week are in `notes/`.
 
-```
-cd plan && SE_COURSE_SITE=../site pytest -q -k "w01- or w05-dependency-example or w11-latency-is-a-distribution or test_week_pdf_exists_and_reads[1]"
-```
+## Links
 
-Author-side helpers added in Phase 0 (all under `scripts/`): `sync_fixtures.py` copies the plan
-fixtures into the site (`--check` in CI), `build_index.py` regenerates `site/index.html`,
-`check_deck_text.py --week N` runs the workspace narration style checker over
-every visible string of a deck and of its print view, and `inspect_deck.py` captures scene states and
-the print view for a native read; with `--layout` it scans every state at 3840 by 2160 for
-overlapping, overflowing and escaping text (`--shots` saves one capture per state). The per-week
-completion record and scene guide live in `notes/` (`notes/week-NN.completion.md`,
-`notes/week-NN.scene-guide.md`). There is no instructor rehearsal.
-
-The repository holds no speaking cues: no cue lists, shot lists, narration, shot-duration budgets or
-recorded routes. A recording agent analyzes the plan and the deck at run time and generates the
-shot list, the narration and speech, and the tutorial (`plan/22_recording_track.txt`).
+- [Dr. Furkan Gözükara: tutorials, apps, courses and research](https://furkangozukara.com/)
+- [SECourses on YouTube](https://www.youtube.com/@SECourses)
+- [SECourses Patreon](https://www.patreon.com/SECourses)
+- [SECourses Discord](https://discord.com/servers/software-engineering-courses-secourses-772774097734074388)
+- More full courses: [Generative AI with ComfyUI](https://github.com/FurkanGozukara/Generative-AI-Tools-And-Tecniques-2026-2027-Fall) · [Blender](https://github.com/FurkanGozukara/Blender-Full-Tutorial-Lecture-2026-2027)

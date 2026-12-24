@@ -212,8 +212,10 @@
       ]);
       live.appendChild(head);
       // controls
+      // an accessible name starts with the visible text (WCAG 2.5.3, axe label-content-name-mismatch); the longer wording follows it
+      const accName = (visible, full) => (full.startsWith(visible) ? full : `${visible}. ${full}`);
       const btn = (name, label, icon, extra) => {
-        const b = el('button', { type: 'button', class: `ctl-btn ctl-btn--${name}`, 'data-control': name, 'aria-label': label }, [svgIcon(ICON[icon || name]), el('span', {}, extra || label)]);
+        const b = el('button', { type: 'button', class: `ctl-btn ctl-btn--${name}`, 'data-control': name, 'aria-label': accName(extra || label, label) }, [svgIcon(ICON[icon || name]), el('span', {}, extra || label)]);
         return cue(b, name);
       };
       this.btnBack = btn('back', T('Back one step'), 'back', T('Back'));
@@ -231,7 +233,7 @@
       const presets = el('div', { class: 'ctl-presets', role: 'group', 'aria-label': T('Condition presets') });
       this.presetButtons = {};
       for (const c of this.conditions) {
-        const b = el('button', { type: 'button', class: 'preset-btn', 'data-control': 'condition', 'data-condition-id': c.id, 'aria-pressed': c.id === this.condition ? 'true' : 'false', 'aria-label': T('Condition: {label}', { label: c.label }) }, c.short || c.label);
+        const b = el('button', { type: 'button', class: 'preset-btn', 'data-control': 'condition', 'data-condition-id': c.id, 'aria-pressed': c.id === this.condition ? 'true' : 'false', 'aria-label': accName(c.short || c.label, T('Condition: {label}', { label: c.label })) }, c.short || c.label);
         cue(b, `condition-${c.id}`);
         b.addEventListener('click', () => this.setCondition(c.id));
         this.presetButtons[c.id] = b;

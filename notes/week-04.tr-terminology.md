@@ -78,7 +78,7 @@ The Turkish deck (`site/weeks/week-04.tr.html`, `week-04.tr.js`) and its student
 | coded / ready to rely on / merged | kodlandı / güvenilmeye hazır / birleştirilmek | |
 | Intended behavior / Review / Checks / Documentation / Operability | Amaçlanan davranış / İnceleme / Kontroller / Belgeleme / İşletilebilirlik | the five kinds of evidence |
 | evidence | kanıt | |
-| log / logged / typo / wording correction / internal | günlük / günlüğe kaydedilir / yazım hatası / ifade düzeltmesi / dahili | |
+| log / logged / typo / wording correction / internal | günlük / günlüğe kaydedilir / yazım hatası / ifade düzeltmesi / dâhilî | |
 | status message | durum mesajı | |
 | observation / proposal (proposed change) / expected effect | gözlem / öneri (önerilen değişiklik) / beklenen etki | the four hypothesis cards; "It is wrong if" → Ne olursa yanlıştır |
 | hypothesis / side effect | hipotez / yan etki | |

@@ -95,7 +95,7 @@ svg .rv--scale { transform-box:fill-box; transform-origin:center; }
 .w9-flow .n-sub { font-size:16px; }
 .w9-flow .a-label { font-size:16px; }
 .w9-bound line { stroke:var(--warn); stroke-width:4; stroke-dasharray:9 7; }
-.w9-bound text { font-size:14px; font-weight:800; letter-spacing:.06em; fill:var(--warn); text-anchor:middle; }
+.w9-bound text { font-size:14px; font-weight:800; letter-spacing:.06em; fill:var(--warn); text-anchor:start; }   /* starts inside the boundary, clear of its dashed line */
 .w9-asset rect { fill:var(--violet-fill); stroke:var(--violet); stroke-width:2; }
 .w9-asset text { font-size:15px; font-weight:800; fill:var(--violet); text-anchor:middle; }
 .w9-claim rect { fill:var(--warn-fill); stroke:var(--warn); stroke-width:2; }
@@ -235,6 +235,8 @@ svg .rv--scale { transform-box:fill-box; transform-origin:center; }
 .w9-source.is-focus { border-color:var(--warn); background:var(--warn-fill); }
 
 body[data-print="true"] .w9-token, body[data-print="true"] .w9-flying { transition:none; }
+/* print: the check rows of scene 2 stay below the request and booking boxes */
+section[data-scene-id="identity-is-not-permission"] .print-stage-inner .w9-check { min-height:44px; padding-top:5px; padding-bottom:5px; }
 html[data-print-mode="true"] { background:#fff; color-scheme:light; }
 </style>
 </head>

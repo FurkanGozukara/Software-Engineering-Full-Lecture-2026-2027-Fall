@@ -519,7 +519,7 @@
     conditions: [
       { id: 'design-a', baseline: true, label: `Baseline: Design A, the duration rule is copied into ${DE.design_A.rule_holders.length} components`, short: 'Design A',
         states: [
-          { prompt: { question: `The limit drops from ${FROM} to ${TO} minutes. Which components hold that rule, and which only use its result?`, options: ['Only the Booking Handler', 'Every component that checks a duration itself', 'Storage, because it keeps the bookings'] }, caption: 'Seven components. An arrow points from a component to the one it depends on.' },
+          { prompt: { question: `The limit drops from ${FROM} to ${TO} minutes. Which components hold that rule, and which only use its result?`, options: ['Only the Booking Handler', 'Every component that checks a duration itself', 'Storage, because it keeps the bookings'] }, caption: 'Six components. An arrow points from a component to the one it depends on.' },
           { caption: `In Design A the rule is written three times: **${DE.design_A.rule_holders.join('**, **')}** each check the duration themselves.` },
           { caption: `Apply the change: every copy is edited. **${DE.design_A.must_edit.length} edit locations** for one rule.` },
           { caption: `Each edited component has its own checks, and each set runs again: ${DE.design_A.must_recheck.join(', ')}.` },
@@ -529,7 +529,7 @@
         ] },
       { id: 'design-b', label: 'Changed: Design B, where one Policy component owns the rule', short: 'Design B',
         states: [
-          { prompt: { question: 'The same change in Design B. Which components must change now?', options: ['Only Policy', 'Policy, and every component that uses it', 'All seven, as in Design A'] }, caption: 'Same components, same change, plus one: **Policy**.' },
+          { prompt: { question: 'The same change in Design B. Which components must change now?', options: ['Only Policy', 'Policy, and every component that uses it', 'All seven components'] }, caption: 'Same components, same change, plus one: **Policy**.' },
           { caption: `The rule lives once, in **Policy**. The Booking Handler and the Reminder ask it; the Browser UI only ${DE.design_B.non_authoritative_mirror.replace('Browser UI ', '')}.` },
           { caption: `Apply the change: **one edit location**, ${DE.design_B.must_edit.join(', ')}.` },
           { caption: `The checks do not vanish: ${DE.design_B.must_recheck.join(', ')}. One module does not mean one file of evidence.` },
@@ -659,6 +659,7 @@
   const GROUPS = CR.groups;
   const PIPE = CR.pipeline;
   const NF = CR.new_format;
+  const NF_WHY = NF.before.why;
   const CW = 220, CH = 168;                          // a task card
   const UNGROUPED = TASKS.map((t, i) => [36 + i * (CW + 24), 58]);
   const GROUP_X = { 'Policy': 0, 'Messages': 492, 'Display': 744, 'Storage access': 996 };
@@ -670,7 +671,7 @@
   const cohesionAndResponsibility = {
     id: 'cohesion-and-responsibility', role: 'bridge',
     heading: 'A module called Utilities. Do its contents belong together?',
-    lead: `Five tasks live in one file, ${CR.module}, and every component imports it. Group them by the reason each one would change.`,
+    lead: `Five tasks live in one file, ${CR.module}, and ${CR.importers.length} components import it. Group them by the reason each one would change.`,
     principle: 'Cohesion concerns meaningful related responsibility, not simply making modules small.',
     principleShort: 'Group what changes together; small alone is not the goal.',
     conditions: [
@@ -744,7 +745,7 @@
         el('p', { style: 'font-size:18px;line-height:1.3' }, [el('b', {}, 'In question: '), listAnd(list)]),
         extra || null,
       ]), key);
-      h.before = impactCard('before', 'Before: one Utilities module', NF.before.edit, NF.before.in_question, el('p', { class: 'muted', style: 'font-size:16px;line-height:1.3' }, upper1(NF.before.why)));
+      h.before = impactCard('before', 'Before: one Utilities module', NF.before.edit, NF.before.in_question, el('p', { class: 'muted', style: 'font-size:16px;line-height:1.3' }, upper1(NF_WHY)));
       h.after = impactCard('after', 'After: grouped by reason to change', NF.after.edit, NF.after.in_question, el('p', { style: 'font-size:18px;line-height:1.3' }, [el('b', {}, 'Untouched: '), listAnd(NF.after.untouched)]));
       h.cost = api.cue(el('div', { class: 'callout rv rv--rise', style: 'font-size:18px;line-height:1.3' }, [el('b', {}, 'Too far apart: '), `${upper1(CR.over_split.cost)}.`]), 'split-cost');
       h.compare = el('div', { class: 'w5-coh-compare', 'data-cond': 'new-format' }, [h.before, h.after, h.cost]);
@@ -791,7 +792,7 @@
     },
     print: [
       { title: 'Five tasks regrouped by reason to change, and one request built from them', condition: 'utilities', state: 6, principle: true, maxHeight: 520, note: `${TASKS.map((t) => `${upper1(t.task)}: changes when ${t.reason} (${t.group})`).join('. ')}. In the request, ${PIPE.stages.map((st) => `${st.stage} (line${st.lines.length > 1 ? 's' : ''} ${st.lines.join(', ')}): ${st.meaning}`).join('; ')}. At the edges: ${PIPE.effects.map((e) => `${e.effect}, ${e.meaning}`).join('; ')}.` },
-      { title: 'A new message format, before and after the regrouping', condition: 'new-format', state: 4, note: `${upper1(NF.change)}. Before: edit ${NF.before.edit}; in question: ${listAnd(NF.before.in_question)}, because ${NF.before.why}. After: edit ${NF.after.edit}; in question: ${listAnd(NF.after.in_question)}; untouched: ${listAnd(NF.after.untouched)}. Splitting too far: ${CR.over_split.example}; ${CR.over_split.cost}.` },
+      { title: 'A new message format, before and after the regrouping', condition: 'new-format', state: 4, note: `${upper1(NF.change)}. Before: edit ${NF.before.edit}; in question: ${listAnd(NF.before.in_question)}, because ${NF_WHY}. After: edit ${NF.after.edit}; in question: ${listAnd(NF.after.in_question)}; untouched: ${listAnd(NF.after.untouched)}. Splitting too far: ${CR.over_split.example}; ${CR.over_split.cost}.` },
     ],
   };
 

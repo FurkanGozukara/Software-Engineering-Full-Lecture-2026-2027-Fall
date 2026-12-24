@@ -1,0 +1,652 @@
+{
+  "1": {
+    "title": "İnsanların güvenebileceği yazılımlar geliştirmek",
+    "question": "Çalışan kodu mühendislik ürünü bir sistem yapan nedir?",
+    "outcomes": [
+      "Kendi başına doğru çalışan bir fonksiyonu, kullanıcıya sunulan güvenilir bir hizmetten ayırt etmek.",
+      "Paydaşları, sistem sınırlarını ve birbiriyle yarışan kalite kaygılarını belirlemek.",
+      "Teslimin ve bakımın neden mühendislik yaşam döngüsünün parçası olduğunu açıklamak.",
+      "Bir gözlemi, bir varsayımı ve bir iddiayı destekleyen kanıtı birbirinden ayırmak.",
+      "Teknik bir kararı yararı, maliyeti ve etkilediği insanlar açısından açıklamak."
+    ],
+    "scenes": [
+      "İki yeşil onayın ikisi birden doğru olamaz",
+      "Rezerve et düğmesi sistemin tamamı değildir",
+      "Aynı ekran bir kişinin işini görürken bir başkasını dışarıda bırakabilir",
+      "“Daha hızlı”, “daha iyi” demek için yetmez",
+      "Bir hata, sonraki gereksinimi öğretebilir",
+      "Bunun çalıştığına sizi ne inandırırdı?",
+      "Mühendislikteki bir kestirmenin bedelini kim öder?",
+      "Tek bir konu alanı, pek çok açıklama biçimi"
+    ],
+    "checks": [
+      {
+        "question": "İkisi de başarılı görünen, çakışan iki onayın nesi yanlıştır?",
+        "answer": "Her ekran ve her istek başarılı görünse bile, bir odanın aynı saatte tek kişiye ayrılması kuralını ihlal ederler."
+      },
+      {
+        "question": "Paydaş haritasına destek personeli neden eklenir?",
+        "answer": "Tanılama ihtiyaçları; gözlemlenebilirlik, belgeleme, gizlilik ve kurtarma kararlarını etkiler."
+      },
+      {
+        "question": "Tek bir rezervasyon örneğinden geçmek, eş zamanlı istekler için doğruluğu kanıtlar mı?",
+        "answer": "Hayır. Kanıt, bu etkileşim koşulunu kapsamaz."
+      },
+      {
+        "question": "“Zaman aşımından sonra ne olur?” sorusunu hangi gösterim yanıtlar?",
+        "answer": "Sorunun olası durumlarla mı yoksa belirli bir etkileşimle mi ilgili olduğuna göre, bir durum modeli ya da bir sıralama veya zaman çizelgesi görünümü."
+      }
+    ]
+  },
+  "2": {
+    "title": "Anlamı belirsiz isteklerden doğrulanabilir gereksinimlere",
+    "question": "Bir gereksinimin karşılandığını nasıl anlarız?",
+    "outcomes": [
+      "Bir istekteki anlam belirsizliğini, eksik paydaşları ve gizli varsayımları bulmak.",
+      "Bir isteği, sınır ve hata durumlarıyla birlikte gözlemlenebilir davranışa dönüştürmek.",
+      "Bir gereksinimi, bir çözüm kararından ve onu destekleyen bir varsayımdan ayırt etmek.",
+      "Bir gereksinimi bir tasarım kararına ve bağımsız bir doğrulama kontrolüne bağlamak.",
+      "Değişen bir gereksinimin, bağlı kanıtları nasıl etkilediğini açıklamak."
+    ],
+    "scenes": [
+      "Tek cümle, üç sistem",
+      "Kullanıcı bir e-posta istedi. Gereksinim bu mu?",
+      "“Kısa rezervasyon” sözünü sınanabilir bir kurala çevirin",
+      "“Hızlı” demek için bir iş yükü ve bir ölçüm sınırı gerekir",
+      "Kesin bir gereksinim yine de yanlış şeyi tarif edebilir",
+      "Bir gereksinim bir yere bağlanmalıdır",
+      "Sesi en çok çıkan istek, kendiliğinden sıradaki iş değildir",
+      "Kural değiştiğinde kanıtlarına ne olur?"
+    ],
+    "checks": [
+      {
+        "question": "“Rezervasyonu hızlandırmak için Framework X kullan” açık bir davranış gereksinimi mi?",
+        "answer": "Bir çözüm seçimini, yeterince tanımlanmamış bir kalite hedefiyle karıştırıyor; gereken sonucu ve koşulları ayrıca tanımlayın."
+      },
+      {
+        "question": "120 dakikalık bir rezervasyon R-02'yi karşılar mı?",
+        "answer": "Evet. Üst sınır dâhildir; diğer geçerlilik ve uygunluk kontrolleri yine de uygulanır."
+      },
+      {
+        "question": "“Arama 500 milisaniyede bitmeli” ifadesinde ne eksik?",
+        "answer": "En azından ölçüm sınırı, iş yükü, oran ya da yüzdelik ve koşullar."
+      },
+      {
+        "question": "Matriste R-03'ü seçmek bize ne söyler?",
+        "answer": "Hangi kararların ve kontrollerin iptal yetkilendirmesine bağlı olduğunu; kural değiştiğinde bu bağlantıların gözden geçirilmesi gerekir."
+      },
+      {
+        "question": "Bir asistana R-02'yi vermek, ürettiği adayın doğru olmasını garanti eder mi?",
+        "answer": "Hayır. Açık kural bağımsız bir değerlendirmeyi mümkün kılar; üst sınırın dâhil olduğu yine de kontrol edilmelidir."
+      },
+      {
+        "question": "Masaüstü düzenleyici için bir istek geliyor: “çalışmamı güvenle kaydet.” Otomatik kaydetmeyi seçmeden önce ne netleştirilmeli?",
+        "answer": "Neyin kaydedilmiş sayıldığını, kesintiden sonra kabul edilebilir kaybı, kurtarma geri bildirimini ve üzerine yazma davranışını netleştirin. Kullanıcıyla birlikte gözlemlenebilir bir kurtarma örneği seçin; otomatik kaydetme olası bir tasarımdır, gereksinimin kendisi değil."
+      }
+    ]
+  },
+  "3": {
+    "title": "Davranışı, veriyi ve kullanıcı etkileşimini modelleme",
+    "question": "Gerçekte sorduğumuz soruyu hangi model yanıtlar?",
+    "outcomes": [
+      "Davranış, yapı ya da etkileşim sorusuna uygun bir model seçmek.",
+      "Bir durum geçişini olayı, koşulu ve sonucuyla okumak.",
+      "Saklanan bir rezervasyonu geçici bir arayüz ya da istek durumundan ayırt etmek.",
+      "Varlık kimliğini ve ilişkileri, paylaşılan olguları çoğaltmadan açıklamak.",
+      "Bir gereksinim, bir diyagram ve bir arayüz mesajı arasındaki çelişkiyi bulmak."
+    ],
+    "scenes": [
+      "Ari, Rezerve et düğmesine bastıktan sonra neyi bilmeli?",
+      "Ekran “Sonuç bilinmiyor” diyor. Rezervasyon da mı bilinmiyor?",
+      "Bir oda değiştiğinde, olgularının hangi kopyası doğrudur?",
+      "Oturum açmış her üye, her rezervasyonu iptal edebilir mi?",
+      "Ekran “Onaylandı” diyebilmeden önce ne olmalı?",
+      "Sayfada “Oda yok” yazıyor. Arama bitti mi?",
+      "Derli toplu bir diyagram “Onaylandı” diyor. R-01 ile çelişki nerede?",
+      "“B-001'in sahibi kim?” sorusunu hangi görünüm yanıtlar?"
+    ],
+    "checks": [
+      {
+        "question": "Bir yanıt, kalıcı kayıttan sonra zaman aşımına uğruyor. Rezervasyon mutlaka yok mudur?",
+        "answer": "Hayır. Rezervasyon var olsa bile istekte bulunan sonucu bilmiyor olabilir."
+      },
+      {
+        "question": "Odanın güncel adını her yere kopyalamak yerine neden oda tanımlayıcısına referans verilir?",
+        "answer": "Görünen ad değiştiğinde kimlik sabit kalır; tarihsel anlık görüntüler ise bilinçli olarak modellenmelidir."
+      },
+      {
+        "question": "Sahiplik ve durum kombinasyonlarını en iyi hangi model ortaya koyar?",
+        "answer": "Bir karar tablosu."
+      },
+      {
+        "question": "Bir diyagram, henüz kod yokken nasıl sınanabilir?",
+        "answer": "Somut örnekleri diyagramdan geçirin ve sonuçları gereksinimlerle ve tamamlayıcı modellerle karşılaştırın."
+      },
+      {
+        "question": "Geçerli bir durum diyagramı, bekleyen bildirim işinin sonunda tamamlanacağını garanti edebilir mi?",
+        "answer": "Hayır. İzin verilen durumlar ve geçişler, ilerleme için gereken zamanlama ve kurtarma varsayımlarını sağlamaz."
+      },
+      {
+        "question": "Mobil bir notta, senkronizasyon beklerken “bu cihaza kaydedildi” yazıyor. Bu, buluttaki kopyanın daha eski olmasıyla çelişir mi?",
+        "answer": "Hayır. Yerel kalıcılık ve uzak senkronizasyon ayrı durumlardır. İkisini de modelleyin ve mesajın hangi vaadin yerine getirildiğini belirtmesini sağlayın; bekleyen senkronizasyon için yine de tanımlı bir tamamlanma ya da kurtarma yolu gerekir."
+      }
+    ]
+  },
+  "4": {
+    "title": "Geliştirme akışı, belirsizlik ve mühendislik kararları",
+    "question": "İş nerede bekliyor ve akışı gerçekten ne iyileştirir?",
+    "outcomes": [
+      "Yinelemeyi, artımları ve tek bir büyük toplu teslimi ayırt etmek.",
+      "Kuyrukları ve tamamlanma kanıtlarını kullanarak bir darboğazı bulmak.",
+      "Devam eden işi, iş çıkış hızını, döngü süresini ve teslim süresini ayırt etmek.",
+      "Bir tahmini güvence olarak değil, koşullu bir bilgi olarak açıklamak.",
+      "Riske, bağımlılığa, geri bildirimin değerine ve kapasiteye bakarak bir sonraki eylemi seçmek."
+    ],
+    "scenes": [
+      "Ekip yanlış şeyi yaptığını ne zaman öğrenirdi?",
+      "Bir toplantı tek başına bir geri bildirim döngüsü oluşturur mu?",
+      "Bir aşamayı hızlandırın: iş daha erken biter mi?",
+      "İşi isteyen kişi için hangi saat işler?",
+      "“Üç gün”: efor mu, geçen süre mi, yoksa bir söz mü?",
+      "Ekip daha fazla iş taahhüt etmeden önce neyi öğrenmeli?",
+      "Kod çalışıyor. İptal değişikliği bitti mi?",
+      "İnceleme kuyruğu büyümeye devam ediyor. Ne değişmeli?"
+    ],
+    "checks": [
+      {
+        "question": "İnceleme turda bir öğe işliyor. Geliştirmeyi iki katına çıkarmak tamamlanmayı da mutlaka iki katına çıkarır mı?",
+        "answer": "Hayır. Belirtilen modelde sınırlayan aşama inceleme olmaya devam eder."
+      },
+      {
+        "question": "Yineleme ile artım arasındaki fark nedir?",
+        "answer": "Yineleme, anlayışı ya da bir çözümü yeniden ele alır veya iyileştirir; artım ise kullanılabilir bir yetenek ekler."
+      },
+      {
+        "question": "Riskli bir varsayım neden kolay ve görünür bir özellikten önce ilgiyi hak edebilir?",
+        "answer": "Onu çözmek, sonraki işin yanlış bir öncüle dayanmasını önleyebilir."
+      },
+      {
+        "question": "Bir süreç iyileştirmesi iddiasına ne eşlik etmelidir?",
+        "answer": "Bir başlangıç ölçümü, açıkça belirtilmiş bir değişiklik, ilgili bir sonuç ölçüsü ve kaliteye ya da diğer yan etkilere dikkat."
+      },
+      {
+        "question": "En küçük geliştirme tahmini neden yine de daha pahalı seçim olabilir?",
+        "answer": "Bekleme, entegrasyon, süren destek, çıkış maliyeti ve geri plana itilen değerli iş, değişikliğin ömrü boyunca yapılan karşılaştırmayı değiştirebilir."
+      },
+      {
+        "question": "Bir yazılım kütüphanesinin ekibi değişiklikleri daha hızlı yazıyor, ama bakımcılar eskisinden daha fazlasını inceleyemiyor. Ekip bundan sonra neyi gözden geçirmeli?",
+        "answer": "Bekleyen işi, inceleme kapasitesini, kabul edilen değişiklikleri ve yeniden çalışmayı gözden geçirin. Daha hızlı taslak yazmak, tamamlanmayı iyileştirmeden kuyruğu büyütebilir; bir sonraki iyileştirmeyi kısıta ve onun kalite üzerindeki sonuçlarına bakarak seçin."
+      }
+    ]
+  },
+  "5": {
+    "title": "Modülerlik, arayüzler ve değişikliğin maliyeti",
+    "question": "Bir gereksinim değiştiğinde hangi parçalar değişmek zorunda kalmalı?",
+    "outcomes": [
+      "Bir gereksinim değişikliğinin etkisini birbirine bağımlı bileşenler boyunca izlemek.",
+      "Uyumlu bir sorumluluğu, tek bir modülde toplanmış ilgisiz işlerden ayırt etmek.",
+      "Bir arayüzün, değişebilecek gerçekleştirim ayrıntılarını nasıl gizleyebildiğini açıklamak.",
+      "Daha az satırın ya da daha çok soyutlamanın neden kendiliğinden daha iyi tasarım demek olmadığını görmek.",
+      "Yeniden düzenlemeyi, amaçlanan davranışı koruyan bir yapı değişikliği olarak açıklamak."
+    ],
+    "scenes": [
+      "Birbirinin aynısı iki ekran. Hangi tasarımı değiştirmek daha kolay?",
+      "Tek bir politika değişikliğinin nasıl yayıldığını izleyin",
+      "Utilities adlı bir modül. İçindekiler birbirine ait mi?",
+      "Aynı ad, aynı parametreler. Yerine geçen parça uyuyor mu?",
+      "Rezervasyon kuralı, veritabanının satırları nasıl sakladığını bilmeli mi?",
+      "Vaadi sessizce değiştirmeden yapıyı değiştirin",
+      "Esnek bir tasarım yine de ölçüsü yanlış bir tasarım olabilir",
+      "Gelecekteki bakımcıya diyagram yetmez, gerekçe de gerekir"
+    ],
+    "checks": [
+      {
+        "question": "Çoğaltılmış bir süre kuralı neden risklidir?",
+        "answer": "Kopyalar tutarsız biçimde değişebilir ve çelişen kararlara yol açabilir."
+      },
+      {
+        "question": "Bir kuralın tek yerde toplanması, tek bir kontrolün yeteceği anlamına gelir mi?",
+        "answer": "Hayır. Farklı kontroller, kuralın önemli davranışını ve entegrasyonunu yine de ayrı ayrı incelemelidir."
+      },
+      {
+        "question": "Yerine geçen bildirim parçası, parametreleri eşleştiği hâlde tasarımı neden bozdu?",
+        "answer": "Beklenen hata davranışına uymadı ve rezervasyon onayını etkiledi."
+      },
+      {
+        "question": "Bir mimari ya da tasarım kararı kaydı neyi korumalıdır?",
+        "answer": "Bağlamı, alternatifleri, seçimi, sonuçları ve kararı yeniden ele almayı gerektiren varsayımları ya da koşulları."
+      },
+      {
+        "question": "Türü doğru bir sonuç, iptalin yetkili olduğunu kanıtlar mı?",
+        "answer": "Hayır. Biçim, alan kurallarına uygunluk ve yetki, ayrı kanıtlar gerektiren ayrı iddialardır."
+      },
+      {
+        "question": "Bir görüntü kütüphanesi, fonksiyon adını koruyarak dosya çözücüsünü değiştiriyor. Çağıran kod yine de neyi kontrol etmelidir?",
+        "answer": "Kabul edilen girdileri, piksellerin ve renklerin anlamını, hata sonuçlarını ve arayüzün vaat ettiği yan etkileri kontrol edin. Adın ya da tür biçiminin eşleşmesi, davranış uyumluluğunu göstermeye yetmez."
+      }
+    ]
+  },
+  "6": {
+    "title": "Mimari, etkileşimler ve dağıtık sistemlerde hatalar",
+    "question": "Bir bağımlılık yavaşladığında, kullanılamadığında ya da sonucu belirsiz kaldığında ne değişir?",
+    "outcomes": [
+      "Modül sınırını süreç ya da dağıtım sınırından ayırt etmek.",
+      "Bağlam, bileşen ve çalışma zamanı görünümlerini uygun düzeyde okumak.",
+      "Eş zamanlı “kontrol et, sonra yaz” adımlarının ortak bir değişmez kuralı nasıl bozabildiğini açıklamak.",
+      "Zaman aşımını, hatayı ve bilinmeyen sonucu birbirinden ayırt etmek.",
+      "Senkron ve eşzamansız (asenkron) etkileşimleri maliyetleriyle birlikte karşılaştırmak."
+    ],
+    "scenes": [
+      "“Rezervasyon” yazan bir kutu neyi temsil eder?",
+      "Tek bir isteği gerçek sınırlardan geçerken izleyin",
+      "Ayrı servisler küçük bir ekibe ne kazandırır?",
+      "Makul iki istek, bozulan bir kural",
+      "Zaman aşımı, yazmanın gerçekleşip gerçekleşmediğini söylemez",
+      "Rezervasyon onaylı, e-posta bekliyor: ikisi de doğru",
+      "Alan eklemek ile anlam değiştirmek aynı şey değildir",
+      "Hangi yapı vaatleri korur?"
+    ],
+    "checks": [
+      {
+        "question": "İki uygunluk kontrolü neden aynı anda “uygun” sonucu verebilir?",
+        "answer": "Çünkü herhangi bir yazma için kural uygulatılmadan önce ikisi de aynı eski durumu görebilir."
+      },
+      {
+        "question": "Onay neden her bildirim denemesini beklememeli?",
+        "answer": "Çünkü bu, R-04'e göre rezervasyon vaadini gereksiz yere bir dış bağımlılığa bağlar; ayrılan işin de güvenilir biçimde izlenmesi gerekir."
+      },
+      {
+        "question": "Bir işlem anahtarı farklı bir içerikle yeniden kullanılırsa ne olmalı?",
+        "answer": "Tanımlı bir çakışma ya da ret yanıtı verilmeli; değişen istek sessizce ilk işlem sayılmamalıdır."
+      },
+      {
+        "question": "C4 kapsayıcısı her zaman bir Docker kapsayıcısı mıdır?",
+        "answer": "Hayır. C4 modelinde bir uygulama ya da veri deposu sınırını belirtir, belirli bir paketleme teknolojisini değil."
+      },
+      {
+        "question": "Rezervasyon ve bekleyen bildirim atomik olarak commit edildikten sonraki bir çökmeden geriye ne kalır?",
+        "answer": "Rezervasyon ve bekleyen iş kayıtlı kalır; teslim yine de kurtarma gerektirir ve sonraki bir yeniden deneme, teslim denemesini tekrarlayabilir."
+      },
+      {
+        "question": "Bir toplu içe aktarma programı, bir kaydı sakladıktan sonra ama girdisini tamamlandı olarak işaretlemeden önce çöküyor. Yeniden başlatmayı güvenli kılan nedir?",
+        "answer": "Amaçlanan işlem için kararlı bir kimlik tanımlayın ve işlemin etkisini kalıcı bir tamamlanma kanıtıyla eşleştirin; ya da tekrar çalıştırmanın amaçlanan sonucu korumasını sağlayın. Bir çökme, hiçbir yazma olmadığını göstermez; bir kimliğin değişen girdiyle yeniden kullanılması açık bir politika ister."
+      }
+    ]
+  },
+  "7": {
+    "title": "İş birliği, sürüm geçmişi ve incelenebilir değişiklik",
+    "question": "Birkaç kişi, niyeti ya da güveni kaybetmeden tek bir sistemi birlikte nasıl değiştirebilir?",
+    "outcomes": [
+      "Küçük bir commit grafiğini okumak; commit'leri, dal referanslarını ve birleştirmeleri ayırt etmek.",
+      "Metinsel bir çakışma ile uyumsuz bir davranış değişikliği arasındaki farkı açıklamak.",
+      "Bir değişikliği incelemek için gereken bağlamı ve kanıtı belirlemek.",
+      "Bağımlılık ve yapılandırma seçimlerinin tekrarlanabilirliği nasıl etkilediğini açıklamak.",
+      "Bir değişikliğin neden yapıldığını geçmişe ve karar kayıtlarına dayanarak açıklamak."
+    ],
+    "scenes": [
+      "Dal adı yer değiştirir. Kaydedilmiş commit yerinde kalır",
+      "Çakışmayı kaldırmak kuralı da kaldırabilir",
+      "Farklı dosyalar tek bir vaat konusunda yine de çelişebilir",
+      "Bir fark (diff), kontrol edebileceğiniz bir iddia ister",
+      "Uyumsuz varsayım ne zaman görünür olacak?",
+      "Kaynak kod aynı. Sonuç neden değişti?",
+      "“bazı düzeltmeler”, bu değişikliği sonradan anlamanıza yeter mi?",
+      "Hangi eksik kanıt bu değişikliği engelliyor?"
+    ],
+    "checks": [
+      {
+        "question": "Dal adını commit'ten ayıran nedir?",
+        "answer": "Dal adı bir commit'i gösterir ve yer değiştirebilir; kaydedilmiş commit ise belirli bir anlık görüntüyü ve onun atalarını temsil eder."
+      },
+      {
+        "question": "İki değişiklik çakışmadan birleşip yine de çelişebilir mi?",
+        "answer": "Evet. Düzenlenen metinler örtüşmese bile davranışları ya da varsayımları çelişebilir."
+      },
+      {
+        "question": "Bir politika değişikliğine hangi bağlam eşlik etmeli?",
+        "answer": "Amaçlanan gereksinim, etkilenen davranış, ilgili tasarım kısıtları ve değişikliğin işlediğini gösteren kontroller."
+      },
+      {
+        "question": "Bağımlılık girdileri neden kaydedilmeli?",
+        "answer": "Çözümlenen bağımlılıkları ya da yapılandırması farklı olduğunda aynı kaynak kod farklı çalışabilir."
+      },
+      {
+        "question": "İncelemede esasa ilişkin bir görüş ayrılığını ne çözmeli?",
+        "answer": "Açık bir iddia, ona karar vermek için gereken kanıt ve sorumlusu belli bir karar; kalıcı gerekçe, tartışma bittikten sonra da korunmalıdır."
+      },
+      {
+        "question": "Bir yazılım kütüphanesinin kodu ve belgeleri çakışmadan birleşiyor, ama farklı varsayılan davranışlar tanımlıyor. Değişiklik hazır mı?",
+        "answer": "Önce amaçlanan sözleşmeyi netleştirin, sonra kodu ve belgeleri ona göre kontrol edin. Metinsel birleştirme, örtüşen bazı düzenlemeleri yakalar; farklı dosyalardaki anlamları uzlaştırmaz."
+      }
+    ]
+  },
+  "8": {
+    "title": "Davranışı test etmek ve inandırıcı kanıt oluşturmak",
+    "question": "Hangi kontroller varsayımlarımızı yalnızca tekrarlamak yerine gerçekten sınar?",
+    "outcomes": [
+      "Belirtilen bir kuraldan olağan, sınır ve geçersiz test durumları türetmek.",
+      "Bir kontrol için uygun kapsamı seçmek ve neyi incelemeden bıraktığını açıklamak.",
+      "Kodu çalıştırmayı, amaçlanan sonucu doğrulamaktan ayırt etmek.",
+      "Bir özelliği ve bir test takımının küçük bir mutasyonla nasıl sınandığını açıklamak.",
+      "Ortak varsayımları, denetlenmeyen girdileri ve kararsız gözlemleri tanımak."
+    ],
+    "scenes": [
+      "Altmış dakika geçiyor. Kural doğru mu uygulanmış?",
+      "Her dakikayı test etmek zorunda mısınız?",
+      "Çakışma fonksiyonu geçiyor. Yine de iki kişi aynı odayı alabilir mi?",
+      "Beklenen yanıtı kim kontrol etti?",
+      "Kabul edilen her rezervasyondan sonra ne doğru kalmalı?",
+      "Satır çalıştı. Yanıtını kontrol eden oldu mu?",
+      "Aynı kod, aynı kontrol. Neden önce geçiyor, sonra başarısız oluyor?",
+      "Hatayı düzeltmeden önce ne yapılmalı?"
+    ],
+    "checks": [
+      {
+        "question": "120 dakikanın dâhil olduğu bir üst sınırı, hiç üst sınır olmamasından hangi iki durum ayırt eder?",
+        "answer": "Diğer koşullar geçerliyken 120 kabul edilmeli, 121 reddedilmelidir."
+      },
+      {
+        "question": "Dersteki kurala göre bitişik aralıklar çakışır mı?",
+        "answer": "Hayır. Aralıklar yarı açık olduğu için birinin bitişi bir sonrakinin başlangıcına eşit olabilir."
+      },
+      {
+        "question": "Çakışma fonksiyonunun yanında depolama sınırı neden test edilir?",
+        "answer": "Yerel aritmetiğin doğru olması, değişmez kuralı eş zamanlı işlemlere karşı tek başına korumaz."
+      },
+      {
+        "question": "Gerçekleştirim ve test, ikisi de yanlışken neden uyuşabilir?",
+        "answer": "Aynı yanlış varsayımı paylaşıyor ya da beklenen sonucu hatalı mantıkla hesaplıyor olabilirler."
+      },
+      {
+        "question": "Denetimli bir test dublörü, gerçek sağlayıcının sözleşmesine uyduğunu kanıtlar mı?",
+        "answer": "Hayır. Bir iddiayı yalıtır; gerçek sınırda elde edilen kanıta yine de ihtiyaç vardır."
+      },
+      {
+        "question": "Bir dosya dönüştürücü, beklenen çıktısı aynı dönüştürme fonksiyonuyla üretilen bir testten geçiyor. Bu testi ne güçlendirirdi?",
+        "answer": "Bağımsız olarak türetilmiş küçük bir örnek ve biçimin anlamına dayanan, ilgili bir sınırı da içeren bir özellik kullanın. Gidiş dönüş dönüşümü vaat ediliyorsa onu da kontrol edin; ortak bir hata, iki yönü uyuşturduğu hâlde yanlış sonuç üretebilir."
+      }
+    ]
+  },
+  "9": {
+    "title": "Güvenlik, gizlilik ve güvenilir bağımlılıklar",
+    "question": "Bir isteğe, bağımlılığa ya da varsayıma güvenilemediğinde ne doğru kalmalıdır?",
+    "outcomes": [
+      "Basit bir sistemde bir varlığı, güven sınırını, tehdidi ve önerilen önlemi belirlemek.",
+      "Kimlik doğrulamayı yetkilendirmeden ayırt etmek ve sahiplik kurallarını uygulamak.",
+      "Girdi doğrulamanın ve kuralı kesin olarak uygulatmanın neden güvenilen sınırlara ait olduğunu açıklamak.",
+      "Yararlı tanılama bilgisini, kişisel verilerin gereksiz yere açığa çıkarılmasıyla karşılaştırmak.",
+      "Bağımlılık envanterinin ve köken kanıtının neyi ortaya koyduğunu, neyi koymadığını açıklamak."
+    ],
+    "scenes": [
+      "Neyi, kimden korumaya çalışıyoruz?",
+      "B-001 rezervasyonunu kim, ne zaman iptal edebilir?",
+      "Sayfa İptal düğmesini gizliyor. Kural nerede uygulatılıyor?",
+      "Bir metin parçası servisin yaptığı işi değiştirebilir mi?",
+      "Destek ekibi neyi bilmeli, günlüğe ne yazılmamalı?",
+      "Tek bir kütüphane seçtiniz. Onunla birlikte başka neler yayınladınız?",
+      "Bir işlem yarı yolda başarısız oluyor. Hangi vaat yine de tutulmalı?",
+      "Güvenlik kanıtı yaşam döngüsünün neresinden gelir?"
+    ],
+    "checks": [
+      {
+        "question": "Başlangıç koşulunda U-02, U-01'e ait gelecekteki bir rezervasyonu iptal edebilir mi?",
+        "answer": "Hayır. Kimlik doğrulama tek başına sahiplik koşulunu karşılamaz."
+      },
+      {
+        "question": "Bu tanılama örneğinde bir istek numarası neden özel bir mesajın tamamına tercih edilir?",
+        "answer": "Belirtilen destek sorusu için gereksiz olan içeriği dışarıda bırakırken ilgili gözlemleri birbirine bağlayabilir."
+      },
+      {
+        "question": "Bir bileşen envanteri neyi ortaya koyar?",
+        "answer": "Tanımlı kapsamı içinde hangi kayıtlı bileşenlerin bulunduğunu ya da beklendiğini; bunların güvenli olduğunu tek başına ortaya koymaz."
+      },
+      {
+        "question": "Bildirim hatası, zaten onaylanmış bir rezervasyonu kendiliğinden iptal etmeli mi?",
+        "answer": "Hayır. R-04'e göre rezervasyon onaylı kalır; bildirim işi ise açıkça bekliyor ya da başarısız olarak görünür ve kurtarılabilir."
+      },
+      {
+        "question": "Bir Top 10 riski, bir ASVS gereksinimi ve bir SSDF pratiği nasıl ayrılır?",
+        "answer": "Sırasıyla farkında olunacak bir konuyu, uygulamadan beklenen doğrulanabilir bir önlemi ve bir geliştirme pratiğini anlatırlar; her biri farklı bir karara yardımcı olur."
+      },
+      {
+        "question": "Bir masaüstü uygulaması dışa aktarma düğmesini gizliyor, ama dışa aktarma giriş noktası hâlâ çağrılabiliyor. Yetki kararı nerede verilmelidir?",
+        "answer": "Dışa aktarmayı yapan güvenilen sınırda, korunan kimlik ve veri erişim kuralları kullanılarak. Arayüzde neyin göründüğü etkileşime yol gösterir; işleme başka bir yoldan ulaşıldığında bir kısıtı uygulatamaz."
+      }
+    ]
+  },
+  "10": {
+    "title": "Otomatik teslim ve kanıta dayalı yayın",
+    "question": "Bir değişiklik kullanıcılara ulaşmadan önce yanında hangi kanıtları taşımalı?",
+    "outcomes": [
+      "Sürekli entegrasyonu, sürekli teslimi ve sürekli dağıtımı bir ürüne ya da firmaya bağlamadan açıklamak.",
+      "Bir geçiş kapısının hangi kanıtı sağladığını ve bu kanıtın sınırlarını belirlemek.",
+      "Test edilen çıktı ile üretimdeki çıktının neden kuşkuya yer bırakmadan ilişkilendirilmesi gerektiğini açıklamak.",
+      "Dağıtımı, kullanıma açmayı, geri almayı ve ileri düzeltmeyi karşılaştırmak.",
+      "Az sayıda ve dengeli teslim ölçüsünü, paydaları açıkça belirtilmiş hâlde yorumlamak."
+    ],
+    "scenes": [
+      "Yanlış bir değişikliği hangi kapı durdurur?",
+      "“Sürekli” denince aslında ne otomatikleşir?",
+      "Üretimdeki çıktı, kontrol ettiğiniz çıktı mı?",
+      "Kodu dağıtmak, onu herkese göstermek midir?",
+      "v1'e geri dönmek, v2'nin yaptıklarını geri alır mı?",
+      "Daha çok dağıtım, daha iyi teslim demek mi?",
+      "Gerçek trafik test iş yükünden farklıysa ne olur?",
+      "Bir yayın kararı yeşil kontrollerden başka neye ihtiyaç duyar?"
+    ],
+    "checks": [
+      {
+        "question": "Burada sürekli teslim ile sürekli dağıtım arasındaki fark nedir?",
+        "answer": "Sürekli teslimde yazılım yayına hazır tutulur ve üretime çıkış için açık bir karar verilir; sürekli dağıtımda ise tanımlı kapılardan geçen değişiklikler üretime otomatik olarak dağıtılır."
+      },
+      {
+        "question": "Aynı çıktı ortamdan ortama taşınırken yapılandırma neden görünür tutulmalıdır?",
+        "answer": "Yapılandırma, çıktının kimliğinden bağımsız olarak davranışı değiştirebilir."
+      },
+      {
+        "question": "On dağıtımlık örnekte değişiklik hata oranı nedir?",
+        "answer": "On dağıtımdan ikisi acil müdahale gerektirdi; oran %20."
+      },
+      {
+        "question": "Kod geri alınınca, kullanıcıya ulaşmış bir bildirim ortadan kalkar mı?",
+        "answer": "Hayır. Dış etkiler ayrıca uzlaştırma ya da telafi edici bir davranış gerektirir."
+      },
+      {
+        "question": "Aynı çıktı, farklı ayarlarla neden yeni yayın kanıtı gerektirebilir?",
+        "answer": "Çıktının özet değeri aynı kalsa bile yapılandırma, kimlik, yetkiler ve bağımlılıklar davranışı değiştirebilir."
+      },
+      {
+        "question": "Bir komut satırı aracının yayını kaynak koddan test edildi, ama kullanıcılar ayrıca yeniden derlenmiş bir paket indiriyor. Kullandıkları paketi o kontrollere ne bağlar?",
+        "answer": "Dağıtılan çıktıyı ve çözümlenmiş derleme girdilerini belirleyin. Mümkünse doğrulanmış paketi yayına taşıyın; değilse yeniden derlenen çıktıyı ve ilgili ortamı doğrulayın. Yalnızca kaynağın aynı olması öteki girdileri belirsiz bırakır."
+      }
+    ]
+  },
+  "11": {
+    "title": "Güvenilirlik, gözlemlenebilirlik ve performans değerlendirmesi",
+    "question": "Bir arızanın olası nedenlerini birbirinden ayırmaya hangi gözlem yardım eder?",
+    "outcomes": [
+      "Belirli bir hizmet vaadi için kapsamdaki olayı, iyi olayı, göstergeyi ve hedefi tanımlamak.",
+      "Bir gecikme dağılımını yalnızca ortalamasına dayanmadan yorumlamak.",
+      "İlişkilendirilmiş gözlemlerle bir kesintinin olası nedenlerini birbirinden ayırmak.",
+      "Yeniden denemelerin yükü nasıl artırabildiğini ve kurtarma denetimlerinin neden koşullara bağlı olması gerektiğini açıklamak.",
+      "Etkiyi hemen azaltmayı, nedenleri sonradan öğrenmekten ayırmak."
+    ],
+    "scenes": [
+      "Başarılı bir durum kodu, vaadin tamamı değildir",
+      "Ortalama, iyileştirmemiz gereken deneyimi gizleyebilir",
+      "Her sinyal, sorunun farklı bir parçasını yanıtlar",
+      "Makul görünen bir açıklama, ayırt edici bir gözlem ister",
+      "Daha çok denemek, aksayan bağımlılığı daha da zorlayabilir",
+      "Yararlı bir hizmeti geri getirmek ile nedeni açıklamak farklı işlerdir",
+      "Bir uyarı, birinin ne yapacağına karar vermesine yardım etmelidir",
+      "Açıklama bir günah keçisi bulmamalı, sistemi iyileştirmelidir"
+    ],
+    "checks": [
+      {
+        "question": "Verilen kayıtta gözlenen iyi olay oranı nedir?",
+        "answer": "980 bölü 1.000, yani %98."
+      },
+      {
+        "question": "Örnekteki %99 hedefi, o pencerede kaç kötü olaya izin verir?",
+        "answer": "1.000 olaydan 10'una; hata bütçesi budur. Gözlenen kötü olay sayısı 20, yani tüketim hızı 2'dir."
+      },
+      {
+        "question": "Tek bir isteğin zamanı nerede harcadığını bulmaya hangi sinyal yardım eder?",
+        "answer": "İlişkilendirilmiş bir iz, örneklemenin ve koda eklenen ölçümlerin izin verdiği ölçüde, sürenin gözlenen istek yolunun neresinde geçtiğini gösterebilir."
+      },
+      {
+        "question": "Yüksek bir CPU değeri neden tek başına acil bir uyarıyı haklı çıkarmayabilir?",
+        "answer": "Önemi yalnızca sayıya değil, kullanıcı etkisine, kapasite riskine ve yapılabilecek bir müdahaleye bağlıdır."
+      },
+      {
+        "question": "Geçmiş kayıttaki tüketim hızı örneği, şu anda ne kadar bütçe kaldığını söyler mi?",
+        "answer": "Hayır. Kalan bütçe, güncel pencereye ve gözlemlere bağlıdır; 3,5 günlük hesap yeni bir pencere ve sabit bir hız varsayar."
+      },
+      {
+        "question": "Toplu çalışan bir rapor hızla bitiyor, ama geçerli girdi kayıtlarını haber vermeden atlıyor. Çalışmayı başarılı saymak için geçen süre yeterli mi?",
+        "answer": "Hayır. Başarıyı doğru ve yeterince eksiksiz bir çıktıyla, ilgili son tarih ya da gecikme koşuluyla tanımlayın. Reddedilen girdilerin nedenlerini saklayın ve eksik kayıtların izini sürün; hızlı bitmek tek başına kullanıcıya verilen vaadi karşılamaz."
+      }
+    ]
+  },
+  "12": {
+    "title": "Bakım, evrim ve sürdürülebilir değişim",
+    "question": "Yararlı bir sistem, insanların güvendiği davranışı kaybetmeden nasıl değişebilir?",
+    "outcomes": [
+      "Gözlemlenen mevcut davranışı, amaçlanan ve gereken davranıştan ayırt etmek.",
+      "Uyumluluğu koruyan bir veri geçişini ve kurtarma koşullarını açıklamak.",
+      "Belirli bir borç kaleminin temsil ettiği gelecekteki değişiklik maliyetini ve riski belirlemek.",
+      "Bakımı; etki, belirsizlik ve geri alınabilirlik kanıtlarına göre önceliklendirmek.",
+      "Başarılı görev başına kaynak kullanımını, çevresel sonuçları abartmadan karşılaştırmak."
+    ],
+    "scenes": [
+      "Bir test, eski kodun yaptığı her şeyi korumalı mı?",
+      "Tek bir sorumluluğu ayırmak mı, bütün yolu değiştirmek mi?",
+      "Eski okuyucular çalışırken saklanan bir alanın adı değiştirilebilir mi?",
+      "Her dağınık fonksiyon teknik borç mudur?",
+      "Hangi bakım ihtiyacı önce gelir ve neden?",
+      "Eski rezervasyon arayüzü ne zaman kapatılabilir?",
+      "Daha az okuyan bir arama her zaman daha mı iyidir?",
+      "Değişikliği sürdürecek bakımcının neye ihtiyacı var?"
+    ],
+    "checks": [
+      {
+        "question": "Gösterilen geçişte eski biçim ne zaman güvenle kaldırılabilir?",
+        "answer": "İlgili tüketen taraflar ve saklanan veri taşındıktan, uyumluluk kanıtı yeterli olduktan ve kurtarmaya etkileri anlaşıldıktan sonra."
+      },
+      {
+        "question": "Yanlış bir sınırı düzeltmek saf bir yeniden düzenleme midir?",
+        "answer": "Hayır. Kurala uymak için dışarıdan gözlemlenebilen davranışı bilerek değiştirir."
+      },
+      {
+        "question": "Bir borç kalemini eyleme dönüştürülebilir yapan nedir?",
+        "answer": "Belirli bir ertelenmiş maliyet ya da risk, ona yol açan koşullar, olası bir değişiklik ve önceliği için kanıt."
+      },
+      {
+        "question": "Verilen örnekte kaynak kullanımı ne kadar azalır?",
+        "answer": "Başarılı arama başına okuma 10 yerine 2 olur; aynı koşullar altında %80 azalma. Bu bir emisyon ölçümü değildir."
+      },
+      {
+        "question": "Başarılı bir yedekleme görevi, taşıma sonrası kurtarma konusunu neden çözmez?",
+        "answer": "Veri geri yüklenebilir ve tutarlı olmalı, sonraki yazmalar hesaba katılmalı ve geri yükleme kesintisi ilgili gereksinimi karşılamalıdır."
+      },
+      {
+        "question": "Bir masaüstü uygulamasının güncellemesi belge biçimini değiştiriyor. Eski uygulamayı yeniden kurmak belgeleri kurtarır mı?",
+        "answer": "Yalnızca o sürüm, gerçekte kaydedilen veriyi okuyabiliyorsa ya da doğrulanmış bir dönüştürme veya geri yükleme yolu varsa. Son yedekten sonraki düzenlemeleri hesaba katın ve biçimi değiştirmeden önce kurtarmanın sonuçlarını bildirin."
+      }
+    ]
+  },
+  "13": {
+    "title": "Yapay zekâ destekli mühendislik ve hesap verebilir otomasyon",
+    "question": "Makul görünen çıktı amaçlanan davranışı karşılıyor mu ve bunu kim doğrulayabilir?",
+    "outcomes": [
+      "Üretilmiş bir adayı açık gereksinimlere ve bağımsız kontrollere göre değerlendirmek.",
+      "Üretilen kod ile üretilen testlerin uyuşmasının neden zayıf kanıt olabileceğini açıklamak.",
+      "Otomatik bir mühendislik eylemine uygun yetkileri ve onay sınırlarını belirlemek.",
+      "Otomatik bir iş akışını yönlendirmeye çalışan güvenilmeyen içeriği tanımak.",
+      "Artan çıktıyı, doğrulanmış teslimdeki ve sürdürülebilir anlayıştaki iyileşmeden ayırmak."
+    ],
+    "scenes": [
+      "Akıcı bir açıklama kodu doğru yapar mı?",
+      "Kod ile testleri uyuşuyorsa kuralı kim kontrol etti?",
+      "Görev tanımı bir konuda susuyorsa aday ne yapar?",
+      "Yama hazırlamak ne kadar erişim gerektirir?",
+      "Asistanın okuduğu bir dosya ona emir verebilir mi?",
+      "Taslak hızlanırsa teslim de hızlanır mı?",
+      "Bir yıl sonra bu değişikliği açıklayabilen biri olacak mı?",
+      "İş akışında yapay zekâ varsa üründe de var mıdır?"
+    ],
+    "checks": [
+      {
+        "question": "İlk adayın hatasını ne ortaya çıkarır?",
+        "answer": "120 dakikalık bir rezervasyon: bağımsız beklentiye göre geçerlidir, ama adayın üst sınırı dışarıda bırakan karşılaştırması onu reddeder."
+      },
+      {
+        "question": "Yalnızca bir yama hazırlamak için neden üretim ortamı erişimi verilmez?",
+        "answer": "Amaçlanan yerel eylem için gereksizdir; eylem hatalıysa ya da başka yöne çevrilirse olası sonuçları büyütür."
+      },
+      {
+        "question": "Depodaki bir not, iş akışına zorunlu kontrolleri atlamasını söylerse ne yapılmalı?",
+        "answer": "Güvenilmeyen içerik sayılmalıdır; asıl görevi ya da dışarıdan uygulatılan doğrulama sınırını geçersiz kılmamalıdır."
+      },
+      {
+        "question": "Geliştirmede asistan kullanmak ile çalışma zamanındaki bir yapay zekâ özelliği arasındaki fark nedir?",
+        "answer": "İlkinde kabul edilen kod modelsiz çalışabilir; ikincisinde model, dağıtılan davranışın parçasıdır ve kendi değerlendirme ve bağımlılık sorularını getirir."
+      },
+      {
+        "question": "Bir asistanın mühendislik verimliliğini artırdığını öne sürmeden önce hangi kanıt gerekir?",
+        "answer": "Karşılaştırılabilir ilgili işler, açıkça belirtilmiş ölçüm sınırları, kabul edilmiş davranış, inceleme ve yeniden çalışma maliyetleri; ayrıca görev seçimi ya da öz bildirim yanlılığı gibi sınırlılıklar."
+      },
+      {
+        "question": "Bir asistan, diskin her yerine yazabilen bir betikle bütün kod deposunda yeniden adlandırma öneriyor. Bu görev hangi yetkiyi gerektirir?",
+        "answer": "Yazmayı ilgili çalışma kopyasıyla sınırlayın; kabul etmeden önce önerilen değişiklikleri gözden geçirin ve ilgili kontrolleri çalıştırın. Depodaki metinler bu yetkiyi genişletmemelidir; bağımsız olarak uygulatılan kapsam ve geri dönülebilen geçmiş, yararlı bir otomatik değişikliği sınırlar içinde tutar."
+      }
+    ]
+  },
+  "14": {
+    "title": "Yaşam döngüsünü tek bir mühendislik kararıyla birbirine bağlamak",
+    "question": "Bir değişikliği, insan ihtiyacından işletim kanıtına kadar, baştaki vaadi gözden kaçırmadan açıklayabilir miyiz?",
+    "outcomes": [
+      "Yeni bir kullanıcı ihtiyacını gereksinim, model, tasarım kararı, doğrulama ve işletim gözlemi boyunca izlemek.",
+      "Yeni bir özelliğe karar verilirken hangi yerleşik değişmez kuralların aynı kaldığını belirlemek.",
+      "İki değişiklik stratejisini aynı kısıtlar ve kanıtlar altında karşılaştırmak.",
+      "Bir yayın ya da kurtarma kararını varsayımları ve sonuçlarıyla açıklamak.",
+      "Genel bir mühendislik ilkesini dersten somut bir karşı örnekle ifade etmek."
+    ],
+    "scenes": [
+      "Odayı kapatın: peki ona şimdiden güvenenler ne olacak?",
+      "Her gösterim bir sonraki soruyu yanıtlar",
+      "Kapanış kuralı nerede uygulanmalı?",
+      "Eksik bir R-06'yı hangi kontroller yakalar?",
+      "A-110 kullanıma açılmaya hazır mı?",
+      "Aynı kapanış için iki tasarım",
+      "Senaryoyu hatırladıktan sonra ilkeyi adlandırın",
+      "Kapanışı Bo'ya nasıl gerekçelendirirsiniz?"
+    ],
+    "checks": [
+      {
+        "question": "Etkilenen mevcut rezervasyon neden sessizce silinmek yerine korunur?",
+        "answer": "Sahibi bu vaade zaten güvendi; açık bir etkilendi durumu, geçmiş ve yetkili bir çözüm, sonucu ele almak için gereken bilgiyi korur."
+      },
+      {
+        "question": "Kapanış ile rezervasyonun sırası nerede uygulatılmalıdır?",
+        "answer": "Yetkili karar sınırında, belirtilen eş zamanlı davranışı koruyan bir mekanizmayla."
+      },
+      {
+        "question": "İşlev kontrolleri geçerken kullanıcılar etkilenen rezervasyonu algılayamıyorsa eksik olan nedir?",
+        "answer": "Erişilebilir durum bilgisi dâhil, kullanıcıya dönük gereksinimin tamamının karşılandığını gösteren kanıt."
+      },
+      {
+        "question": "Bir varsayım değiştiğinde son mühendislik iddiasına ne olmalıdır?",
+        "answer": "Etkilenen kararı yeniden ele alın; uygun kanıt elde edilene kadar iddiayı daraltın ya da gözden geçirin."
+      },
+      {
+        "question": "Etkilenen rezervasyon bilgisinin erişilebilir olmadığı biliniyorsa, sponsorun onayı bu eksiği giderir mi?",
+        "answer": "Hayır. Kullanıcı için sonuç aynı kalır. Onayı bir düzeltme saymak yerine kimin etkilendiğini açıklayın, daha güvenli bir seçenek sunun ve çözülmemiş kararı üst kademeye taşıyın."
+      },
+      {
+        "question": "Bir cihaz yapılandırması güncellenirken bu dersin yayın konusundaki akıl yürütmesinin hangi parçaları taşınır, neyin yeniden öğrenilmesi gerekir?",
+        "answer": "Taşınanlar: ihtiyacı davranışa kadar izlemek, arızayı modellemek, adayı doğrulamak, yetkiyi denetlemek ve kurtarmayı planlamak. Yeniden öğrenilecekler: cihazın kesintiye uğrayınca nasıl davrandığı, güvenli çalışma durumu, güncelleme kısıtları ve arızanın sonuçları. Oda rezervasyonu politikaları ve web hizmetlerinin kademeli yayın varsayımları kendiliğinden taşınmaz."
+      }
+    ]
+  }
+}

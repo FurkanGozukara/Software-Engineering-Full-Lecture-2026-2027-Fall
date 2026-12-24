@@ -125,7 +125,7 @@
       const askBtn = api.cue(el('button', reveal({ type: 'button', class: 'ctl-btn ctl-btn--step rv rv--rise', style: 'align-self:flex-start;height:56px;font-size:22px;padding:0 20px' }), `${BK.id} hakkında beş soru`), 'questions-button');
       const rows = QUESTIONS.map((row, i) => api.cue(el('div', { style: 'display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)' }, [
         el('span', { style: 'font-size:19px;line-height:1.28' }, [row.who ? el('span', { class: 'muted' }, `${row.who}: `) : null, el('b', {}, row.q)]),
-        chip(`${row.model} · sahne ${row.scene}`, 'accent', { style: 'font-size:16px' }),
+        chip(`${row.model} · ${row.scene}. sahne`, 'accent', { style: 'font-size:16px' }),
       ]), `question-${i + 1}`));
       const five = el('div', reveal({ class: 'card rv rv--rise', style: 'padding:12px 18px;display:flex;flex-direction:column' }), [
         cardTitle(`${BK.id} hakkında beş soru`, 'margin-bottom:4px'), ...rows,
@@ -159,7 +159,7 @@
         ]),
         el('div', {}, [
           el('h3', {}, `${BK.id} hakkında beş soru`),
-          el('ul', {}, QUESTIONS.map((row) => el('li', {}, `${row.who ? `${row.who}: ` : ''}${row.q} → ${row.model} (sahne ${row.scene})`))),
+          el('ul', {}, QUESTIONS.map((row) => el('li', {}, `${row.who ? `${row.who}: ` : ''}${row.q} → ${row.model} (${row.scene}. sahne)`))),
           el('h3', {}, 'Bu derste kuracaklarımız'), el('p', {}, BUILDS),
         ]),
       ]));
@@ -788,13 +788,13 @@
       const h = {};
       const wrap = el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;gap:14px' });
       // the rule, with its four conditions marked (Turkish words of the translated rule; the English words keep the untranslated fallback working)
-      // authenticated = Kimliği doğrulanmış · their own = kendi · future = gelecekteki · confirmed = onaylanmış
-      const parts = trx(DT.rule_text).split(/(Kimliği doğrulanmış|kendi|gelecekteki|onaylanmış|authenticated|their own|future|confirmed)/);
+      // authenticated = Kimliği doğrulanmış · their own = kendisine ait · future = gelecekteki · confirmed = onaylanmış
+      const parts = trx(DT.rule_text).split(/(Kimliği doğrulanmış|kendisine ait|gelecekteki|onaylanmış|authenticated|their own|future|confirmed)/);
       h.marks = [];
       const sentence = el('p', { style: 'font-size:26px;font-weight:600;font-family:var(--font-display);line-height:1.3' }, parts.map((p) => {
-        if (!/^(Kimliği doğrulanmış|kendi|gelecekteki|onaylanmış|authenticated|their own|future|confirmed)$/.test(p)) return p;
+        if (!/^(Kimliği doğrulanmış|kendisine ait|gelecekteki|onaylanmış|authenticated|their own|future|confirmed)$/.test(p)) return p;
         const m = el('span', { class: 'r03-mark', style: 'border-radius:6px;padding:0 4px;transition:background 300ms,box-shadow 300ms' }, p);
-        h.marks.push(m); if (p === 'kendi' || p === 'their own') h.ownMark = m;
+        h.marks.push(m); if (p === 'kendisine ait' || p === 'their own') h.ownMark = m;
         return m;
       }));
       h.rule = el('div', { class: 'card fx', style: 'padding:12px 18px;display:flex;align-items:center;gap:18px' }, [
@@ -1509,7 +1509,7 @@
       const oBtn = api.cue(el('button', { type: 'button', class: 'ctl-btn', style: 'height:50px;font-size:20px', 'aria-disabled': 'true' }, 'Her biri neyi dışarıda bırakıyor?'), 'leaves-out');
       const bar = el('div', { style: 'display:flex;gap:12px;align-items:center;margin-bottom:12px' }, [qBtn, oBtn, el('span', { class: 'muted', style: 'font-size:17px' }, `Tanımlayıcılar değişmez: ${DT.rule} ve ${BK.id} her modelde aynı şeyi ifade eder.`)]);
       const cards = MODELS.map((m, i) => api.cue(el('div', { class: 'card', style: 'padding:12px 16px;display:flex;flex-direction:column;gap:8px;min-width:0' }, [
-        el('div', { style: 'display:flex;align-items:baseline;justify-content:space-between;gap:8px' }, [el('span', { style: 'font-size:21px;font-weight:700' }, m.name), el('span', { class: 'muted', style: 'font-size:15px;white-space:nowrap' }, `sahne ${m.scene}`)]),
+        el('div', { style: 'display:flex;align-items:baseline;justify-content:space-between;gap:8px' }, [el('span', { style: 'font-size:21px;font-weight:700' }, m.name), el('span', { class: 'muted', style: 'font-size:15px;white-space:nowrap' }, `${m.scene}. sahne`)]),
         modelGlyph(m.glyph, (x) => `models-${i}-${x}`),
         el('p', { style: 'font-size:17px;line-height:1.3' }, [el('b', {}, 'Gösterdiği: '), m.shows]),
         el('p', { class: 'mq', style: 'font-size:17px;line-height:1.3;color:var(--warn)' }, [el('b', {}, 'Yanıtladığı: '), m.answers]),
@@ -1631,7 +1631,7 @@
   ];
   const sources = {
     kind: 'page', id: 'sources', role: 'page',
-    heading: 'Neler ileriye taşınıyor ve daha fazlası nerede okunur',
+    heading: 'Sonraki haftaya taşınanlar ve okuma kaynakları',
     lead: 'Gelecek hafta, bir ekibin bu modelleri güvenilir davranışa dönüştürme işini nasıl düzenlediğini soruyor ve bu işin nerede beklediğini öğreniyor.',
     printRole: 'Devir, terimler, kaynaklar',
     build(body, api) {

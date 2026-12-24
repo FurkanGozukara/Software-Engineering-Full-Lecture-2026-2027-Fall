@@ -21,13 +21,16 @@ The PDFs in pdf/ open directly.
 
 FILES
 -----
-index.html                the course index: week, central question, scope, deck and PDF links
+index.html                the course index: week, central question, scope, deck, video and PDF links
+index.tr.html             the same index in Turkish (Türkçe ders listesi)
 weeks/week-NN.html        one interactive deck per week (plus week-NN.js with that week's scenes)
+weeks/week-NN.tr.html     the Turkish edition of the deck (Türkçe sunum)
 shared/                   theme.css (dark theme), print.css (light print layout),
                           lecture-controls.js (pages, scene controls, modes, print), visual-components.js
 assets/fixtures/          the teaching fixtures every deck renders (a copy of the plan's data)
 vendor/                   pinned local libraries: Chart.js 4.5.1 (see THIRD_PARTY_NOTICES.txt)
 pdf/week-NN.pdf           the student notes of each week, exported from the print view
+pdf/week-NN.tr.pdf        the student notes in Turkish (Türkçe PDF)
 
 USING A DECK
 ------------

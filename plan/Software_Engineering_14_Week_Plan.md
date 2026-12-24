@@ -4538,9 +4538,9 @@ Build sequence updated: 22 September 2026
 
 ### THE REPOSITORY
 
-The course is built as a Git repository, local for now; the user publishes it to a remote when fitting (00_START_HERE.txt). Its root holds the files staged in repo_kit (AGENTS.md, CLAUDE.md, README.md, docs/scene-contract.md, scripts, tasks, the CI workflow and .gitignore). This plan package moves into plan/ unchanged: the TXT files, assets/demo-fixtures.json, plan_manifest.json, tools/, tests/, pytest.ini and requirements-dev.txt. The student distribution is site/ and nothing else. Scene guides and completion records live in notes/; there are no recording cue lists (00_START_HERE.txt). The layout is drawn in repo_kit/README.md.
+The course is a public Git repository on GitHub, with one page per lecture under lectures/. Its root holds the files staged in repo_kit (AGENTS.md, CLAUDE.md, README.md, docs/scene-contract.md, scripts, tasks, the CI workflow and .gitignore). This plan package moves into plan/ unchanged: the TXT files, assets/demo-fixtures.json, plan_manifest.json, tools/, tests/, pytest.ini and requirements-dev.txt. The student distribution is site/ and nothing else. Scene guides and completion records live in notes/; there are no recording cue lists (00_START_HERE.txt). The layout is drawn in repo_kit/README.md.
 
-The CI workflow runs the plan checker, the deck and PDF tests and the PDF artifact upload on every push once the repository has a GitHub remote. Until then the same commands run locally; they are listed once in repo_kit/AGENTS.md under the definition of done.
+The CI workflow runs the plan checker, the deck and PDF tests and the PDF artifact upload on every push. The same commands run locally; they are listed once in repo_kit/AGENTS.md under the definition of done.
 
 ### THREE PHASES
 

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software Engineering · 14 lectures around Campus Rooms</title>
+<meta name="description" content="Software engineering full course in 14 lectures: requirements, modeling, architecture, code review, testing, security, delivery, reliability, maintenance and AI-assisted engineering. Interactive slides, PDFs and videos, in English and Turkish.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="shared/index.css">
 </head>
@@ -14,12 +15,12 @@
     <h1>Fourteen questions about one room-booking service</h1>
     <p>Every lecture follows the same rhythm: a situation you can picture, a prediction, the mechanism revealed step by step, one changed condition, a comparison, and the principle that explains the difference. The recurring example is Campus Rooms, a fictional service that reserves campus rooms.</p>
     <p>Each week is one interactive deck and one printable PDF. Open a deck at any scene through its link, such as <code>weeks/week-01.html#/two-confirmations</code>.</p>
-    <p><a href="https://www.youtube.com/playlist?list=PLS3U3BEQ-9C0">Watch the full course playlist</a></p>
+    <p><a href="https://www.youtube.com/playlist?list=PLS3U3BEQ-9C0">Watch the full course playlist</a> · <a href="https://furkangozukara.com/playlists/software-engineering-full-course-requirements-design-testing-delivery/">Course page with written notes and transcripts</a> · <a href="index.tr.html" lang="tr" hreflang="tr">Türkçe sürüm</a></p>
   </header>
   <section class="how" aria-label="How to use the decks">
     <div><b>Pages and steps are different controls.</b> Right and Left arrows change the page. Down and Up arrows step the demonstration on the page; Step never changes the page.</div>
     <div><b>Replay and Reset are different.</b> Replay restarts the selected condition. Reset returns to the baseline condition and the first step. Reopening a scene always starts at its baseline, paused.</div>
-    <div><b>Works without a network.</b> Start the site with <code>python scripts/serve.py --root site</code> and open <code>http://127.0.0.1:8000/</code>. The PDFs open directly.</div>
+    <div><b>Works without a network.</b> Open this page with a double-click, or start the site with <code>python scripts/serve.py --root site</code> and open <code>http://127.0.0.1:8000/</code>. The PDFs open directly.</div>
   </section>
   <ol class="weeks" aria-label="Weeks">
       <li class="week is-ready">
@@ -29,7 +30,7 @@
           <p class="question">What makes working code an engineered system?</p>
           <p class="scope"><span>1. Two green confirmations cannot both be right</span> <span>2. The booking button is not the whole system</span> <span>3. The same screen can serve one person and exclude another</span> <span>4. Faster is not a complete description of better</span> <span>5. A failure can teach the next requirement</span> <span>6. What would make us believe this works?</span> <span>7. Who carries the cost of an engineering shortcut?</span> <span>8. One domain, many kinds of explanation</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-01.html#/two-confirmations">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=36YhAfCZrB4">Watch video · 45:55</a><a class="btn" href="pdf/week-01.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-01.html#/two-confirmations">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=36YhAfCZrB4">Watch video · 45:54</a><a class="btn" href="https://furkangozukara.com/videos/software-engineering-tutorial-full-course-lecture-1-build-software/">Notes and transcript</a><a class="btn" href="pdf/week-01.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-01.tr.html#/two-confirmations">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-01.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>02</div>
@@ -38,7 +39,7 @@
           <p class="question">How would we know that a requirement has been satisfied?</p>
           <p class="scope"><span>1. One sentence, three incompatible interpretations</span> <span>2. An omitted user can hide an entire requirement</span> <span>3. Turn “short booking” into a rule we can examine</span> <span>4. “Fast” needs a workload and a measurement boundary</span> <span>5. A precise requirement can still describe the wrong thing</span> <span>6. A requirement should lead somewhere</span> <span>7. The loudest request is not automatically the next one</span> <span>8. A changed rule should not leave old evidence pretending to be current</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-02.html#/ambiguous-request">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=wJibevFLxqg">Watch video · 1:00:11</a><a class="btn" href="pdf/week-02.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-02.html#/ambiguous-request">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=wJibevFLxqg">Watch video · 1:00:10</a><a class="btn" href="https://furkangozukara.com/videos/turn-stakeholder-requests-into-verifiable-requirements-full-course/">Notes and transcript</a><a class="btn" href="pdf/week-02.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-02.tr.html#/ambiguous-request">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-02.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>03</div>
@@ -47,7 +48,7 @@
           <p class="question">Which model answers the question we are actually asking?</p>
           <p class="scope"><span>1. Follow the person before drawing the internals</span> <span>2. A booking cannot be in every state at once</span> <span>3. Two copies of a room name can disagree</span> <span>4. Some rules are clearer as rows than as arrows</span> <span>5. The same final state can hide different interaction histories</span> <span>6. Loading, empty, error, and success are different promises</span> <span>7. A beautiful diagram can contradict the requirement</span> <span>8. A model is allowed to leave things out</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-03.html#/journey-before-boxes">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=0zo0d3tKydU">Watch video · 57:45</a><a class="btn" href="pdf/week-03.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-03.tr.html#/journey-before-boxes">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-03.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-03.html#/journey-before-boxes">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=0zo0d3tKydU">Watch video · 57:45</a><a class="btn" href="https://furkangozukara.com/videos/pick-the-right-diagram-before-you-draw-software-engineering-full/">Notes and transcript</a><a class="btn" href="pdf/week-03.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-03.tr.html#/journey-before-boxes">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-03.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>04</div>
@@ -56,7 +57,7 @@
           <p class="question">Where is work waiting, and what would actually improve the flow?</p>
           <p class="scope"><span>1. Eight finished parts can still be one late discovery</span> <span>2. A meeting does not create a feedback loop by itself</span> <span>3. Making one stage faster can make the next queue longer</span> <span>4. A shorter internal cycle can hide a longer external wait</span> <span>5. A precise number can be less honest than a range</span> <span>6. The most useful next step may be the one that reduces uncertainty</span> <span>7. “Coded” and “ready to rely on” are different claims</span> <span>8. A process change is a hypothesis, too</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-04.html#/feedback-batches">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=SQ6TDGisaC0">Watch video · 53:02</a><a class="btn" href="pdf/week-04.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-04.tr.html#/feedback-batches">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-04.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-04.html#/feedback-batches">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=SQ6TDGisaC0">Watch video · 53:02</a><a class="btn" href="https://furkangozukara.com/videos/bottlenecks-explained-why-faster-coding-is-not-enough-software/">Notes and transcript</a><a class="btn" href="pdf/week-04.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-04.tr.html#/feedback-batches">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-04.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>05</div>
@@ -65,7 +66,7 @@
           <p class="question">When one requirement changes, which parts should need to change?</p>
           <p class="scope"><span>1. Two designs can look identical until something changes</span> <span>2. Watch a single policy change spread</span> <span>3. A module name is not a reason for its contents to belong together</span> <span>4. A replacement fits only when its behavior fits</span> <span>5. Who should know about the replaceable detail?</span> <span>6. Change the structure without quietly changing the promise</span> <span>7. A flexible design can still be unnecessarily complicated</span> <span>8. A future maintainer needs the reason, not only the diagram</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-05.html#/same-behavior-different-design">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=V26mbmrSUCk">Watch video · 48:21</a><a class="btn" href="pdf/week-05.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-05.html#/same-behavior-different-design">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=V26mbmrSUCk">Watch video · 48:20</a><a class="btn" href="https://furkangozukara.com/videos/why-did-we-build-it-this-way-decision-records-software-engineering/">Notes and transcript</a><a class="btn" href="pdf/week-05.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-05.tr.html#/same-behavior-different-design">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-05.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>06</div>
@@ -74,7 +75,7 @@
           <p class="question">What changes when a dependency becomes slow, unavailable, or uncertain?</p>
           <p class="scope"><span>1. A box can mean a responsibility, a process, or a machine</span> <span>2. Follow one request across real boundaries</span> <span>3. More deployable pieces create more boundaries to manage</span> <span>4. Two individually sensible actions can violate one shared rule</span> <span>5. A timeout does not tell us whether a write happened</span> <span>6. A confirmed booking and a pending email can both be true</span> <span>7. An added field and a changed meaning are not equivalent</span> <span>8. Choose the smallest structure that protects the required promises</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-06.html#/architecture-zoom">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=r3lQevA-vtY">Watch video · 53:06</a><a class="btn" href="pdf/week-06.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-06.html#/architecture-zoom">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=r3lQevA-vtY">Watch video · 53:06</a><a class="btn" href="https://furkangozukara.com/videos/monolith-or-microservices-follow-one-lost-answer-software-engineering/">Notes and transcript</a><a class="btn" href="pdf/week-06.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-06.tr.html#/architecture-zoom">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-06.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>07</div>
@@ -83,7 +84,7 @@
           <p class="question">How can several people change one system without losing intent or trust?</p>
           <p class="scope"><span>1. History is a graph of states and relationships</span> <span>2. A conflict asks for a decision about meaning</span> <span>3. No conflict does not mean no contradiction</span> <span>4. A diff is easier to judge when the claim is visible</span> <span>5. Distance from shared reality can grow quietly</span> <span>6. A source snapshot is only part of a reproducible run</span> <span>7. The reason for a change should survive the conversation</span> <span>8. Shared confidence comes from several kinds of evidence</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-07.html#/commit-graph">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=6aCc7uEiLO0">Watch video · 41:47</a><a class="btn" href="pdf/week-07.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-07.html#/commit-graph">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=6aCc7uEiLO0">Watch video · 41:47</a><a class="btn" href="https://furkangozukara.com/videos/all-checks-pass-is-the-change-ready-to-merge-software-engineering/">Notes and transcript</a><a class="btn" href="pdf/week-07.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-07.tr.html#/commit-graph">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-07.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>08</div>
@@ -92,7 +93,7 @@
           <p class="question">Which checks would challenge our assumptions rather than merely repeat them?</p>
           <p class="scope"><span>1. One passing example can hide the wrong boundary</span> <span>2. Input categories make omissions easier to see</span> <span>3. Different checks answer different questions</span> <span>4. The expected answer needs its own justification</span> <span>5. A useful property describes more than one example</span> <span>6. Executed is not the same as checked</span> <span>7. A moving clock can make a stable rule look unreliable</span> <span>8. A check can guide a change and later guard its meaning</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-08.html#/friendly-example">Open the lecture</a><a class="btn" href="pdf/week-08.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-08.html#/friendly-example">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=F6rv0ZSmmbs">Watch video · 45:23</a><a class="btn" href="https://furkangozukara.com/videos/the-mutant-survived-and-every-check-passed-software-engineering-full/">Notes and transcript</a><a class="btn" href="pdf/week-08.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-08.tr.html#/friendly-example">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-08.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>09</div>
@@ -101,7 +102,7 @@
           <p class="question">What must remain true when a request, dependency, or assumption cannot be trusted?</p>
           <p class="scope"><span>1. What are we trying to protect, and from whom?</span> <span>2. Being signed in does not authorize every action</span> <span>3. A disabled button is guidance, not a security boundary</span> <span>4. Input should not acquire unintended authority</span> <span>5. Useful evidence does not require collecting everything</span> <span>6. A component brings dependencies and assumptions with it</span> <span>7. Failure behavior can preserve or violate the promise</span> <span>8. Security evidence belongs throughout the lifecycle</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-09.html#/assets-and-boundaries">Open the lecture</a><a class="btn" href="pdf/week-09.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-09.html#/assets-and-boundaries">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=yEG1HoJPsN4">Watch video · 33:49</a><a class="btn" href="https://furkangozukara.com/videos/hiding-the-cancel-button-doesn-t-protect-the-booking-software/">Notes and transcript</a><a class="btn" href="pdf/week-09.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-09.tr.html#/assets-and-boundaries">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-09.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>10</div>
@@ -110,7 +111,7 @@
           <p class="question">What evidence should travel with a change before it reaches users?</p>
           <p class="scope"><span>1. A release path should make its evidence visible</span> <span>2. Integration, readiness, and deployment are different decisions</span> <span>3. Release the thing you checked, with the intended settings</span> <span>4. Installed code and visible behavior can change at different times</span> <span>5. Undoing code does not necessarily undo effects</span> <span>6. Count outcomes without turning one number into the goal</span> <span>7. Passing gates does not end verification</span> <span>8. Ready means the remaining risk has been considered</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-10.html#/change-through-gates">Open the lecture</a><a class="btn" href="pdf/week-10.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-10.html#/change-through-gates">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=JY5ktB31Evo">Watch video · 42:29</a><a class="btn" href="https://furkangozukara.com/videos/roll-back-to-v1-it-can-t-read-the-300-new-records-software/">Notes and transcript</a><a class="btn" href="pdf/week-10.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-10.tr.html#/change-through-gates">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-10.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>11</div>
@@ -119,7 +120,7 @@
           <p class="question">Which observation would help distinguish the possible causes of a failure?</p>
           <p class="scope"><span>1. A successful status code is not the complete promise</span> <span>2. The average can hide the experience we need to improve</span> <span>3. Each signal answers a different part of the question</span> <span>4. A plausible story needs a distinguishing observation</span> <span>5. Trying harder can increase the pressure on a failing dependency</span> <span>6. Restoring a useful service and explaining a cause are different jobs</span> <span>7. An alert should help someone decide what to do</span> <span>8. The explanation should improve the system, not find a scapegoat</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-11.html#/define-good-service">Open the lecture</a><a class="btn" href="pdf/week-11.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-11.html#/define-good-service">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=L2aL8b6fGvg">Watch video · 30:08</a><a class="btn" href="https://furkangozukara.com/videos/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineering/">Notes and transcript</a><a class="btn" href="pdf/week-11.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-11.tr.html#/define-good-service">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-11.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>12</div>
@@ -128,7 +129,7 @@
           <p class="question">How can a useful system change without losing the behavior people rely on?</p>
           <p class="scope"><span>1. Existing behavior is evidence, not automatically the requirement</span> <span>2. A rewrite and a refactoring carry different uncertainties</span> <span>3. Old and new versions may need to coexist</span> <span>4. Name the future cost, not just the disliked code</span> <span>5. The loudest complaint is not always the most important change</span> <span>6. Removing something is also a compatibility decision</span> <span>7. Doing less work is useful only if the promise still holds</span> <span>8. The next maintainer needs the reason and the current state</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-12.html#/understand-before-changing">Open the lecture</a><a class="btn" href="pdf/week-12.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-12.html#/understand-before-changing">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=ew8_GVxF5pY">Watch video · 33:52</a><a class="btn" href="https://furkangozukara.com/videos/expand-migrate-contract-safely-rename-stored-data-software/">Notes and transcript</a><a class="btn" href="pdf/week-12.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-12.tr.html#/understand-before-changing">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-12.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>13</div>
@@ -137,7 +138,7 @@
           <p class="question">Does plausible-looking output satisfy the intended behavior, and who can verify that?</p>
           <p class="scope"><span>1. Readable code can implement the wrong rule</span> <span>2. Two agreeing outputs can share one mistaken premise</span> <span>3. Missing context can become an invisible design decision</span> <span>4. A useful assistant does not need every possible permission</span> <span>5. A file being read is not automatically allowed to command the reader</span> <span>6. Faster drafting can move the constraint somewhere else</span> <span>7. Someone must be able to explain the accepted change</span> <span>8. Using AI to build software is not the same as building an AI-dependent service</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-13.html#/plausible-candidate">Open the lecture</a><a class="btn" href="pdf/week-13.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-13.html#/plausible-candidate">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=s4N9ArqM_iI">Watch video · 37:34</a><a class="btn" href="https://furkangozukara.com/videos/ai-code-and-ai-tests-agree-both-can-still-be-wrong-software/">Notes and transcript</a><a class="btn" href="pdf/week-13.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-13.tr.html#/plausible-candidate">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-13.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
       <li class="week is-ready">
         <div class="num"><small>Week</small>14</div>
@@ -146,7 +147,7 @@
           <p class="question">Can we explain a change from human need to operational evidence without losing the original promise?</p>
           <p class="scope"><span>1. Close the room—but what happens to the people already relying on it?</span> <span>2. Each representation should answer the next unanswered question</span> <span>3. The interface can explain the closure; the decision boundary must enforce it</span> <span>4. One new rule needs more than one friendly example</span> <span>5. What would make this change ready to expose?</span> <span>6. Two reasonable designs can optimize different constraints</span> <span>7. Name the principle after remembering the counterexample</span> <span>8. Finish with a claim the evidence can actually support</span></p>
         </div>
-        <div class="links"><a class="btn btn--primary" href="weeks/week-14.html#/new-need-old-promises">Open the lecture</a><a class="btn" href="pdf/week-14.pdf">Student PDF</a><span class="status">Deck complete · 8 scenes</span></div>
+        <div class="links"><a class="btn btn--primary" href="weeks/week-14.html#/new-need-old-promises">Open the lecture</a><a class="btn" href="https://www.youtube.com/watch?v=-7Y7k_PZxJ4">Watch video · 42:14</a><a class="btn" href="https://furkangozukara.com/videos/hidden-costs-of-a-microservice-booking-system-design-software/">Notes and transcript</a><a class="btn" href="pdf/week-14.pdf">Student PDF</a><a class="btn" lang="tr" hreflang="tr" href="weeks/week-14.tr.html#/new-need-old-promises">Türkçe ders</a><a class="btn" lang="tr" hreflang="tr" href="pdf/week-14.tr.pdf">Türkçe PDF</a><span class="status">Deck complete · 8 scenes</span></div>
       </li>
   </ol>
   <footer>

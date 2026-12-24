@@ -204,11 +204,11 @@
       const waitBtn = api.cue(el('button', reveal({ type: 'button', class: 'ctl-btn ctl-btn--step rv rv--rise', style: 'align-self:flex-start;height:56px;font-size:22px;padding:0 20px' }), 'İş nerede bekliyor?'), 'waiting');
       const rows = QUESTIONS.map((row, i) => api.cue(el('div', { style: 'display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)' }, [
         el('b', { style: 'font-size:19px;line-height:1.28' }, row.q),
-        chip(`sahne ${row.scenes}`, 'accent', { style: 'font-size:16px' }),
+        chip(`${row.scenes}. ${row.scenes.includes('–') ? 'sahneler' : 'sahne'}`, 'accent', { style: 'font-size:16px' }),
       ]), `question-${i + 1}`));
       const four = el('div', reveal({ class: 'card rv rv--rise', style: 'padding:12px 18px;display:flex;flex-direction:column' }), [
         el('div', { class: 'callout', style: 'font-size:19px;line-height:1.3;margin-bottom:10px' }, [el('b', {}, `${b.row.review_waiting} kart incelemeyi bekliyor; `), `${KEY} de bunlardan biri.`]),
-        cardTitle('Bu dersin yanıtladığı dört soru', 'margin-bottom:4px'), ...rows,
+        cardTitle('Bu dersin cevapladığı dört soru', 'margin-bottom:4px'), ...rows,
         el('p', { style: 'font-size:17px;line-height:1.32;color:var(--text-muted);padding-top:8px;border-top:1px solid var(--line)' }, [el('b', { style: 'color:var(--text)' }, 'Bu derste kuracaklarımız: '), BUILDS]),
       ]);
       api.cue(four, 'four');
@@ -240,8 +240,8 @@
           el('p', {}, 'İş nerede bekliyor ve akışı gerçekten ne iyileştirir? (A) Geliştirmeyi hızlandırmak: en meşgul görünen o. (B) Kartların nerede beklediğini bulup o adımı iyileştirmek. (C) Kimse boşta kalmasın diye daha çok karta başlamak.'),
         ]),
         el('div', {}, [
-          el('h3', {}, 'Bu dersin yanıtladığı dört soru'),
-          el('ul', {}, QUESTIONS.map((row) => el('li', {}, `${row.q} (sahne ${row.scenes})`))),
+          el('h3', {}, 'Bu dersin cevapladığı dört soru'),
+          el('ul', {}, QUESTIONS.map((row) => el('li', {}, `${row.q} (${row.scenes}. ${row.scenes.includes('–') ? 'sahneler' : 'sahne'})`))),
           el('h3', {}, 'Bu derste kuracaklarımız'), el('p', {}, upper1(BUILDS)),
         ]),
       ]));
@@ -1116,9 +1116,9 @@
           { caption: 'Sahiplik kontrolü ve mesaj düzeltilince beşi de sağlanıyor. Değişiklik artık yalnızca kodlanmış değil, güvenilmeye hazır.' },
           { caption: "R-03'ün örnekleri tek bir gereksinimi kabul eder. Tamamlanma politikası ise her değişikliğe uygulanır: Scrum'da buna **Bitti Tanımı** denir." },
         ] },
-      { id: 'wording-fix', label: 'Değişiklik: dahili bir ifade düzeltmesi', short: 'İfade düzeltmesi',
+      { id: 'wording-fix', label: 'Değişiklik: dâhilî bir ifade düzeltmesi', short: 'İfade düzeltmesi',
         states: [
-          { prompt: { question: 'Sırada dahili bir günlük etiketindeki yazım hatasının düzeltilmesi var; davranış değişmiyor. Aynı kanıtlar gerekir mi?', options: ['Evet: tek kontrol listesi, tamamı, her seferinde', 'Aynı politika, yalnızca ilgili kanıtlar', 'Kanıt gerekmez: yalnızca sözcükler'] }, caption: `İkinci bir değişiklik: **${trx(WORD.title)}**. ${upper1(trx(WORD.summary))}.` },
+          { prompt: { question: 'Sırada dâhilî bir günlük etiketindeki yazım hatasının düzeltilmesi var; davranış değişmiyor. Aynı kanıtlar gerekir mi?', options: ['Evet: tek kontrol listesi, tamamı, her seferinde', 'Aynı politika, yalnızca ilgili kanıtlar', 'Kanıt gerekmez: yalnızca sözcükler'] }, caption: `İkinci bir değişiklik: **${trx(WORD.title)}**. ${upper1(trx(WORD.summary))}.` },
           { caption: `${trx(POL[0].label)}: ${trx(WORD.relevant.behavior)}. ${trx(POL[1].label)}: ${trx(WORD.relevant.review)}. ${trx(POL[2].label)}: ${trx(WORD.relevant.checks)}.` },
           { caption: `${trx(POL[3].label)}: ${trx(WORD.relevant.docs)}. ${trx(POL[4].label)}: ${trx(WORD.relevant.operability)}.` },
           { caption: 'Tek politika; kanıtlar her değişikliğe göre.', principle: true },
@@ -1209,7 +1209,7 @@
     },
     print: [
       { title: 'İptal değişikliği: kodlanmış olmak henüz bitmiş olmak değil', condition: 'cancellation-change', state: 5, note: `Olağan akış çalışıyor: ${trx(DD.change.happy_path)}. Başta eksik olanlar: ${DD.missing.map((m) => `${trx(m.what)} (${trx(m.case)})`).join('; ')}. Ekibin tamamlanma politikası: ${POL.map((p) => `${trx(p.label)}: ${trx(p.evidence)}`).join('; ')}. ${upper1(trx(DD.acceptance_vs_policy))}. Scrum Kılavuzu (S04) Bitti Tanımı'nı şöyle tanımlar: “${trx(DD.scrum_definition)}”` },
-      { title: 'Dahili bir ifade düzeltmesi: aynı politika, ilgili kanıtlar', condition: 'wording-fix', state: 3, principle: true, note: `${upper1(trx(WORD.title))}: ${trx(WORD.summary)}. ${POL.map((p) => `${trx(p.label)}: ${trx(WORD.relevant[p.id])}`).join('; ')}. Kanıtlar değişiklikle orantılıdır; her değişiklikte tekrarlanan aynı tören değildir.` },
+      { title: 'Dâhilî bir ifade düzeltmesi: aynı politika, ilgili kanıtlar', condition: 'wording-fix', state: 3, principle: true, note: `${upper1(trx(WORD.title))}: ${trx(WORD.summary)}. ${POL.map((p) => `${trx(p.label)}: ${trx(WORD.relevant[p.id])}`).join('; ')}. Kanıtlar değişiklikle orantılıdır; her değişiklikte tekrarlanan aynı tören değildir.` },
     ],
   };
 
@@ -1219,7 +1219,7 @@
   const retrospectiveAsTest = {
     id: 'retrospective-as-test', role: 'bridge',
     heading: 'İnceleme kuyruğu büyümeye devam ediyor. Ne değişmeli?',
-    lead: 'Ekibin çalışma biçimindeki bir değişikliği diğer her değişiklik gibi ele alın: ne beklediğinizi söyleyin, yanıldığınızı neyin göstereceğine karar verin, sonra yan etkiler de dahil sonuçlara bakın.',
+    lead: 'Ekibin çalışma biçimindeki bir değişikliği diğer her değişiklik gibi ele alın: ne beklediğinizi söyleyin, yanıldığınızı neyin göstereceğine karar verin, sonra yan etkiler de dâhil sonuçlara bakın.',
     principle: 'Bir süreci bilinçli olarak değiştirin, sonuçlarını gözlemleyin ve kanıtlar uyuşmadığında açıklamayı gözden geçirin.',
     principleShort: 'Bir değişikliği deneyin, etkilerini izleyin, gözden geçirin.',
     conditions: [
@@ -1236,7 +1236,7 @@
         states: [
           { prompt: { question: `Başka bir ekip incelemeyi daha az dikkatli okuyarak hızlandırıyor. Onların panosu da ${RT.after_rushed.done_round}. turda bitiyor. Daha mı iyi?`, options: ['Evet: aynı hızlanma', 'Karar vermeden önce kaliteye ve yeniden çalışmaya bak', 'Evet, kimse şikâyet etmezse'] }, caption: `Aynı hızlanma; bir yan etki değişiyor: **${trx(RT.side_effect)}** artıyor.` },
           { caption: `Akış aynı görünüyor: ${RT.after_rushed.done_round}. turda bitti, kuyruk en fazla ${RT.after_rushed.queue_peak} kart. Ama incelemeden sonra **${RT.after_rushed.missed_issues}** sorun bulundu.` },
-          { caption: `${upper1(trx(RT.after_rushed.rework))}: yeniden çalışma dahil, son kart **${RT.after_rushed.done_round_with_rework}. turda** bitiyor.` },
+          { caption: `${upper1(trx(RT.after_rushed.rework))}: yeniden çalışma dâhil, son kart **${RT.after_rushed.done_round_with_rework}. turda** bitiyor.` },
           { caption: 'Akışı ve kaliteyi birlikte değerlendirin.', principle: true },
         ] },
     ],
@@ -1273,7 +1273,7 @@
       h.cells = {};
       const headRow = el('tr', {}, [el('th', { scope: 'col', style: 'font-size:14px;padding:6px 8px' }, 'Ölçü'), ...COLS.map(([k, l]) => (h.cells[`h-${k}`] = el('th', { scope: 'col', class: 'rv', style: 'font-size:14px;padding:6px 8px;line-height:1.2' }, l)))]);
       const bodyRows = vals.map(([k, label]) => el('tr', {}, [el('th', { scope: 'row', style: 'font-size:16px;padding:7px 8px;line-height:1.25' }, upper1(trx(label))), ...COLS.map(([c]) => (h.cells[`${c}-${k}`] = el('td', { class: 'num rv', style: 'font-size:20px;font-weight:700;padding:7px 8px' }, String(RT[c][k]))))]));
-      h.reworkRow = el('tr', { class: 'rv' }, [el('th', { scope: 'row', style: 'font-size:16px;padding:7px 8px;line-height:1.25' }, 'Yeniden çalışma dahil, sekizinin de bittiği tur'), el('td', { class: 'num', style: 'font-size:20px;font-weight:700;padding:7px 8px' }, String(RT.before.done_round)), el('td', { class: 'num', style: 'font-size:20px;font-weight:700;padding:7px 8px' }, String(RT.after_shared.done_round)), el('td', { class: 'num', style: 'font-size:20px;font-weight:700;padding:7px 8px;color:var(--bad)' }, String(RT.after_rushed.done_round_with_rework))]);
+      h.reworkRow = el('tr', { class: 'rv' }, [el('th', { scope: 'row', style: 'font-size:16px;padding:7px 8px;line-height:1.25' }, 'Yeniden çalışma dâhil, sekizinin de bittiği tur'), el('td', { class: 'num', style: 'font-size:20px;font-weight:700;padding:7px 8px' }, String(RT.before.done_round)), el('td', { class: 'num', style: 'font-size:20px;font-weight:700;padding:7px 8px' }, String(RT.after_shared.done_round)), el('td', { class: 'num', style: 'font-size:20px;font-weight:700;padding:7px 8px;color:var(--bad)' }, String(RT.after_rushed.done_round_with_rework))]);
       h.missedRushed = h.cells['after_rushed-missed_issues'];
       h.measures = api.cue(el('div', reveal({ class: 'card rv rv--rise', style: 'padding:10px 12px;min-width:0' }), [cardTitle('Ölçüler: önce ve sonra', 'margin-bottom:2px;font-size:15px'), el('table', { class: 'data-table data-table--compact', style: 'table-layout:fixed' }, [el('caption', { class: 'visually-hidden' }, 'Değişiklikten önce ve sonra akış ve kalite ölçüleri'), el('thead', {}, headRow), el('tbody', {}, [...bodyRows, h.reworkRow])])]), 'measures');
       h.balanced = api.cue(el('div', reveal({ class: 'card rv rv--rise', style: 'padding:10px 16px;border-color:var(--violet)' }), [cardTitle('Dengeli bir deney', 'margin-bottom:0;font-size:15px;color:var(--violet)'), el('p', { style: 'font-size:18px;line-height:1.3' }, `${upper1(trx(RT.balanced))}. Sonuçlar beklenen etkiyle uyuşmadığında önce açıklamayı, sonra süreci değiştirin.`)]), 'balanced');
@@ -1301,7 +1301,7 @@
     },
     print: [
       { title: 'Bir süreç hipotezi: gözlem, değişiklik, beklenen etki ve onu neyin çürüteceği', condition: 'share-review', state: 5, note: `Gözlem: ${trx(RT.observation)}. Açıklama “${upper1(trx(RT.blame))}” değil, şu: ${trx(RT.system)}. ${upper1(trx(RT.safety))}. Öneri: ${trx(RT.proposal)}. Beklenen: ${trx(RT.expected)}. Şu olursa öneri yanlıştır: ${trx(RT.contrary)}; izlenecek yan etki: ${trx(RT.side_effect)}. Önce: ${RT.before.done_round}. turda bitti, kuyruk en fazla ${RT.before.queue_peak} kart, incelemeden sonra ${RT.before.missed_issues} sorun bulundu. Sonra: ${RT.after_shared.done_round}. tur, ${RT.after_shared.queue_peak} kart, ${RT.after_shared.missed_issues} sorun. Benzetimle üretilmiş öğretim değerleri.` },
-      { title: 'Daha hızlı ama daha yüzeysel: yan etki dahil', condition: 'faster-shallower', state: 3, principle: true, note: `Hızlı ama yüzeysel inceleme: ${RT.after_rushed.done_round}. turda bitti, kuyruk en fazla ${RT.after_rushed.queue_peak} kart, ama incelemeden sonra ${RT.after_rushed.missed_issues} sorun bulundu; ${trx(RT.after_rushed.rework)} var, bu yüzden son kart ${RT.after_rushed.done_round_with_rework}. turda bitiyor. ${upper1(trx(RT.balanced))}.` },
+      { title: 'Daha hızlı ama daha yüzeysel: yan etki dâhil', condition: 'faster-shallower', state: 3, principle: true, note: `Hızlı ama yüzeysel inceleme: ${RT.after_rushed.done_round}. turda bitti, kuyruk en fazla ${RT.after_rushed.queue_peak} kart, ama incelemeden sonra ${RT.after_rushed.missed_issues} sorun bulundu; ${trx(RT.after_rushed.rework)} var, bu yüzden son kart ${RT.after_rushed.done_round_with_rework}. turda bitiyor. ${upper1(trx(RT.balanced))}.` },
     ],
   };
 
@@ -1472,7 +1472,7 @@
   ];
   const sources = {
     kind: 'page', id: 'sources', role: 'page',
-    heading: 'Neler ileriye taşınıyor ve daha fazlası nerede okunur',
+    heading: 'Sonraki haftaya taşınanlar ve okuma kaynakları',
     lead: 'Gelecek hafta, kodun tasarımının tek bir değişikliğin maliyetini ve ne kadar güvenli olduğunu nasıl belirlediğini soruyor.',
     printRole: 'Devir, terimler, kaynaklar',
     build(body, api) {

@@ -117,7 +117,7 @@ window.CAMPUS_ROOMS_FIXTURES_TR = {
   "May this person do it, such as R-03?": "Bu kişi bunu yapabilir mi, örneğin R-03'e göre?",
 
   // ---------------------------------------------------------------- w03/decision-table and cancellation_matrix
-  "An authenticated requester may cancel their own future confirmed booking.": "Kimliği doğrulanmış bir istekte bulunan, kendi gelecekteki onaylanmış rezervasyonunu iptal edebilir.",
+  "An authenticated requester may cancel their own future confirmed booking.": "Kimliği doğrulanmış kişi, kendisine ait, gelecekteki onaylanmış bir rezervasyonu iptal edebilir.",
   "Signed in": "Oturum açmış",
   "Own booking": "Kendi rezervasyonu",
   "Booking state": "Rezervasyon durumu",
@@ -392,8 +392,8 @@ window.CAMPUS_ROOMS_FIXTURES_TR = {
   "the success and denial messages, and the help text": "başarı ve ret mesajları ile yardım metni",
   "Operability": "İşletilebilirlik",
   "a denied cancellation is logged with its reason": "izin verilmeyen bir iptal, gerekçesiyle birlikte günlüğe kaydedilir",
-  "internal wording correction": "dahili ifade düzeltmesi",
-  "a typo fixed in an internal log label; no behavioral effect": "dahili bir günlük etiketindeki yazım hatası düzeltildi; davranışa etkisi yok",
+  "internal wording correction": "dâhilî ifade düzeltmesi",
+  "a typo fixed in an internal log label; no behavioral effect": "dâhilî bir günlük etiketindeki yazım hatası düzeltildi; davranışa etkisi yok",
   "no behavior changes: nothing new to accept": "hiçbir davranış değişmiyor: kabul edilecek yeni bir şey yok",
   "one reader checks the new wording": "bir okuyucu yeni ifadeyi kontrol eder",
   "the existing checks still pass": "mevcut kontroller hâlâ geçiyor",
