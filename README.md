@@ -8,6 +8,51 @@ A free software engineering course for students, self-taught developers and work
 - 📺 **[Full course playlist on YouTube](https://www.youtube.com/playlist?list=PLS3U3BEQ-9C0)**: all 14 lectures in order
 - ▶️ **[Start with Lecture 1](lectures/lecture-01/README.md)**
 
+> [!IMPORTANT]
+> **All 14 lectures are free to watch.** Course materials by Dr. Furkan Gözükara. More files, apps and direct support are on Patreon: **[SECourses on Patreon](https://www.patreon.com/c/SECourses)**
+>
+> Questions about using the materials? Ask me through [the About page of furkangozukara.com](https://furkangozukara.com/about/).
+
+## Watch all 14 lectures free
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=36YhAfCZrB4"><img src="https://img.youtube.com/vi/36YhAfCZrB4/maxresdefault.jpg" width="100%" alt="The Software Lifecycle Behind a Room Booking | Software Engineering Full Course, Lecture 1"></a><br><a href="https://www.youtube.com/watch?v=36YhAfCZrB4"><b>The Software Lifecycle Behind a Room Booking | Software Engineering Full Course, Lecture 1</b></a><br><a href="https://furkangozukara.com/videos/software-engineering-tutorial-full-course-lecture-1-build-software/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=wJibevFLxqg"><img src="https://img.youtube.com/vi/wJibevFLxqg/maxresdefault.jpg" width="100%" alt="Behavior, Quality or Business Rule? 4 Statement Kinds | Software Engineering Full Course, Lecture 2"></a><br><a href="https://www.youtube.com/watch?v=wJibevFLxqg"><b>Behavior, Quality or Business Rule? 4 Statement Kinds | Software Engineering Full Course, Lecture 2</b></a><br><a href="https://furkangozukara.com/videos/turn-stakeholder-requests-into-verifiable-requirements-full-course/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=0zo0d3tKydU"><img src="https://img.youtube.com/vi/0zo0d3tKydU/maxresdefault.jpg" width="100%" alt="User Journey to Sequence Diagram: 5 Models Explained | Software Engineering Full Course, Lecture 3"></a><br><a href="https://www.youtube.com/watch?v=0zo0d3tKydU"><b>User Journey to Sequence Diagram: 5 Models Explained | Software Engineering Full Course, Lecture 3</b></a><br><a href="https://furkangozukara.com/videos/pick-the-right-diagram-before-you-draw-software-engineering-full/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=SQ6TDGisaC0"><img src="https://img.youtube.com/vi/SQ6TDGisaC0/maxresdefault.jpg" width="100%" alt="A Meeting Alone Is Not a Feedback Loop: Here Is Why | Software Engineering Full Course, Lecture 4"></a><br><a href="https://www.youtube.com/watch?v=SQ6TDGisaC0"><b>A Meeting Alone Is Not a Feedback Loop: Here Is Why | Software Engineering Full Course, Lecture 4</b></a><br><a href="https://furkangozukara.com/videos/bottlenecks-explained-why-faster-coding-is-not-enough-software/">Chapters, notes and transcript</a></td>
+</tr>
+</table>
+
+<details><summary><b>Lectures 5 to 14</b></summary>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=V26mbmrSUCk"><img src="https://img.youtube.com/vi/V26mbmrSUCk/maxresdefault.jpg" width="100%" alt="Coupling Explained: One Copied Rule Ties 3 Parts | Software Engineering Full Course, Lecture 5"></a><br><a href="https://www.youtube.com/watch?v=V26mbmrSUCk"><b>Coupling Explained: One Copied Rule Ties 3 Parts | Software Engineering Full Course, Lecture 5</b></a><br><a href="https://furkangozukara.com/videos/why-did-we-build-it-this-way-decision-records-software-engineering/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=r3lQevA-vtY"><img src="https://img.youtube.com/vi/r3lQevA-vtY/maxresdefault.jpg" width="100%" alt="Monolith or Microservices? Follow One Lost Answer | Software Engineering Full Course, Lecture 6"></a><br><a href="https://www.youtube.com/watch?v=r3lQevA-vtY"><b>Monolith or Microservices? Follow One Lost Answer | Software Engineering Full Course, Lecture 6</b></a><br><a href="https://furkangozukara.com/videos/monolith-or-microservices-follow-one-lost-answer-software-engineering/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=6aCc7uEiLO0"><img src="https://img.youtube.com/vi/6aCc7uEiLO0/maxresdefault.jpg" width="100%" alt="What a Code Reviewer Actually Needs to See | Software Engineering Full Course, Lecture 7"></a><br><a href="https://www.youtube.com/watch?v=6aCc7uEiLO0"><b>What a Code Reviewer Actually Needs to See | Software Engineering Full Course, Lecture 7</b></a><br><a href="https://furkangozukara.com/videos/all-checks-pass-is-the-change-ready-to-merge-software-engineering/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=F6rv0ZSmmbs"><img src="https://img.youtube.com/vi/F6rv0ZSmmbs/maxresdefault.jpg" width="100%" alt="Test-First Development: Write the Failing Check First | Software Engineering Full Course, Lecture 8"></a><br><a href="https://www.youtube.com/watch?v=F6rv0ZSmmbs"><b>Test-First Development: Write the Failing Check First | Software Engineering Full Course, Lecture 8</b></a><br><a href="https://furkangozukara.com/videos/the-mutant-survived-and-every-check-passed-software-engineering-full/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=yEG1HoJPsN4"><img src="https://img.youtube.com/vi/yEG1HoJPsN4/maxresdefault.jpg" width="100%" alt="8 Security Principles Every Developer Should Know | Software Engineering Full Course, Lecture 9"></a><br><a href="https://www.youtube.com/watch?v=yEG1HoJPsN4"><b>8 Security Principles Every Developer Should Know | Software Engineering Full Course, Lecture 9</b></a><br><a href="https://furkangozukara.com/videos/hiding-the-cancel-button-doesn-t-protect-the-booking-software/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=JY5ktB31Evo"><img src="https://img.youtube.com/vi/JY5ktB31Evo/maxresdefault.jpg" width="100%" alt="8 Principles of Safe Software Delivery (CI/CD) | Software Engineering Full Course, Lecture 10"></a><br><a href="https://www.youtube.com/watch?v=JY5ktB31Evo"><b>8 Principles of Safe Software Delivery (CI/CD) | Software Engineering Full Course, Lecture 10</b></a><br><a href="https://furkangozukara.com/videos/roll-back-to-v1-it-can-t-read-the-300-new-records-software/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=L2aL8b6fGvg"><img src="https://img.youtube.com/vi/L2aL8b6fGvg/maxresdefault.jpg" width="100%" alt="Restore Service First, Explain Root Cause Later | Software Engineering Full Course, Lecture 11"></a><br><a href="https://www.youtube.com/watch?v=L2aL8b6fGvg"><b>Restore Service First, Explain Root Cause Later | Software Engineering Full Course, Lecture 11</b></a><br><a href="https://furkangozukara.com/videos/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineering/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=ew8_GVxF5pY"><img src="https://img.youtube.com/vi/ew8_GVxF5pY/maxresdefault.jpg" width="100%" alt="Expand, Migrate, Contract: Safely Rename Stored Data | Software Engineering Full Course, Lecture 12"></a><br><a href="https://www.youtube.com/watch?v=ew8_GVxF5pY"><b>Expand, Migrate, Contract: Safely Rename Stored Data | Software Engineering Full Course, Lecture 12</b></a><br><a href="https://furkangozukara.com/videos/expand-migrate-contract-safely-rename-stored-data-software/">Chapters, notes and transcript</a></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=s4N9ArqM_iI"><img src="https://img.youtube.com/vi/s4N9ArqM_iI/maxresdefault.jpg" width="100%" alt="AI Code and AI Tests Agree. Both Can Still Be Wrong | Software Engineering Full Course, Lecture 13"></a><br><a href="https://www.youtube.com/watch?v=s4N9ArqM_iI"><b>AI Code and AI Tests Agree. Both Can Still Be Wrong | Software Engineering Full Course, Lecture 13</b></a><br><a href="https://furkangozukara.com/videos/ai-code-and-ai-tests-agree-both-can-still-be-wrong-software/">Chapters, notes and transcript</a></td>
+<td width="50%" align="center" valign="top"><a href="https://www.youtube.com/watch?v=-7Y7k_PZxJ4"><img src="https://img.youtube.com/vi/-7Y7k_PZxJ4/maxresdefault.jpg" width="100%" alt="Hidden Costs of a Microservice: Booking System Design | Software Engineering Full Course, Lecture 14"></a><br><a href="https://www.youtube.com/watch?v=-7Y7k_PZxJ4"><b>Hidden Costs of a Microservice: Booking System Design | Software Engineering Full Course, Lecture 14</b></a><br><a href="https://furkangozukara.com/videos/hidden-costs-of-a-microservice-booking-system-design-software/">Chapters, notes and transcript</a></td>
+</tr>
+</table>
+
+</details>
+
 ## All 14 lectures
 
 Each lecture title opens its page here: what it teaches, its eight scenes and self-check questions with answers.
@@ -41,6 +86,14 @@ Each lecture title opens its page here: what it teaches, its eight scenes and se
 2. Open `site/index.html` in Chrome or Edge with a double-click and follow the link to a lecture. The Turkish index is `site/index.tr.html`.
 
 The slides are plain HTML, CSS and JavaScript: nothing to install, no network needed. Keyboard: Right/Left arrows change the page, Down/Up arrows step the demonstration, `?` shows the help. Optional local server for clean links: `python scripts/serve.py --root site`, then open `http://127.0.0.1:8000/`.
+
+## More free programming courses
+
+- [Software Engineering Full Course](https://furkangozukara.com/playlists/software-engineering-full-course/): This is a dedicated playlist for all lectures of the Software Engineering course that is given in a full semester education.
+- [C# Tutorial: Full Course For Beginners 👨‍💻 (FREE) - In English 2022](https://furkangozukara.com/playlists/c-tutorial-full-course-for-beginners-free-in-english-2022/): Programming is the process of creating computer programs that allow users to interact with a computer system to perform specific tasks. In this article, we will
+- [ASP.NET Core MVC Full Course - C# And BootStrap Version 5 - Responsive Web Programming With Tutorials 👨‍💻 (FREE)](https://furkangozukara.com/playlists/asp-net-core-mvc-full-course-c-and-bootstrap-version-5-responsive-web/): A free ASP.NET Core MVC course: build a responsive website with C# and Bootstrap 5. Views and controllers, partial views and components, layouts, routing, model
+- [Cyber Security Full Course for Beginners - Security of Information Systems 👨‍💻 (FREE)](https://furkangozukara.com/playlists/cyber-security-full-course-for-beginners-security-of-information/): A free cyber security course for beginners on the security of information systems: information security concepts, security management and governance, cryptograp
+- [Yazılım Mühendisliği Tam Ders](https://furkangozukara.com/playlists/yazlm-muhendisligi-tam-ders/): İyi bir yazılım programlamak sadece kodlama değil aynı zamanda bir mühendislik sürecidir. Büyük ölçekli gerçek hayat sistemleri, kodlanmaya başlamadan önce iyi 
 
 ## For teachers
 
